@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151a27">
+  <title>声音邮票</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="../rewind-radio/sound.js"></script>
+  <script defer src="../text-music/score.js"></script>
+  <script defer src="spectrum.js"></script>
+  <script defer src="plot.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><h1>声音邮票</h1><p>找到一段想留下的响动。框选它，把声音和频谱装进同一张时间坐标。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="workspace">
+      <section class="panel visual" aria-labelledby="chart-title">
+        <div class="top"><div><h2 id="chart-title">频谱与波形</h2><p id="source"></p></div><div class="ink-key"><span>弱</span><i></i><span>强</span></div></div>
+        <div class="canvas"><canvas id="plot" role="img" aria-label="音频频谱与波形。可以拖动选择一段时间。"></canvas></div>
+        <div class="actions"><button id="play" class="primary" type="button">▶ 听选段</button><button id="full" type="button">选满可见窗口</button><button id="stamp" type="button">导出邮票 PNG</button><button id="wav" type="button">导出选段 WAV</button></div>
+      </section>
+      <aside class="panel control" aria-label="音频和选段">
+        <section aria-labelledby="input-title">
+          <h2 id="input-title">音源</h2>
+          <div class="file-row"><label class="file">打开音频 <input id="input" type="file" accept="audio/*"></label><button id="sample" type="button">听演示</button></div>
+          <div id="offset-area" hidden><div class="slider-label"><label for="offset">查看窗口的起点</label><output id="offset-output" for="offset"></output></div><input id="offset" type="range" min="0" value="0" step="0.005"></div>
+          <p id="status" role="status"></p>
+        </section>
+        <section aria-labelledby="selection-title">
+          <div class="top"><h2 id="selection-title">选段</h2><span id="length"></span></div>
+          <div class="slider-label"><label for="start">开始</label><output id="start-output" for="start"></output></div><input id="start" type="range" min="0" step="0.001">
+          <div class="slider-label"><label for="end">结束</label><output id="end-output" for="end"></output></div><input id="end" type="range" min="0" step="0.001">
+          <p class="small">也可在图上从一端拖到另一端。</p>
+        </section>
+        <section aria-labelledby="color-title">
+          <h2 id="color-title">显影</h2>
+          <div class="slider-label"><label for="floor">弱信号显示阈值</label><output id="floor-output" for="floor">−64 dBFS</output></div><input id="floor" type="range" min="-96" max="-30" value="-64" step="1">
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
