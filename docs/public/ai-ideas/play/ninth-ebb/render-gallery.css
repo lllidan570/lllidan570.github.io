@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  background: #182e2b;
+  color: #f1e5c9;
+  font: 15px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1420px; margin: auto; padding: clamp(18px, 4vw, 58px); }
+header { display: flex; align-items: end; justify-content: space-between; gap: 14px 26px; flex-wrap: wrap; padding: 5px 0 22px; }
+h1, h2, p, figure { margin: 0; }
+h1 { font: 700 clamp(44px, 8vw, 105px)/1 KaiTi, "STKaiti", serif; letter-spacing: -.04em; }
+header p { margin: 13px 0 2px; color: #c7d0b6; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+nav a { color: inherit; padding: 8px 12px; border: 1px solid #8e9a7680; border-radius: 3px; text-decoration: none; }
+nav a:first-child { background: #dfbc87; color: #182e2b; border-color: #dfbc87; }
+nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid #f2ce94; outline-offset: 4px; }
+.stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+.stills .cover { grid-column: 1/-1; }
+figure > a { display: block; border: 1px solid #adb19a68; background: #294641; }
+figure > a:hover { border-color: #f2ce94; }
+figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.film { display:grid; gap:11px; margin-top:18px; }
+.film video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#122521; border:1px solid #adb19a68; }
+.film p,.film a { font-size:13px;color:#c7d0b6; }
+figcaption { display: flex; gap: 6px 22px; align-items: baseline; flex-wrap: wrap; padding: 7px 0 9px; }
+h2 { font: 700 clamp(23px, 3vw, 34px)/1.24 KaiTi, "STKaiti", serif; }
+figcaption span, footer { color: #c7d0b6; font-size: 13px; }
+figcaption a { margin-left:auto; color:#dfbc87; text-underline-offset:4px; font-size:13px; }
+figcaption a + a { margin-left:0; }
+footer { border-top: 1px solid #8e9a7655; padding-top: 15px; margin-top: 25px; }
+
+@media (max-width: 640px) {
+  .stills { grid-template-columns: 1fr; gap: 15px; }
+  header { padding-bottom: 16px; }
+}

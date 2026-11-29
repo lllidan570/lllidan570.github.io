@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142724">
+  <title>雾港模型工作台 · 第九次退潮</title>
+  <link rel="stylesheet" href="model-studio.css">
+  <script defer src="dist/model-studio.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>模型工作台</h1>
+      <nav aria-label="雾港作品">
+        <a href="render-gallery.html">渲染图册</a>
+        <a href="relief.html">地形浮雕</a>
+        <a href="index.html">进入港口</a>
+      </nav>
+    </header>
+    <div class="workbench">
+      <section id="stage" aria-label="三维模型视图">
+        <div id="empty" class="empty">
+          <div>
+            <h2>打开一个 GLB</h2>
+            <p>拖入从港口导出的模型，或选取随附的低潮快照。</p>
+            <button id="choose" type="button">选择本地文件</button>
+            <a href="harbor-low-water.glb" download>取得低潮快照</a>
+            <a href="blue-trench-section.glb" download>取得蓝井剖面</a>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="模型与光照">
+        <div class="file-block">
+          <p id="filename" class="file-name">本地 GLB</p>
+          <p id="stats" class="muted" hidden></p>
+          <input id="model-file" type="file" accept=".glb,model/gltf-binary" hidden>
+          <button id="replace" type="button">打开文件</button>
+        </div>
+        <fieldset id="settings" disabled>
+          <legend>取景与布光</legend>
+          <label id="region-row" hidden>区域 <select id="model-region"><option value="all">全港</option></select></label>
+          <label>视图 <select id="view"><option value="overall">全景</option></select></label>
+          <label>投影 <select id="projection"><option value="perspective">透视</option><option value="ortho">正交</option></select></label>
+          <label>光照 <select id="lighting"><option value="day">白昼</option><option value="amber">暖光</option><option value="sky">阴天</option></select></label>
+          <label>材质 <select id="surface"><option value="painted">原材质</option><option value="plaster">素模</option></select></label>
+          <div id="exposure-row"><label for="exposure">曝光</label><output id="exposure-value" for="exposure">0 EV</output></div>
+          <input id="exposure" aria-label="曝光" type="range" min="-2" max="2" value="0" step=".1">
+          <label class="toggle" id="water-row" hidden><input id="water" type="checkbox" checked> 显示海面</label>
+        </fieldset>
+        <button id="render" class="primary" type="button" disabled>渲染高清 PNG</button>
+        <button id="turntable" type="button" disabled>录制模型转台</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <p class="controls">拖动旋转 · 滚轮或双指缩放 · 右键拖动或双指平移</p>
+  </main>
+</body>
+</html>
