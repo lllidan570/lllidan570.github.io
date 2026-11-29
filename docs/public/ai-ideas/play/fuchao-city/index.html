@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8d8">
+  <title>伏潮城 · 步行图</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="model.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="layout masthead">
+    <div class="wordmark"><span class="mark" aria-hidden="true">≋</span><span>伏潮城<span class="english" lang="en">FUCHAO</span></span></div>
+    <a href="../gallery.html">作品台 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="layout">
+    <div class="intro">
+      <div><h1>随潮改道</h1><p>在这座虚构的河口城，同一段路会随着潮水涨落改走街巷、屋顶与高架。</p></div>
+    </div>
+    <div class="spread">
+      <section class="atlas" aria-label="伏潮城地图">
+        <div class="map-frame"><canvas id="city-map" role="img" aria-label="伏潮城地形、潮水和步行路线"></canvas></div>
+        <div class="map-key" aria-label="图例">
+          <span><i class="water"></i>连通水域</span><span><i class="active"></i>推荐路线</span><span><i class="closed"></i>潮水封闭</span>
+        </div>
+        <div class="tide-controls">
+          <div class="tide-heading">
+            <div><label for="tide">潮位</label><div class="tide-value"><output id="tide-value" for="tide">0.65</output> <span>米</span></div></div>
+            <button class="coast" id="tide-play" type="button">自动涨潮</button>
+          </div>
+          <input id="tide" type="range" min="0.50" max="4.70" step="0.05" value="0.65">
+          <div class="tide-choices" aria-label="潮位预设" role="group">
+            <button type="button" data-tide="0.65" aria-pressed="true">低潮 <span>0.65 m</span></button>
+            <button type="button" data-tide="2.35" aria-pressed="false">涨潮 <span>2.35 m</span></button>
+            <button type="button" data-tide="3.95" aria-pressed="false">高潮 <span>3.95 m</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="directions" aria-labelledby="route-title">
+        <h2 id="route-title">穿城步行</h2>
+        <div class="journey">
+          <label for="origin"><span>A</span> 起点</label><select id="origin"></select>
+          <label for="destination"><span>B</span> 终点</label><select id="destination"></select>
+          <button type="button" class="swap" id="swap" aria-label="互换起点和终点" title="互换起点和终点">↕</button>
+        </div>
+        <div class="route-summary">
+          <p id="route-message" class="route-message" aria-live="polite" aria-atomic="true"></p>
+          <dl id="route-metrics" class="route-metrics">
+            <div><dt>预计步行</dt><dd><span id="minutes">—</span> <small>分钟</small></dd></div>
+            <div><dt>路线长度</dt><dd><span id="metres">—</span> <small>米</small></dd></div>
+          </dl>
+          <ol id="route-legs" class="route-legs" aria-label="路线顺序"></ol>
+          <p id="clearance" class="clearance"></p>
+        </div>
+      </aside>
+    </div>
+    <footer>虚构地图 · 水面只扩展到与主河道连通的低地 · 通行按沿线最低路面高度计算</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae6d9">
+  <title>直线从圆里来 · 连杆实验</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="links.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="bench.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>旋转输入 / 直线输出</span></div>
+    <header>
+      <div><h1>直线<span>从圆里</span>来</h1><p>拖动金色曲柄。P 绕圆心转，Q 的笔尖沿着一条直线走。</p></div>
+      <a class="print" href="../output/pdf/circle-line-linkage.pdf">下载纸连杆模板 ↗<small>两张 A4 · 实际尺寸</small></a>
+    </header>
+    <div class="bench">
+      <section class="drawing" aria-label="连杆装置">
+        <div class="label"><strong>波塞利耶—利普金连杆</strong><span>O、C 为固定支点</span></div>
+        <canvas id="machine" width="920" height="715" role="img" aria-label="可拖动的连杆机构"></canvas>
+        <div class="legend"><span><i></i>P 曲柄点</span><span><i></i>Q 笔尖</span><span><i></i>Q 的轨迹</span><label><input type="checkbox" id="trace" checked> 显示整条轨迹</label></div>
+      </section>
+      <div class="controls">
+        <div class="slider">
+          <label for="angle">曲柄角度 <output for="angle" id="angle-value"></output></label>
+          <input type="range" id="angle" min="-86" max="86" step="0.1" value="-31">
+        </div>
+        <div class="buttons"><button type="button" id="play">扫一遍</button><button type="button" id="zero">曲柄回中</button></div>
+        <div class="slider shift">
+          <label for="error">V–Q 杆长度偏差 <output for="error" id="error-value"></output></label>
+          <input type="range" id="error" min="-2" max="2" step="0.1" value="0">
+          <p>其余杆长保持不变。校准模板按理想杆长绘制。</p>
+        </div>
+        <dl class="readings">
+          <div><dt>笔尖横坐标</dt><dd id="x"></dd></div><div><dt>笔尖纵坐标</dt><dd id="y"></dd></div>
+          <div><dt>当前横向偏差</dt><dd id="drift"></dd></div><div><dt>扫程最大绝对偏差</dt><dd id="peak"></dd></div>
+        </dl>
+        <div class="graph">
+          <h2>横向偏差 <small>毫米 / 曲柄角度</small></h2>
+          <canvas id="graph" width="440" height="155" role="img" aria-label="横向偏差曲线"></canvas>
+        </div>
+        <button type="button" id="csv">导出轨迹 CSV</button>
+      </div>
+    </div>
+    <details>
+      <summary>为什么刚好是直线</summary>
+      <p>只要四条短杆同长，O、P、Q 始终共线，OP × OQ 等于长杆与短杆的平方差。曲柄又让 P 绕一个经过 O 的圆，经过这次反演，Q 的横坐标恒等于平方差除以两倍曲柄长度。</p>
+      <p>模板的长杆 79 mm、短杆 40 mm、曲柄 55 mm，笔尖的理想横坐标约 42.191 mm。<a href="https://digital.library.cornell.edu/catalog/ss%3A372718">康奈尔大学馆藏实物</a> · <a href="https://pi.math.cornell.edu/~web452/chapter14.pdf">几何推导</a></p>
+    </details>
+  </main>
+</body>
+</html>

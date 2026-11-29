@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae5d5">
+  <title>翻岸 · 两面纸上的渡口</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="board.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a class="return" href="../gallery.html">← 作品台</a>
+      <div class="mastline"><span>纸上谜题</span><span>横带 × 竖带</span></div>
+      <div class="intro">
+        <h1>翻<span>岸</span></h1>
+        <p>脚下是一张两面都有路的纸。<br>转动拨钮，翻开整条纸带，<br>带齐印记走到对岸。</p>
+      </div>
+    </header>
+    <nav class="stages" id="stages" aria-label="关卡"></nav>
+    <section class="table" aria-label="纸带地图与操作">
+      <div class="mat">
+        <div class="mat-header"><p id="mat-label">当前纸面</p><p id="meter"></p></div>
+        <div id="board" class="board" tabindex="0" aria-label="纸带地图" aria-describedby="keys"></div>
+        <div class="legend" aria-label="地图图例">
+          <span><i class="front"></i>正面</span><span><i class="back"></i>反面</span>
+          <span><i class="wall"></i>阻隔</span><span><i class="stamp">✦</i>印记</span>
+        </div>
+      </div>
+      <section class="controls" aria-labelledby="chapter">
+        <div class="chapter"><h2 id="chapter"></h2><p id="rule"></p></div>
+        <div class="ledger">
+          <div><span>步数</span><strong id="steps">0</strong></div>
+          <div><span>印记</span><strong id="count"></strong></div>
+          <div><span>最好</span><strong id="best">—</strong></div>
+        </div>
+        <div class="action-box">
+          <p id="notice" role="status"></p>
+          <div class="action-row">
+            <div class="pad" aria-label="行走">
+              <button type="button" data-move="north" aria-label="向上">↑</button>
+              <button type="button" data-move="west" aria-label="向左">←</button>
+              <button type="button" data-move="south" aria-label="向下">↓</button>
+              <button type="button" data-move="east" aria-label="向右">→</button>
+            </div>
+            <button type="button" id="flip" class="flip">翻纸带</button>
+            <button type="button" id="next" class="flip" hidden>下一关 →</button>
+          </div>
+          <div class="tools">
+            <button type="button" id="preview" aria-pressed="false">看另一面</button>
+            <button type="button" id="hint">提示</button>
+            <button type="button" id="undo">撤回</button>
+            <button type="button" id="reset">重来</button>
+          </div>
+        </div>
+        <p class="keys" id="keys">点相邻方格行走。用键盘时，聚焦地图后按方向键或 WASD 行走，空格翻带。</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

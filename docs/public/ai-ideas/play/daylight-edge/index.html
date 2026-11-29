@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172839">
+  <title>昼夜之间</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="../sun-sign/dial.js"></script>
+  <script defer src="land.js"></script>
+  <script defer src="sunlight.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#source">数据与算法 ↓</a></header>
+  <main>
+    <header class="intro"><h1>昼夜之间</h1><p>拖动日期和时刻，看日光怎样沿海岸移动。</p></header>
+    <div class="layout">
+      <section class="planet" aria-label="地球光照图">
+        <div class="scene"><canvas id="world" width="1100" height="694" role="img" aria-label="带日夜边界和观测点的地球"></canvas></div>
+        <div class="bar"><div class="buttons" role="group" aria-label="地图投影"><button type="button" id="globe" aria-pressed="true">球面</button><button type="button" id="flat" aria-pressed="false">平面</button></div><button type="button" id="save">保存光照图 ↓</button></div>
+        <div class="pan" id="pan"><button id="west" type="button">← 转向西</button><button id="east" type="button">转向东 →</button><button id="under" type="button">找太阳直射点</button></div>
+        <p class="caption" id="canvas-hint">拖动转地球，点一下选择观测点。金色圆点是太阳直射点。</p>
+        <p class="light-key"><span>青线 · 日出</span><span>金线 · 日落</span></p>
+      </section>
+      <aside class="controls" aria-label="日期、时刻与观测点">
+        <div class="clock"><span id="clock">10:20</span><small>UTC</small></div>
+        <label class="time-slider"><span>世界时</span><input id="minute" type="range" min="0" max="1439" value="620"></label>
+        <label class="date"><span>日期</span><input type="date" id="date" min="2000-01-01" max="2099-12-31" value="2027-06-21"></label>
+        <div class="quick"><button id="play" type="button" aria-pressed="false">▷ 播放</button><button id="june" type="button">六月</button><button id="dec" type="button">十二月</button></div>
+        <div class="location">
+          <label class="select"><span>观测点</span><select id="location"></select></label>
+          <p id="coordinates"></p>
+          <div class="binding"><button id="on-site" type="button">转到观测点</button></div>
+          <dl>
+            <div><dt>太阳高度</dt><dd id="altitude"></dd></div>
+            <div><dt>日照时长</dt><dd id="duration"></dd></div>
+            <div><dt>几何日出</dt><dd id="rise"></dd></div>
+            <div><dt>几何日落</dt><dd id="set"></dd></div>
+          </dl>
+        </div>
+        <p id="status" role="status"></p>
+      </aside>
+    </div>
+    <section class="track" aria-labelledby="track-title"><h2 id="track-title">一天的太阳高度</h2><p id="track-copy"></p><canvas id="curve" width="1100" height="150" role="img" aria-label="一天内观测点太阳高度的曲线"></canvas></section>
+    <section class="sources" id="source"><h2>数据与算法</h2><div><p>海岸线来自 Natural Earth 1:110m 陆地数据 4.1.0 版。太阳位置使用 NOAA 的年内角度近似式。<a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/" target="_blank" rel="noopener">Natural Earth ↗</a> <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">NOAA 公式 ↗</a></p><p>青线和金线对应太阳中心过地平线的时刻，两侧明暗使用渐变。时刻均为 UTC，日出、日落按平坦地平线估算。</p></div></section>
+  </main>
+</body>
+</html>

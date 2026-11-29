@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e8dc">
+  <title>目光背后的纸</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="stereo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><h1>目光背后的纸</h1><p>把字藏进随机点。眼睛对上两组重复纹理时，字会浮在纹理前面。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="layout">
+      <section class="art" aria-label="随机点立体图">
+        <canvas id="plate" role="img" aria-label="藏有一段文字的随机点立体图。"></canvas>
+        <div class="action"><label><input id="reveal" type="checkbox"> 查看深度图</label><button id="export" type="button">导出立体图 PNG</button></div>
+      </section>
+      <aside class="control" aria-label="点纹和隐藏图案">
+        <h2>藏进去</h2>
+        <div class="choices" role="group" aria-label="图案"><button type="button" data-motif="text" aria-pressed="true">文字</button><button type="button" data-motif="moon" aria-pressed="false">月牙</button></div>
+        <label id="word-box" class="field" for="words">短字串（最多 5 个字）<input id="words" type="text" value="听雨" maxlength="30"></label>
+        <label class="field" for="scheme">点纹颜色<select id="scheme"><option value="lagoon">深海</option><option value="plum">紫灰</option><option value="clay">陶片</option></select></label>
+        <div class="reading"><label for="gap">重复间距</label><output id="gap-value" for="gap"></output></div><input id="gap" type="range" min="38" max="84" value="66">
+        <div class="reading"><label for="amount">浮起程度</label><output id="amount-value" for="amount"></output></div><input id="amount" type="range" min="0.12" max="0.44" value="0.31" step="0.01">
+        <button id="reroll" type="button">换一张底纹</button>
+      </aside>
+    </div>
+    <details class="instructions" open>
+      <summary>怎么看</summary>
+      <p>看向图下的两颗点，像看它们背后的地方。放松目光，等中间重合成第三颗点，再把视线轻轻移到图案上。也可以勾选「查看深度图」直接核对藏进去的形状。</p>
+    </details>
+  </main>
+</body>
+</html>
