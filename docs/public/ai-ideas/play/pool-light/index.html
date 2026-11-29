@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dceee5">
+  <title>池底的太阳</title>
+  <link rel="stylesheet" href="light.css">
+  <script defer src="optics.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="pool.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#method">折射原理 ↓</a></header>
+  <main>
+    <header class="intro"><div><h1>池底的太阳</h1><p>按一下水面。光会跟着波纹重新分布。</p></div><button id="still" type="button">暂停</button></header>
+    <div class="layout">
+      <section class="pond" aria-label="池水观察窗">
+        <div class="view">
+          <canvas id="water" width="800" height="800" role="img" aria-label="浅水折射形成的池底亮纹"></canvas>
+          <span id="mode-label">池底 · 光强</span>
+        </div>
+        <div class="viewer-controls">
+          <div class="switch" role="group" aria-label="观察角度">
+            <button type="button" id="bottom" aria-pressed="true">俯看光纹</button>
+            <button type="button" id="cross" aria-pressed="false">横看光路</button>
+          </div>
+          <button type="button" id="save">保存这一帧 ↓</button>
+        </div>
+      </section>
+      <aside class="panel" aria-label="光和水面设置">
+        <div><label for="surface" class="surface-label">水况</label><select id="surface"></select></div>
+        <div class="knobs">
+          <label><span>池深</span><output id="depth-value" for="depth">0.60 m</output><input id="depth" type="range" min=".20" max="1.20" value=".60" step=".01"></label>
+          <label><span>入射角</span><output id="angle-value" for="angle">12°</output><input id="angle" type="range" min="0" max="48" value="12"></label>
+          <label><span>背景波幅</span><output id="height-value" for="height">1.00 倍</output><input id="height" type="range" min="0" max="1.65" value="1" step=".01"></label>
+        </div>
+        <div class="water-actions"><button type="button" id="drop">落一滴水</button><label><input id="tile" type="checkbox" checked>显示池砖</label></div>
+        <p id="status" role="status"></p>
+        <dl class="key"><div><dt>暗处</dt><dd>光线稀疏</dd></div><div><dt>亮纹</dt><dd>多束光线聚拢</dd></div></dl>
+      </aside>
+    </div>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">光落在什么地方</h2>
+      <div><p>水面的斜率决定每束光折向哪里。程序用折射定律求每束光在平池底的落点，再把落到邻近位置的光能相加。池面越平，光分布越均匀。</p>
+      <p>侧视图画出从水面中线入射的一组光束，并将它们投到一个竖直平面，纵向比例随池深调整。水波形状由程序生成，计算取水的折射率为 1.333。<a href="https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission" target="_blank" rel="noopener">折射公式 · PBRT ↗</a></p></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --ground: #e9e5d3;
+  --paper: #f4efdc;
+  --ink: #314b47;
+  --soft: #50645b;
+  --rust: #8c573a;
+  --line: #a5a788;
+  --serif: 'Songti SC', SimSun, 'Noto Serif CJK SC', serif;
+  --mono: Consolas, monospace;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--ground); }
+h1, h2, p, dl, dd { margin: 0; }
+a { color: inherit; text-decoration-color: #7d8d77; text-underline-offset: .24em; }
+button, a, input { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid #a65537; outline-offset: 3px; }
+button { font: inherit; font-size: .77rem; min-height: 2.26rem; color: inherit; cursor: pointer; background: transparent; border: 1px solid var(--line); border-radius: 3px; padding: .33rem .45rem; }
+button:not(:disabled):hover { border-color: var(--ink); background: #e2e7d1; }
+button[aria-pressed='true'], button.focus { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+button[aria-pressed='true']:hover, button.focus:hover { background: #47665a; }
+button:disabled { opacity: .45; cursor: default; }
+.masthead { max-width: 75rem; margin: auto; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem clamp(.95rem, 5.5vw, 4rem); border-bottom: 1px solid var(--line); font-size: .81rem; }
+main { max-width: 75rem; margin: auto; padding: clamp(1.5rem, 4.85vw, 3.12rem) clamp(.95rem, 5.5vw, 4rem) 3.7rem; }
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: .61rem 1.18rem; margin-bottom: 1.07rem; }
+.intro h1 { font: 800 clamp(2.86rem, 9.66vw, 6.4rem)/1.06 var(--serif); letter-spacing: -.11em; margin-left: -.06em; }
+.intro p { font-size: .91rem; color: var(--soft); }
+.table { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .68fr); gap: .79rem; align-items: start; }
+.sand, .control, .profile { min-width: 0; padding: clamp(.5rem, 1.7vw, .9rem); border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); }
+#map { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; cursor: crosshair; border: 1px solid #849d81; touch-action: pan-y; }
+#map.editing { touch-action: none; }
+.caption { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .65rem; font-size: .73rem; color: var(--soft); padding-top: .49rem; }
+.caption span { display: flex; align-items: center; gap: .23rem; }
+.caption i { width: .63rem; aspect-ratio: 1; display: inline-block; border-radius: .16rem; }
+.caption .water { background: #448aa3; }
+.caption .route { background: #eabf65; }
+.control { padding: clamp(.68rem, 2vw, 1.04rem); }
+.tools, .experiments, .points { display: flex; flex-wrap: wrap; gap: .27rem; }
+.tools button { flex: 1; }
+#tool-note { color: var(--soft); font-size: .73rem; line-height: 1.46; margin: .5rem 0 .6rem; }
+.experiments button, .points button { min-height: 2.02rem; font-size: .74rem; }
+.show { display: flex; align-items: center; gap: .19rem; margin: .6rem 0 .42rem; font-size: .78rem; }
+.show input { accent-color: #366e75; }
+.readings { display: grid; gap: .36rem; margin-top: .67rem; padding-top: .62rem; border-top: 1px solid var(--line); }
+.readings > div { display: grid; grid-template-columns: 1fr auto; gap: .3rem; font-size: .77rem; }
+.readings dt { color: var(--soft); }
+.readings dd { font: .82rem var(--mono); text-align: right; }
+#delta, #status { margin-top: .35rem; font-size: .73rem; line-height: 1.49; color: var(--rust); }
+#status { min-height: 1.1em; }
+#download { margin-top: .52rem; }
+.profile { margin-top: .79rem; }
+.profile h2, .principle h2 { font: 800 1.21rem var(--serif); }
+.profile p, .principle p { font-size: .79rem; color: var(--soft); line-height: 1.66; margin-top: .26rem; }
+.profile canvas { display: block; width: 100%; min-height: 5.5rem; height: auto; background: #324b52; border-radius: .2rem; margin-top: .48rem; }
+.principle { display: grid; grid-template-columns: minmax(7rem, .35fr) minmax(0, 1fr); gap: .41rem 1rem; border-top: 1px solid var(--line); margin-top: 1.12rem; padding-top: .9rem; }
+@media (max-width: 45rem) { .table, .principle { grid-template-columns: minmax(0, 1fr); } }

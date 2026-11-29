@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  --paper: #ecdfc8;
+  --white: #f6ecd8;
+  --text: #233f45;
+  --soft: #4c625c;
+  --line: #8c88717a;
+  --sea: #24464f;
+  --serif: 'Songti SC', STSong, SimSun, 'Noto Serif CJK SC', serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--text); }
+button, a { touch-action: manipulation; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #994a35; outline-offset: 4px; }
+.masthead {
+  display: flex; justify-content: space-between; gap: 1rem; max-width: 76rem;
+  margin: auto; padding: 1.1rem clamp(1rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line);
+  font-size: .85rem;
+}
+.masthead a { text-decoration-color: #708376; text-underline-offset: .25em; }
+main { max-width: 76rem; margin: auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 6vw, 4.5rem) 4rem; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.15rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 800 clamp(3.1rem, 10vw, 6rem)/1.1 var(--serif); letter-spacing: -.09em; margin-left: -.045em; }
+.intro p { color: var(--soft); margin-top: .7rem; font-size: .94rem; }
+.switch { display: flex; padding: .18rem; border: 1px solid var(--line); border-radius: 4px; }
+button {
+  font: inherit; color: var(--text); min-height: 2.4rem; padding: .45rem .85rem;
+  border: 1px solid transparent; border-radius: 3px; cursor: pointer; background: transparent;
+}
+.switch button { font-size: .82rem; }
+.switch button[aria-pressed='true'], button:hover { color: var(--white); background: var(--sea); }
+.stage { border: 1px solid #5d786f; padding: .5rem; border-radius: 5px; background: #22434c; }
+#bay {
+  display: block; width: 100%; max-height: min(72vh, 43rem); aspect-ratio: 1112 / 824;
+  border: 1px solid #587676; border-radius: .2rem; cursor: grab; touch-action: pan-y;
+}
+#bay.dragging { cursor: grabbing; }
+.adjustments {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem .9rem;
+  padding: .55rem .7rem .2rem; color: #e4dbc3;
+}
+.adjustments p, .sliders label, .sliders button { font-size: .76rem; }
+.sliders { display: flex; align-items: center; gap: .5rem .85rem; flex-wrap: wrap; }
+.sliders label { display: flex; align-items: center; gap: .35rem; }
+.sliders input { width: clamp(4rem, 13vw, 9rem); accent-color: #edd4a1; }
+.sliders input:focus-visible { outline-color: #efdab6; }
+.sliders button { color: #e4dbc3; border-color: #6b837b; min-height: 2rem; padding: .3rem .5rem; }
+.sliders button:hover { background: #386575; }
+#parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+#parts article { border: 1px solid #9b9a80; border-radius: 4px; overflow: hidden; background: #f5e9d2; }
+#parts canvas { width: 100%; height: auto; display: block; background: #285059; }
+#parts h3 { font: 700 1.22rem var(--serif); }
+#parts h3 span { font: .74rem Consolas, monospace; color: var(--soft); margin-left: .35rem; }
+#parts p { font-size: .78rem; line-height: 1.65; margin-top: .38rem; color: var(--soft); }
+.part-copy { padding: .75rem .85rem .85rem; }
+.make {
+  margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.2rem; display: grid;
+  grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); align-items: start; gap: .9rem 2rem;
+}
+.make h2 { font: 750 clamp(1.42rem, 4vw, 2.05rem) var(--serif); }
+.make p, .make ol { color: var(--soft); line-height: 1.72; font-size: .86rem; }
+.make p { margin-top: .42rem; }
+.make ol { margin: 0; padding-left: 1.5rem; }
+.make li + li { margin-top: .35rem; }
+.make a { font-size: .82rem; font-weight: 700; text-underline-offset: .24em; }
+@media (max-width: 45rem) {
+  #parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .make { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 28rem) {
+  #parts { gap: .45rem; }
+  .part-copy { padding: .55rem; }
+  .stage { padding: .28rem; }
+  .adjustments { padding-inline: .33rem; }
+}
