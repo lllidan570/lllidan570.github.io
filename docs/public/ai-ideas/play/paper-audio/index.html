@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee5">
+  <title>纸声片 · 从黑带里读出声音</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../text-music/score.js"></script>
+  <script defer src="plate.js"></script>
+  <script defer src="bandlimit.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>黑白刻片 / 光学读音</span></div>
+    <header>
+      <div><h1>纸<span>声</span>片</h1><p>黑带每一列的宽度都是一个采样。把纸拍下来，就能沿这些宽度读出声音。</p></div>
+      <a class="paper" href="../output/pdf/paper-audio.pdf">打印《拎灯上楼》 ↗<small>纸张版 · 6.40 秒</small></a>
+    </header>
+    <div class="actions" aria-label="选择声音或图像">
+      <input type="file" id="sound-file" accept="audio/*" hidden>
+      <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" id="open-sound">打开音频…</button>
+      <button type="button" id="open-image">读声片图片…</button>
+      <button type="button" id="demo">拎灯上楼</button>
+    </div>
+    <section id="align" class="align" aria-labelledby="align-title" hidden>
+      <div class="align-header"><h2 id="align-title">给照片找四个角</h2><button type="button" id="align-close">关闭照片</button></div>
+      <p id="alignment" role="status"></p>
+      <canvas id="photo" width="0" height="0" aria-label="待校正的声片照片"></canvas>
+      <div class="actions"><button type="button" id="align-undo">撤一步</button><button type="button" id="align-reset">重新点</button></div>
+    </section>
+    <div class="workspace">
+      <section class="print" aria-labelledby="plate-title">
+        <div class="plate-head"><h2 id="plate-title">当前声片</h2><span id="sheet-info"></span></div>
+        <div class="image"><canvas id="plate" width="1920" height="1312" role="img" aria-label="纸上黑白声轨"></canvas><span id="cue" aria-hidden="true" hidden></span></div>
+        <p>从上到下读。点声片上的进度位置，可以从那里开始听。</p>
+      </section>
+      <section class="controls" aria-labelledby="reader-title">
+        <h2 id="reader-title">试听与读回</h2>
+        <p id="label"></p>
+        <div class="playback">
+          <button type="button" id="original">听原声</button>
+          <button type="button" id="decoded">听读回的声音</button>
+          <button type="button" id="stop" disabled>停止</button>
+        </div>
+        <label for="progress" class="hidden-label">播放进度</label><progress id="progress" max="1" value="0"></progress>
+        <p id="elapsed"></p>
+        <fieldset>
+          <legend>刻片采样方式</legend>
+          <label><input type="radio" name="mode" value="paper" checked> 纸张版，4 kHz</label>
+          <label><input type="radio" name="mode" value="screen"> 屏幕版，8 kHz</label>
+        </fieldset>
+        <div id="clip-area" class="clip" hidden>
+          <label for="offset">从原声的 <output id="offset-label" for="offset">0.00</output> 秒刻起</label>
+          <input type="range" id="offset" min="0" max="0" value="0" step="0.01">
+        </div>
+        <div class="exports"><button type="button" id="save-png">导出声片 PNG</button><button type="button" id="save-wav">导出读回 WAV</button></div>
+        <p id="status" role="status"></p>
+        <p class="help">每张片最多约 6.9 秒，为单声道。纸张版用较宽的条纹；拍照时对准整页，留下四个定位方块。</p>
+      </section>
+    </div>
+    <footer><p>黑带宽度借鉴电影的变面积光学声轨。这里让每一行装一段声轨，并加上了定位点和黑白校准条。<a href="https://www.oscars.org/sites/oscars/files/motion_picture_sound_engineering.pdf">电影录音资料 ↗</a></p></footer>
+  </main>
+</body>
+</html>

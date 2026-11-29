@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee8d9">
+  <title>纸上起风</title>
+  <link rel="stylesheet" href="relief.css">
+  <script defer src="dies.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="bench.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#print">取用预制模型 ↓</a></header>
+  <main>
+    <header class="intro"><h1>纸上起风</h1><p>在两片凹凸之间，压出一只燕子。</p></header>
+    <div class="workbench">
+      <section class="viewer" aria-label="凹凸模三维预览">
+        <canvas id="model" width="980" height="690" role="img" aria-label="燕影凸模和凹模的三维预览"></canvas>
+        <div class="view-bar">
+          <div id="views" role="group" aria-label="预览方式">
+            <button type="button" data-view="pair" aria-pressed="true">并排</button>
+            <button type="button" data-view="male" aria-pressed="false">凸模</button>
+            <button type="button" data-view="female" aria-pressed="false">凹模</button>
+            <button type="button" data-view="cut" aria-pressed="false">合模剖面</button>
+          </div>
+          <p id="hint">拖动画面，转动模具。</p>
+        </div>
+        <div class="orient" id="orientation">
+          <label>转角 <input id="yaw" type="range" min="-180" max="180" value="-24"></label>
+          <label>俯角 <input id="tilt" type="range" min="22" max="85" value="58"></label>
+          <button type="button" id="reset-view">回正</button>
+        </div>
+        <label id="slice-row" hidden>剖切位置 <select id="slice"><option value="middle">图案中线</option><option value="pin">穿过定位销</option></select></label>
+      </section>
+      <aside class="panel" aria-label="设计与导出">
+        <p class="measure">44 × 44 mm</p>
+        <label class="motif" for="motif"><span>图案</span><select id="motif"></select></label>
+        <div class="knobs">
+          <label><span>凸起高度</span><output id="height-value" for="height">0.82 mm</output><input id="height" type="range" min=".5" max="1.15" step=".01" value=".82"></label>
+          <label><span>凹槽留边</span><output id="slack-value" for="slack">0.40 mm</output><input id="slack" type="range" min=".2" max=".7" step=".01" value=".4"></label>
+        </div>
+        <div class="download"><button id="male" type="button" class="primary">凸模 STL ↓</button><button id="female" type="button">凹模 STL ↓</button></div>
+        <p id="status" role="status"></p>
+        <p class="help">两块模具绘制为底面向下、纹样向上的打印姿态。压印时把凹模沿左右翻面，让两个定位销进入定位孔。</p>
+      </aside>
+    </div>
+    <section class="print" id="print" aria-labelledby="print-title">
+      <div><h2 id="print-title">燕影预制件</h2><p>左右是一对，尺寸单位为毫米。</p></div>
+      <div class="parts"><a href="swift-male.stl" download>燕影 · 凸模 ↓</a><a href="swift-female.stl" download>燕影 · 凹模 ↓</a></div>
+      <ol>
+        <li>导入同一组 STL，保持 100% 尺寸。两块底面都平放，各自带图案的一面朝上。</li>
+        <li>先翻面空合，核对两只定位销的朝向。把一小片纸夹在中间，再逐步压紧。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
