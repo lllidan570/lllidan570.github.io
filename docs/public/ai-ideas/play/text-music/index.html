@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee7d4">
+  <title>字音织机</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="score.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <h1>字音织机</h1>
+      <p>写一句话，听文字走过音阶。标点留出空拍，同一句话可以换一种调式和音色。</p>
+    </header>
+    <div class="workspace">
+      <section class="input-card" aria-label="文字和配器">
+        <div class="input-head"><label for="words">你的句子</label><span id="count">0 / 96</span></div>
+        <textarea id="words" rows="4" maxlength="384" spellcheck="false" placeholder="写一句话……">潮水退下去的时候，窗台上还亮着一盏小灯。</textarea>
+        <div class="settings">
+          <label>调式 <select id="scale"><option value="pentatonic">五声音阶</option><option value="dorian">多利亚</option><option value="minor">自然小调</option></select></label>
+          <label>音色 <select id="instrument"><option value="felt">毛毡琴</option><option value="glass">玻璃铃</option><option value="wind">木吹管</option></select></label>
+        </div>
+        <label for="bpm" class="pace-label">速度 <span><output id="bpm-value" for="bpm">96</output> BPM</span></label>
+        <input type="range" id="bpm" min="64" max="150" value="96">
+        <div class="transport">
+          <button class="play" type="button" id="play">▶ 播放</button>
+          <span id="clip-length"></span>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+      <section class="score-card" aria-labelledby="score-title">
+        <div class="score-header"><h2 id="score-title">钢琴卷</h2><span id="roll-summary"></span></div>
+        <div class="roll"><canvas id="roll" aria-hidden="true"></canvas></div>
+        <div class="score-actions">
+          <div class="score-key"><span><i></i>字音</span><span><i></i>低音伴奏</span></div>
+          <div class="exports"><button id="midi" type="button">导出 MIDI</button><button id="wav" type="button">导出 WAV</button></div>
+        </div>
+      </section>
+    </div>
+    <section class="tokens" aria-labelledby="tokens-title">
+      <div class="score-header"><h2 id="tokens-title">逐字试听</h2><span id="selection">点一个字单独听</span></div>
+      <div class="glyphs" id="glyphs"></div>
+    </section>
+  </main>
+</body>
+</html>

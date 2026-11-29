@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --paper: #f4eedf;
+  --ivory: #fcf7e9;
+  --ink: #372e2b;
+  --muted: #695d55;
+  --rule: #d7c8b4;
+  --lead: #b24635;
+  --bass: #4d6659;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  font: 15px/1.5 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 40% 0, #fff9e7, transparent 55rem); }
+h1, h2, p { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button:disabled { opacity: .48; }
+button:enabled, input[type="range"] { cursor: pointer; }
+:is(button, input, textarea, select):focus-visible { outline: 2px solid var(--lead); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.shell { width: min(100% - 56px, 1130px); margin: 0 auto; padding: 32px 0; }
+.intro { border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 17px; }
+h1 { font: 650 clamp(43px, 7vw, 68px)/1.13 "Noto Serif SC", Songti SC, SimSun, Georgia, serif; letter-spacing: .055em; }
+.intro p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.workspace { display: grid; grid-template-columns: 306px minmax(0, 1fr); gap: 12px; }
+.input-card, .score-card, .tokens { border: 1px solid var(--rule); border-radius: 10px; background: var(--ivory); }
+.input-card, .score-card, .tokens { padding: 15px; min-width: 0; }
+.input-head, .pace-label, .transport, .score-header, .score-actions { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
+.input-head label, h2 { font-size: 15px; font-weight: 700; }
+.input-head span, .pace-label span, .transport span, .score-header span { font: 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
+textarea { display: block; width: 100%; min-height: 102px; padding: 10px; border: 1px solid #c8b6a0; border-radius: 7px; resize: vertical; margin: 8px 0 12px; background: #fcf1da; color: var(--ink); font: 16px/1.65 "Noto Serif SC", Songti SC, SimSun, Georgia, serif; }
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.settings label, .pace-label { font-size: 12px; color: var(--muted); }
+.settings select { display: block; width: 100%; min-width: 0; height: 34px; padding: 4px 6px; margin-top: 4px; border: 1px solid var(--rule); border-radius: 6px; background: #fcf6e7; color: var(--ink); font-size: 12px; }
+.pace-label { margin-top: 10px; }
+#bpm { display: block; width: 100%; margin: 5px 0 10px; accent-color: var(--lead); }
+.transport { align-items: center; }
+.play, .exports button { min-height: 34px; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; white-space: nowrap; font-size: 12px; }
+.play { background: #a64234; border-color: #a64234; color: #fff3dc; min-width: 84px; font-weight: 650; }
+.play:hover:enabled { background: #863427; }
+.status { color: #883829; font-size: 12px; }
+.status:not(:empty) { margin-top: 7px; }
+.score-card { display: flex; flex-direction: column; justify-content: space-between; }
+.roll { min-height: 200px; flex: 1; position: relative; margin: 11px 0 10px; overflow: hidden; border: 1px solid var(--rule); border-radius: 5px; background: #f5ead4; }
+.roll canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.score-actions { align-items: center; flex-wrap: wrap; }
+.score-key, .exports { display: flex; flex-wrap: wrap; gap: 6px; }
+.score-key { gap: 10px; font-size: 11px; color: var(--muted); }
+.score-key span { white-space: nowrap; }
+.score-key i { display: inline-block; width: 11px; height: 5px; background: var(--lead); margin-right: 4px; vertical-align: .08em; }
+.score-key span:nth-child(2) i { background: var(--bass); }
+.exports button { color: var(--ink); background: #fcf5e3; }
+.exports button:hover:enabled { background: #eee1c8; }
+.tokens { margin-top: 12px; }
+.glyphs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.glyph { width: 38px; min-height: 37px; display: grid; place-items: center; color: var(--ink); border: 1px solid var(--rule); border-radius: 5px; background: #f8efd8; font: 15px/1 "Microsoft YaHei UI", system-ui, sans-serif; }
+button.glyph:hover { background: #eddbc2; }
+.glyph.hot { background: #a64234; color: #fff3dc; border-color: #a64234; }
+.glyph.rest { background: #eee5d2; color: var(--muted); border-style: dashed; }
+@media (max-width: 790px) {
+  .shell { width: calc(100% - 32px); padding-top: 22px; }
+  .workspace { grid-template-columns: 248px minmax(0, 1fr); }
+  .score-header span { font-size: 11px; }
+}
+@media (max-width: 650px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .input-card, .score-card, .tokens { padding: 12px; }
+  .intro p { font-size: 13px; }
+  .roll { min-height: 175px; }
+}

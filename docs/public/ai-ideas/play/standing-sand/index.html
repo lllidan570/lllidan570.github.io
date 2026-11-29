@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee8d8">
+  <title>砂谱</title>
+  <link rel="stylesheet" href="sand.css">
+  <script defer src="modes.js"></script>
+  <script defer src="plate.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#principle">振型原理 ↓</a></header>
+  <main>
+    <header class="intro"><h1>砂谱</h1><p>按住频率，换一个纹样。</p></header>
+    <div class="bench">
+      <section class="sample" aria-label="方膜图样">
+        <canvas id="plate" width="680" height="680" role="img" aria-label="砂粒在方膜上聚拢成驻波节点纹样"></canvas>
+        <div class="plate-foot">
+          <div id="view-switch" role="group" aria-label="图样显示方式">
+            <button id="sand-view" aria-pressed="true" type="button">砂粒</button>
+            <button id="amplitude-view" aria-pressed="false" type="button">振幅</button>
+          </div>
+          <div class="export"><button id="export" type="button">保存图样 ↓</button></div>
+        </div>
+      </section>
+      <aside class="controls" aria-label="调节频率和振型">
+        <div class="display"><span id="frequency">627.1</span><small>Hz</small></div>
+        <label class="selection" for="sums"><span>共振档</span><select id="sums"></select></label>
+        <div class="actions">
+          <button id="listen" class="listen" type="button">试听这个音</button>
+          <button id="pour" type="button">重新撒砂</button>
+        </div>
+        <section class="mix" aria-labelledby="mix-title">
+          <div><h2 id="mix-title">同频振型</h2><p>改变下方比重，听到的音高仍相同。</p></div>
+          <div id="weights"></div>
+        </section>
+        <p id="message" role="status"></p>
+      </aside>
+    </div>
+    <section class="specimens" aria-labelledby="specimens-title">
+      <h2 id="specimens-title">试一组纹样</h2>
+      <p>比较「金鱼阵」和「方眼」。它们都在 550 Hz，却会留下不同的线。</p>
+      <div id="samples"></div>
+    </section>
+    <section id="principle" class="principle" aria-labelledby="principle-title">
+      <h2 id="principle-title">砂落到哪里</h2>
+      <div>
+        <p>方膜的四条边固定。模态编号为 <em>(m, n)</em> 时，沿两个方向各有 <em>m</em> 和 <em>n</em> 段波瓣。<em>m² + n²</em> 相同的模态具有同一共振频率，可以叠加。</p>
+        <p>正、负振幅用两种颜色显示，深色线是振幅为零的节点。这里用计算得到的振幅引导砂粒向这些节点移动。试听用 <em>(1, 1)</em> 定为 110 Hz，并按频率比合成纯音。<a href="https://www.acs.psu.edu/drussell/Demos/rect-membrane/rect-mem.html" target="_blank" rel="noopener">Penn State 方膜振型 ↗</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171d2a">
+  <title>错拍钟</title>
+  <link rel="stylesheet" href="clock.css">
+  <script defer src="rhythm.js"></script>
+  <script defer src="transport.js"></script>
+  <script defer src="wheels.js"></script>
+  <script defer src="../text-music/score.js"></script>
+  <script defer src="session.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="first-loop.wav" download="错拍钟-逐个迟到.wav">下载示例音轨 ↓</a></header>
+  <main>
+    <header class="intro"><h1>错拍钟</h1><p>三只轮共走同一节拍，各有自己的格数。</p></header>
+    <div class="workbench">
+      <section class="scope" aria-label="三轨节拍轮">
+        <canvas id="wheels" width="788" height="788" role="img" aria-label="黄色、蓝色和粉色节拍轮"></canvas>
+      </section>
+      <aside class="control" aria-label="播放与导出">
+        <button id="play" type="button" aria-pressed="false">▷ 开始播放</button>
+        <label class="tempo"><span>速度</span><output id="tempo-value" for="tempo">112 BPM</output><input id="tempo" type="range" min="60" max="180" value="112"></label>
+        <label class="preset"><span>选一段</span><select id="preset"></select></label>
+        <div class="measure"><span>回到起点</span><strong id="cycle">280 格</strong><span id="cycle-time">37.50 秒</span></div>
+        <p class="cycle-note">每四格为一拍。三只轮都回到第 1 格时，整段节奏才重新开始。</p>
+        <div class="files">
+          <div><button id="loop-save" type="button">导出完整循环 WAV</button><button id="excerpt" type="button">导出前 16 秒</button></div>
+          <div><button id="project-save" type="button">保存节奏 JSON</button><button id="open" type="button">导入节奏</button><input id="project" type="file" accept=".json,application/json" hidden></div>
+        </div>
+        <p id="status" role="status"></p>
+      </aside>
+    </div>
+    <section class="sequencer" aria-labelledby="sequencer-title">
+      <div class="seq-head"><h2 id="sequencer-title">节奏格</h2><p>点击一格，依次切换静音、轻击和重击。</p></div>
+      <div id="tracks"></div>
+    </section>
+  </main>
+</body>
+</html>
