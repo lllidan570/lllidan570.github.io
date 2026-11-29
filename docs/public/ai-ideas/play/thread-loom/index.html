@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe6d5">
+  <title>线画工坊 · 一根线绕到底</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../one-cut-zine/zine.js"></script>
+  <script defer src="loom.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="workbench.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>连续绕线 / 圆框制作图</span></div>
+    <header>
+      <div><h1>线画<span>工坊</span></h1><p>让一根线在钉位之间来回。细线叠在一起，慢慢有了图像。</p></div>
+      <div class="files"><button type="button" id="choose">换成自己的图…</button><input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="raven">用渡鸦示例</button></div>
+    </header>
+    <div class="desk">
+      <section class="frame" aria-label="圆框预览">
+        <div class="frame-head"><span id="subject">渡鸦</span><div class="files"><button type="button" id="art" aria-pressed="true">线画</button><button type="button" id="sample" aria-pressed="false">底图</button></div></div>
+        <canvas id="panel" width="780" height="780" role="img" aria-label="圆框中的绕线预览"></canvas>
+        <div class="frame-foot"><span>顶部 1 号，顺时针编号</span><span id="readout"></span></div>
+      </section>
+      <div class="rail">
+        <section class="parameters" aria-labelledby="parameters-title">
+          <h2 id="parameters-title">排线参数</h2>
+          <div class="fields">
+            <label>钉位 <select id="pins"><option>72</option><option>96</option><option>128</option><option selected>160</option><option>192</option></select></label>
+            <label>线段上限 <input type="number" id="budget" min="100" max="4500" step="1" value="2200" required></label>
+            <label>圆框直径（mm） <input type="number" id="width" min="90" max="180" step="1" value="174" required></label>
+          </div>
+          <div class="tone"><label for="tone">底图墨色 <output id="tone-value" for="tone">106%</output></label><input type="range" id="tone" min="58" max="155" step="1" value="106"></div>
+          <div class="files"><button type="button" class="primary" id="solve">排线</button><button type="button" id="cancel" hidden>取消</button><progress id="progress" aria-label="排线进度" hidden max="1"></progress></div>
+          <p id="status" role="status">准备示例。</p>
+        </section>
+        <section class="route" aria-labelledby="route-title">
+          <h2 id="route-title">绕到哪一步</h2>
+          <div class="cursor"><div><span>现在</span><strong id="from">1</strong></div><div><span id="via">下一钉</span><strong id="to">—</strong></div><div><span>已绕 / 总段数</span><strong id="stitches">—</strong></div></div>
+          <div class="navigation"><button type="button" id="prev" aria-label="前一段" disabled>←</button><label for="step" class="hidden-label">已绕过的线段</label><input type="range" id="step" min="0" max="0" step="1" value="0" disabled><button type="button" id="next" aria-label="后一段" disabled>→</button><button type="button" id="start" disabled>回到起点</button></div>
+          <p id="spend">估算用线按钉位之间的直线距离计算。</p>
+        </section>
+        <section class="output" aria-labelledby="output-title">
+          <h2 id="output-title">制作文件</h2>
+          <div class="files"><button type="button" id="save-route" disabled>绕线 CSV</button><button type="button" id="save-template" disabled>钉位 PDF</button><button type="button" id="save-art" disabled>线画 PNG</button></div>
+          <p>CSV 的 cross 是跨过圆面，rim 是沿框去相邻钉位。PDF 按实际大小打印。</p>
+        </section>
+      </div>
+    </div>
+    <footer><span>根据当前明暗，在同一根线的末端选下一条直线。圆面没有合适的线时，先沿圆框移动。</span><a href="https://www.cg.tuwien.ac.at/research/publications/2018/Birsak2018-SA/">计算线画研究 ↗</a></footer>
+  </main>
+</body>
+</html>

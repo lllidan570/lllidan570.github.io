@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  --paper: #192d33;
+  --soft: #b6cbbb;
+  --ink: #f3ead1;
+  --line: #4d6865;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.5 "Microsoft YaHei UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 65% 0%, #2c4648, transparent 54rem); }
+h1, p, figure { margin: 0; }
+.shell { width: min(100% - 50px, 980px); margin: 0 auto; padding: 30px 0 25px; }
+header { margin-bottom: 15px; }
+h1 { color: var(--ink); font: 650 clamp(42px, 7vw, 67px)/1.14 "Noto Serif SC", KaiTi, Georgia, serif; letter-spacing: .07em; }
+header p { color: var(--soft); font-size: 14px; margin-top: 9px; }
+.plate { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 6px; }
+.explorer { border: 1px solid var(--line); border-radius: 7px; background: #20373d; padding: 13px; }
+.level { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.level output { color: #f7c48e; font: 12px Consolas, monospace; }
+input { display: block; width: 100%; accent-color: #dfae7a; margin: 5px 0 10px; cursor: pointer; }
+.boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.boards canvas { display: block; width: 100%; height: auto; border-radius: 5px; }
+.boards figcaption { margin-top: 5px; color: var(--ink); font-size: 12px; }
+.summary { color: var(--soft); font-size: 12px; margin-top: 7px; }
+footer { display: flex; justify-content: end; gap: 10px; flex-wrap: wrap; margin-top: 11px; }
+footer a { color: var(--ink); font-size: 12px; text-underline-offset: 4px; }
+:is(a, input):focus-visible { outline: 2px solid #efc289; outline-offset: 4px; }
+@media (max-width: 530px) {
+  .shell { width: calc(100% - 24px); padding-top: 18px; }
+  .boards { gap: 4px; }
+  .explorer { padding: 9px; }
+  header p { font-size: 13px; }
+}
