@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17202e">
+  <title>档案星图</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="graph.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro"><div><h1>档案星图</h1><p>把一批 Markdown 笔记连成图，找出没有被引用的文章和接不到目标的链接。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="toolbar">
+      <label class="file primary">打开笔记 <input id="files" type="file" accept=".md,.markdown" multiple></label>
+      <label class="file">打开文件夹 <input id="folder" type="file" webkitdirectory multiple></label>
+      <button type="button" id="example">看示例</button>
+      <span id="summary" class="summary"></span>
+    </div>
+    <p id="message" role="status"></p>
+    <div class="workspace">
+      <section class="panel map" aria-labelledby="graph-title">
+        <div class="heading"><h2 id="graph-title">引用图</h2><div class="zoom"><button type="button" id="smaller" aria-label="缩小">−</button><button type="button" id="home" aria-label="恢复视图">⌖</button><button type="button" id="larger" aria-label="放大">+</button></div></div>
+        <div class="stage"><canvas id="graph" role="img" aria-label="Markdown 引用关系图。点击节点查看说明，拖动平移。"></canvas></div>
+        <p id="group-reading" class="small"></p>
+      </section>
+      <aside class="panel inspector" aria-label="寻找和阅读笔记">
+        <div class="search">
+          <label for="query">找标题、路径或标签</label><input id="query" type="search" autocomplete="off">
+          <select id="notes" aria-label="选择笔记"></select>
+        </div>
+        <div class="note" id="note-body" hidden>
+          <h2 id="note-title"></h2><p id="note-path" class="small"></p>
+          <p id="note-tags" class="small"></p>
+          <div id="related" class="related"></div>
+          <details class="excerpt" open><summary id="excerpt-title">原文预览</summary><pre id="excerpt"></pre></details>
+        </div>
+      </aside>
+    </div>
+    <details class="panel problems" id="problems">
+      <summary>未解析的引用 <span id="problem-count"></span></summary>
+      <div class="problem-tools"><button id="csv" type="button">导出问题 CSV</button><span id="more" class="small"></span></div>
+      <div class="problem-table"><table><thead><tr><th scope="col">来源</th><th scope="col">目标</th><th scope="col">原因</th></tr></thead><tbody id="problem-rows"></tbody></table></div>
+      <p id="no-problems" class="small" hidden>没有待核对的引用。</p>
+    </details>
+  </main>
+</body>
+</html>
