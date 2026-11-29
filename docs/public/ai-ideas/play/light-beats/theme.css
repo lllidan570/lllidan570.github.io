@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --bg: #1a1321;
+  --panel: #23182b;
+  --rule: #443249;
+  --ink: #f4ebf5;
+  --soft: #b8a8bf;
+  --amber: #ffcd7a;
+  --mint: #83ebcb;
+  --accent: #f2a8c7;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.45 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(ellipse at 64% 0, #38213a, transparent 52rem); }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+.shell { max-width: 1080px; width: calc(100% - 52px); margin: 0 auto; padding: 35px 0 26px; }
+.intro { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 18px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(39px, 6vw, 67px); line-height: 1.1; font-weight: 720; letter-spacing: -.05em; }
+h1 span { color: var(--accent); margin-left: .08em; }
+.intro p { margin-top: 8px; color: var(--soft); font-size: 14px; }
+.progress { color: var(--soft); text-align: right; white-space: nowrap; font-size: 12px; }
+.progress strong { display: block; color: var(--accent); font: 21px/1.2 var(--mono); margin-bottom: 4px; }
+.stage-picker { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.stage-picker button, .controls button, .hint-wrap button, .next { border: 1px solid var(--rule); border-radius: 7px; min-height: 36px; padding: 6px 11px; color: var(--soft); background: #261b2e; font-size: 13px; }
+.stage-picker button:hover, .controls button:hover:enabled, .hint-wrap button:hover:enabled { background: #37263f; color: var(--ink); }
+.stage-picker button[aria-pressed="true"] { border-color: #925573; color: #ffd7e7; background: #56354f; }
+.stage-picker .level-number { margin-right: 6px; font-family: var(--mono); }
+.stage-picker .finished { color: var(--mint); margin-left: 5px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 13px; align-items: start; }
+.machine, .console { background: var(--panel); border: 1px solid var(--rule); border-radius: 11px; min-width: 0; }
+.machine { padding: 11px; }
+.board { position: relative; isolation: isolate; background: #382940; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); aspect-ratio: var(--columns) / var(--rows); gap: 1px; border: 1px solid #4f3a57; border-radius: 7px; overflow: hidden; }
+#beams { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tile { position: relative; display: grid; place-items: center; color: var(--soft); background: radial-gradient(ellipse at 48% 43%, #241b33, #1a1425); min-width: 0; min-height: 0; }
+.tile.wall { background: repeating-linear-gradient(135deg, #392943, #392943 4px, #2b2033 4px, #2b2033 8px); }
+.tile.emitter, .tile.receiver, .tile.mirror, .tile.delay { background: #30233b; }
+.tile.amber { --signal: var(--amber); }
+.tile.mint { --signal: var(--mint); }
+.tile .glyph { position: relative; z-index: 3; display: grid; place-items: center; width: 45%; height: 45%; border-radius: 50%; pointer-events: none; }
+.tile.emitter .glyph { background: var(--signal); box-shadow: 0 0 11px color-mix(in srgb, var(--signal), transparent 55%); clip-path: polygon(50% 6%, 96% 89%, 50% 71%, 4% 89%); transform: rotate(var(--quarter)); }
+.tile.receiver .glyph { border: 2px solid var(--signal); background: #1c1527; }
+.tile.receiver.arrived .glyph::after { content: ""; width: 55%; height: 55%; border-radius: 50%; background: var(--signal); box-shadow: 0 0 9px var(--signal); }
+button.tile { border: 0; padding: 0; width: 100%; height: 100%; }
+button.tile:hover { background: #503650; }
+button.tile:focus-visible { outline-offset: -3px; z-index: 4; }
+button.tile.suggested { box-shadow: inset 0 0 0 2px var(--accent); }
+.tile.mirror .glyph { width: 53%; height: 4px; border-radius: 4px; background: #e7dbf6; box-shadow: 0 0 7px #ddc5f578; transform: rotate(var(--tilt)); }
+.tile.delay .glyph { color: #f5d8fa; border: 1px solid #bc8bcf; background: #4b3156; font: 14px var(--mono); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+button.pulse { color: #2c1520; background: var(--accent); border-color: #ec9abd; font-weight: 650; }
+button.pulse:hover:enabled { color: #2c1520; background: #ffd0e3; }
+.console { padding: 15px; }
+.goal h2 { font-size: 17px; }
+.goal p { color: var(--soft); font-size: 13px; margin-top: 5px; }
+.telemetry { display: grid; gap: 5px; margin: 14px 0 11px; }
+.signal { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--rule); background: #1c1425; border-radius: 7px; padding: 7px 8px; font-size: 12px; }
+.signal span:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); margin-right: 6px; vertical-align: .08em; }
+.signal.amber { --signal: var(--amber); }
+.signal.mint { --signal: var(--mint); }
+.signal span:last-child { color: var(--signal); font-family: var(--mono); white-space: nowrap; }
+.status { min-height: 19px; font-size: 13px; color: var(--soft); }
+.status[data-result="matched"] { color: var(--mint); }
+.status[data-result="mismatch"] { color: var(--amber); }
+.hint-wrap { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 11px; }
+#hint-text:empty { display: none; }
+#hint-text { font-size: 12px; color: var(--accent); line-height: 1.55; margin-top: 7px; }
+.next { width: 100%; margin-top: 12px; }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 28px); padding-top: 22px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .machine { padding: 8px; }
+  .console { padding: 12px; }
+}
+@media (max-width: 420px) {
+  .intro p, .stage-picker button { font-size: 12px; }
+  .stage-picker button { flex: 1 1 calc(50% - 5px); }
+  .tile.delay .glyph { width: 62%; height: 62%; font-size: 11px; }
+  .tile.mirror .glyph { height: 3px; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1ece0">
+  <title>一刀小志</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="zine.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><h1>一刀小志</h1><p>写八页，把它们排到同一张纸上。沿中间剪一条缝，就能折成一本小册子。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="workspace">
+      <section class="sheet" aria-labelledby="sheet-title">
+        <div class="sheet-head"><h2 id="sheet-title">展开拼版</h2><label><input id="guides" type="checkbox" checked> 显示折线和剪线</label></div>
+        <canvas id="sheet" role="img" aria-label="横向 A4 八页拼版，第一排倒置。"></canvas>
+        <div class="exports"><button id="pdf" type="button" class="primary">导出 A4 PDF</button><a href="../output/pdf/one-cut-zine.pdf">下载印好的示例</a></div>
+        <p id="warning" role="status"></p>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="editor-head"><h2 id="editor-title">编辑页面</h2><button type="button" id="reset">恢复示例</button></div>
+        <div class="pages" id="pages" role="group" aria-label="按阅读顺序选页"></div>
+        <label for="title">标题</label><textarea id="title" rows="2" maxlength="44"></textarea>
+        <label for="body">正文</label><textarea id="body" rows="5" maxlength="140"></textarea>
+        <label for="icon">页眉图案</label><select id="icon"></select>
+      </section>
+    </div>
+    <details class="fold">
+      <summary>怎样把它折成书</summary>
+      <ol>
+        <li>选择 A4 横向、单面、实际大小。让折痕按纸张的边沿对齐。</li>
+        <li>先压出横向中线和竖向中线，再把左右短边各折到竖向中线上。展开后有八格。</li>
+        <li>只沿横向中线，剪开中间两格的长度。从左起第一条竖折线剪到第三条。</li>
+        <li>沿横向中线将印面朝外对折，从两端向中间推。剪缝鼓成菱形后压平，围成十字。</li>
+        <li>把十字的四翼沿折痕合起，让第 1 页在外面作封面，第 8 页作封底。</li>
+      </ol>
+      <a href="https://booklyn.org/wp-content/uploads/2024/09/BPL-Zine-Handbook-5.3-x-8.3-in-Final-sm.pdf">图解 · Brooklyn Public Library 折纸指南</a>
+    </details>
+  </main>
+</body>
+</html>

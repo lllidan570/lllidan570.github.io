@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ebe3d3">
+  <title>镜筒回信</title>
+  <link rel="stylesheet" href="mirror.css">
+  <script defer src="rays.js"></script>
+  <script defer src="letter.js"></script>
+  <script defer src="../one-cut-zine/zine.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="../output/pdf/mirror-letter.pdf" download>下载示例 A4 ↓</a></header>
+  <main>
+    <header class="intro"><h1>镜筒回信</h1><p>纸上的图拐了个弯，在圆柱镜里重新拼起来。</p></header>
+    <div class="desk">
+      <div class="plates">
+        <figure><canvas id="paper" width="840" height="1188" role="img" aria-label="围绕圆柱落点扇形拉开的 A4 图案"></canvas><figcaption>纸上的图</figcaption></figure>
+        <figure><canvas id="mirror" width="420" height="594" role="img" aria-label="从观察点看进圆柱镜，一幅可复原的图案"></canvas><figcaption>镜里的图</figcaption></figure>
+      </div>
+      <aside class="control" aria-label="制图和观察">
+        <label class="slider"><span>圆柱镜直径</span><output id="diameter-value" for="diameter">54 mm</output><input type="range" id="diameter" min="44" max="64" step="1" value="54"></label>
+        <div class="image-actions"><button id="upload" type="button">换一张图</button><button id="reset" type="button">恢复示例</button><input type="file" id="file" accept="image/*" hidden></div>
+        <div class="observe">
+          <h2>挪动观察点</h2>
+          <label class="slider"><span>左右</span><output id="sway-value" for="sway">0 mm</output><input type="range" id="sway" min="-30" max="30" value="0"></label>
+          <label class="slider"><span>高低</span><output id="lift-value" for="lift">0 mm</output><input type="range" id="lift" min="-36" max="36" value="0"></label>
+          <button id="align" type="button">回到观察点</button>
+        </div>
+        <button id="export" type="button" class="export">打印当前 A4 图纸 ↓</button>
+        <p id="status" role="status"></p>
+      </aside>
+    </div>
+    <section class="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">把圆柱摆到纸上</h2>
+      <div><p>按实际大小打印，把高至少 75 mm 的圆柱镜贴齐虚线圆。眼睛在图纸中线上，距圆心水平 270 mm，离纸面高 210 mm。</p><p>制图时从眼睛反向追踪每束光，求出它经圆柱镜折返后在纸上的落点。镜中的预览也通过纸图反算。<a href="https://www.cristal.univ-lille.fr/~decomite/anamorphoses/generalMethod.html" target="_blank" rel="noopener">圆柱镜制图方法 ↗</a></p></div>
+    </section>
+  </main>
+</body>
+</html>

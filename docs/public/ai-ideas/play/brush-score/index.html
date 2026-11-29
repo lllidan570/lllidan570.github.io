@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8db">
+  <title>折枝画谱 · 用中文写图案</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="language.js"></script>
+  <script defer src="presets.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>从指令到笔划</span></div>
+    <header>
+      <div><h1>折枝<span>画谱</span></h1><p>写下笔怎么走，转过几度，在哪一边留下倒影。</p></div>
+      <div class="examples" role="group" aria-label="载入画谱示例" id="examples"></div>
+    </header>
+    <div class="workbench">
+      <section class="left" aria-labelledby="edit-title">
+        <div class="step-head"><h2 id="edit-title">编写画谱</h2><button type="button" id="open">打开文本…</button><input id="file" type="file" accept="text/plain,.txt,.score" hidden></div>
+        <label for="score" class="hidden-label">画谱指令</label>
+        <textarea id="score" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="run-row">
+          <button type="button" id="run" class="primary">运行</button><span>Ctrl + Enter</span><button type="button" id="locate" hidden>定位错误</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="right" aria-labelledby="print-title">
+        <div class="step-head"><h2 id="print-title">画纸</h2><output id="stats"></output></div>
+        <canvas id="page" width="900" height="790" role="img" aria-label="当前画谱绘制的图案"></canvas>
+        <div class="time">
+          <button type="button" id="replay">逐笔回放</button><label for="cursor" class="hidden-label">笔划进度</label><input type="range" id="cursor" min="0" max="1" value="0" step="1"><output id="current" for="cursor">—</output>
+        </div>
+      </section>
+    </div>
+    <div class="tools">
+      <button type="button" id="save-score">保存画谱文本</button><button type="button" id="save-art">保存图案 PNG</button><label><input type="checkbox" id="transparent"> 导出透明底</label>
+    </div>
+    <details>
+      <summary>指令速查</summary>
+      <dl>
+        <div><dt>走 20 · 转 45</dt><dd>沿笔头走 20，顺时针转 45°。用负数可以后退或逆转。</dd></div>
+        <div><dt>弧 30 90 · 点 2</dt><dd>画半径 30 的四分之一圆，转过 90°。点的半径是 2。</dd></div>
+        <div><dt>移 6 -4 · 提 · 落</dt><dd>向前 6，向左 4，途中不画线。提笔和落笔控制「走」与「弧」。</dd></div>
+        <div><dt>宽 1.5 · 淡 .6 · 缩 .8</dt><dd>换笔宽，设墨色不透明度，将随后的长度和笔宽乘以 0.8。</dd></div>
+        <div><dt>墨 朱砂</dt><dd>也可用黛墨、竹青、海青、秋金、胭脂或米白。</dd></div>
+        <div><dt>重复 8 { … }</dt><dd>顺次执行花括号里的一组指令八次。</dd></div>
+        <div><dt>留 { … } · 镜像 { … }</dt><dd>画后还原笔的位置和样式。镜像会沿着笔头方向对称画一份。</dd></div>
+        <div><dt>图样 叶 { … } · 画 叶</dt><dd>在外层给一组指令命名，后面可以反复调用。「#」后可写一行注释。</dd></div>
+      </dl>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e5d3">
+  <title>雨往低处走</title>
+  <link rel="stylesheet" href="table.css">
+  <script defer src="basin.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="table.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#principle">模型原理 ↓</a></header>
+  <main>
+    <header class="intro"><h1>雨往低处走</h1><p>改动一小片地形，再看池水往哪边溢出去。</p></header>
+    <div class="table">
+      <section class="sand" aria-label="沙盘地图">
+        <canvas id="map" width="1080" height="720" tabindex="0" role="img" aria-label="带两个洼地的地形沙盘。用方向键移动取样点，回车应用当前工具。"></canvas>
+        <div class="caption"><span><i class="water"></i>洼地的潜在积水</span><span><i class="route"></i>最低溢流路径</span><span>每格 10 × 10 m</span></div>
+      </section>
+      <aside class="control" aria-label="改动地形与查看水路">
+        <div id="tools" class="tools" role="group" aria-label="沙盘工具"><button type="button" data-tool="route" aria-pressed="true">选落点</button><button type="button" data-tool="raise" aria-pressed="false">堆高</button><button type="button" data-tool="lower" aria-pressed="false">挖低</button></div>
+        <p id="tool-note">点地图，查看这一格的出水路线。</p>
+        <div class="experiments"><button id="notch" type="button" class="focus">挖开西洼缺口</button><button id="reset" type="button">复原</button><button id="undo" type="button">撤回</button></div>
+        <label class="show"><input type="checkbox" id="water" checked>显示潜在积水</label>
+        <div class="points"><button type="button" id="west">西洼</button><button type="button" id="east">东洼</button><button type="button" id="trace">播放水路</button></div>
+        <dl class="readings">
+          <div><dt>落点高程</dt><dd id="height"></dd></div>
+          <div><dt>溢流高程</dt><dd id="spill"></dd></div>
+          <div><dt>落点可积水深度</dt><dd id="depth"></dd></div>
+          <div><dt>全图潜在积水容量</dt><dd id="volume"></dd></div>
+        </dl>
+        <p id="delta"></p><p id="status" role="status"></p>
+        <button id="download" type="button">导出地形与水路 CSV ↓</button>
+      </aside>
+    </div>
+    <section class="profile" aria-labelledby="profile-title"><h2 id="profile-title">水路纵剖面</h2><p>青色虚线标出这条路径的溢流高程。</p><canvas id="profile" width="1060" height="150" role="img" aria-label="从雨水落点到地图边缘的地面高程剖面"></canvas></section>
+    <section id="principle" class="principle"><h2>溢流怎么算</h2><p>在这张合成地形里，水要从一个格子走到地图边缘。程序寻找沿途最高点尽可能低的一条路，用那个高程估计开始溢流前能积多深。水只在共边的格子间移动。<a href="https://doi.org/10.1016/j.cageo.2013.04.024" target="_blank" rel="noopener">Priority-Flood 论文 ↗</a></p></section>
+  </main>
+</body>
+</html>

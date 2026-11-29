@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9eae0">
+  <title>回声房</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="../text-music/score.js"></script>
+  <script defer src="echo.js"></script>
+  <script defer src="plan.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><h1>回声房</h1><p>拖动声源或听者，看看敲击怎样沿着不同的路抵达同一个人。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="layout">
+      <section class="panel scene" aria-labelledby="plan-title">
+        <div class="heading"><h2 id="plan-title">房间俯视</h2><span id="plan-size"></span></div>
+        <div class="floor"><canvas id="plan" tabindex="0" aria-label="房间声路图。方向键移动当前标记。"></canvas></div>
+        <div class="actions">
+          <button id="source" type="button" aria-pressed="true">移动声源</button><button id="listener" type="button" aria-pressed="false">移动听者</button>
+          <button id="reset" type="button">恢复位置</button>
+        </div>
+        <div class="arrival"><canvas id="impulses" role="img" aria-label="回声抵达时刻与相对强度"></canvas></div>
+      </section>
+      <aside class="panel controls" aria-label="房间参数和试听">
+        <section aria-labelledby="room-title">
+          <h2 id="room-title">房间</h2>
+          <div class="reading"><label for="width">宽度</label><output id="width-out"></output></div><input min="6" max="24" value="15" step="0.5" type="range" id="width">
+          <div class="reading"><label for="height">进深</label><output id="height-out"></output></div><input min="4" max="14" value="9" step="0.5" type="range" id="height">
+          <label class="material">墙面 <select id="material"><option value="stone">石壁</option><option value="plaster">灰泥</option><option value="fabric">厚布</option></select></label>
+        </section>
+        <section aria-labelledby="listen-title">
+          <h2 id="listen-title">试听</h2>
+          <div class="actions"><button id="wet" class="primary" type="button">▶ 听房间</button><button id="dry" type="button">只听直达声</button></div>
+          <p id="audio-status" role="status"></p>
+          <button id="export" class="export" type="button">导出脉冲响应 WAV</button>
+        </section>
+        <section aria-labelledby="path-title">
+          <div class="heading"><h2 id="path-title">最早的几条声路</h2><span>毫秒</span></div>
+          <div id="paths" class="paths"></div>
+          <p id="path-detail" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+    <footer>二维矩形房间 · 声速取 343 m/s · 计算至五次墙面反射</footer>
+  </main>
+</body>
+</html>

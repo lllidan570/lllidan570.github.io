@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#192d33">
+  <title>山月折影</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><h1>山月折影</h1><p>同一块雕塑，正面是山，侧面是月。移到某一层，看看两个轮廓在哪些方格相交。</p></header>
+    <img class="plate" src="two-shadows.png" width="1260" height="778" alt="一块深青色的阶梯状体块，在互相垂直的方向形成山与弯月的轮廓。">
+    <section class="explorer" aria-label="查看雕塑的分层">
+      <div class="level"><label for="level">横切层</label><output id="level-value" for="level"></output></div>
+      <input id="level" type="range" min="1" max="25" value="14">
+      <div class="boards">
+        <figure><canvas id="front" role="img" aria-label="正面投影"></canvas><figcaption>正面 · 山</figcaption></figure>
+        <figure><canvas id="slice" role="img" aria-label="选中层的水平切片"></canvas><figcaption>该层俯视</figcaption></figure>
+        <figure><canvas id="side" role="img" aria-label="侧面投影"></canvas><figcaption>侧面 · 月</figcaption></figure>
+      </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+    </section>
+    <footer><a href="two-shadows.glb" download>下载 GLB</a><a href="two-shadows.stl" download>下载 STL</a><a href="../gallery.html">作品台 ↗</a></footer>
+  </main>
+</body>
+</html>

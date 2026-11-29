@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8eee7">
+  <title>一侧 · 莫比乌斯环</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="mesh.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>一侧</h1><p>拖动观察一条加厚的莫比乌斯带，沿金边走两圈。</p></header>
+    <section class="work" aria-label="莫比乌斯环展台">
+      <div class="stage" id="stage">
+        <canvas id="ring" tabindex="0" aria-label="莫比乌斯环三维模型。方向键改变视角。"></canvas>
+        <img id="fallback" src="one-sided-ring.png" width="1440" height="885" alt="青色环体有半圈扭转。沿金边走两圈才能回到起点。" hidden>
+      </div>
+      <div class="controls" id="controls">
+        <div class="readout"><label for="laps">沿金边移动</label><output id="laps-value" for="laps">0.00 圈</output></div>
+        <input id="laps" type="range" min="0" max="2" step="0.01" value="0">
+        <div class="actions">
+          <button class="primary" id="play" type="button">走两圈</button>
+          <button id="view-reset" type="button">恢复视角</button>
+          <output id="position" aria-label="边线上的位置，以毫米计"></output>
+        </div>
+      </div>
+    </section>
+    <footer><span id="viewer-status" role="status"></span><a href="one-sided-ring.glb" download>下载 GLB</a><a href="one-sided-ring.stl" download>下载 STL</a></footer>
+  </main>
+</body>
+</html>

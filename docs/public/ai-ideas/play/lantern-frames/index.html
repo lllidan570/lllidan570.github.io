@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>口袋动画台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="frames.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../gallery.html">← 作品台</a>
+    <header><h1>口袋动画台</h1><p>给蜗牛点一盏灯。再让它动起来。</p></header>
+    <div class="studio">
+      <section class="drawing" aria-label="逐格绘画">
+        <div class="section-bar"><h2 id="current">第 1 帧</h2><span>24 × 24 像素</span></div>
+        <div class="canvas-wrap">
+          <canvas id="paper" class="checker" width="480" height="480" tabindex="0" aria-label="像素画布。用方向键移动，空格上色。"></canvas>
+        </div>
+        <div id="palette" aria-label="调色板"></div>
+        <div class="brush-controls">
+          <label><input type="checkbox" id="onion" checked> 显示上一帧</label>
+          <button type="button" id="undo">撤销 <kbd>Z</kbd></button>
+          <output id="cursor" aria-live="polite"></output>
+        </div>
+      </section>
+      <aside class="tools" aria-label="预览与导出">
+        <section class="projection" aria-label="动画预览">
+          <canvas id="preview" width="24" height="24" aria-label="蜗牛动画"></canvas>
+          <div class="player"><button type="button" id="play">播放</button><label for="fps">帧率 <output id="fps-value">8 帧/秒</output></label></div>
+          <input id="fps" aria-label="帧率" type="range" min="2" max="16" value="8">
+        </section>
+        <section class="exports">
+          <h2>导出</h2>
+          <button id="gif" type="button">透明 GIF <span>↗</span></button>
+          <button id="png" type="button">透明横排帧图 <span>↗</span></button>
+          <button id="save" type="button">保存工程 <span>↗</span></button>
+          <button id="open" type="button">打开工程 <span>↙</span></button>
+          <button id="new" type="button">新建空白动画 <span>＋</span></button>
+          <input type="file" id="project" accept=".json,application/json" hidden>
+          <p id="status" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    <section class="timeline" aria-label="逐帧时间轴">
+      <div class="section-bar timeline-bar">
+        <h2>时间轴 <output id="count"></output></h2>
+        <div class="frame-controls">
+          <button type="button" id="add">＋ 空白帧</button>
+          <button type="button" id="duplicate">复制此帧</button>
+          <button type="button" id="remove">删除</button>
+        </div>
+      </div>
+      <div id="frames"></div>
+    </section>
+    <footer><a href="snail.gif" download>下载示例「蜗牛灯」</a><a href="../strip-cinema/index.html?scene=snail">用条带放映机看蜗牛 ↗</a><a href="../output/pdf/snail-cinema.pdf">打印《蜗牛灯》 A4 图纸 ↗</a><a href="https://www.w3.org/Graphics/GIF/spec-gif89a.txt">CompuServe GIF89a 格式规范</a></footer>
+  </main>
+</body>
+</html>

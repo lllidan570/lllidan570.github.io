@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142724">
+  <title>雾港全景查看器 · 第九次退潮</title>
+  <link rel="stylesheet" href="model-studio.css">
+  <script defer src="renders/tea-panorama-preview.js"></script>
+  <script defer src="dist/panorama-view.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>雾港全景</h1>
+      <nav aria-label="雾港作品">
+        <a href="render-gallery.html">渲染图册</a>
+        <a href="index.html">进入港口</a>
+      </nav>
+    </header>
+    <div class="workbench">
+      <section id="stage" aria-label="球面全景视图">
+        <canvas id="panorama" tabindex="0" aria-label="拖动或按方向键环顾全景" hidden></canvas>
+        <div id="empty" class="empty">
+          <div>
+            <h2>打开一张 360° 全景</h2>
+            <p>拖入一张 2:1 全景图，或从本地文件打开。</p>
+            <button id="choose" type="button">选择全景图</button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="使用全景查看器">
+        <p id="filename" class="file-name">本地全景</p>
+        <input id="panorama-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="replace" type="button">打开文件</button>
+        <button id="example" type="button">看茶寮全景</button>
+        <button id="reset" type="button" disabled>回到正前方</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <p class="controls">拖动或方向键环顾 · 滚轮、双指或 ＋/－ 缩放</p>
+  </main>
+</body>
+</html>

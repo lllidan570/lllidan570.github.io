@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>倒着走的底片</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="wheel.js"></script>
+  <script defer src="camera.js"></script>
+</head>
+<body>
+  <main>
+    <a href="../gallery.html" class="back">← 作品台</a>
+    <header><h1>倒着走的底片</h1><p>一只轮始终向前。相机每隔一小段时间才看它一眼。</p></header>
+    <div class="screen">
+      <section><h2>眼前的轮</h2><canvas id="real" width="310" height="275" aria-label="持续向前转动的车轮"></canvas><p id="actual"></p></section>
+      <section><h2>相机拍到的轮</h2><canvas id="recorded" width="310" height="275" aria-label="每帧由相机采样得到的车轮"></canvas><p id="apparent"></p></section>
+    </div>
+    <div class="settings">
+      <div class="presets" aria-label="预设">
+        <button type="button" data-preset="reverse">看似倒转</button>
+        <button type="button" data-preset="still">停在原地</button>
+        <button type="button" data-preset="forward">跟上方向</button>
+      </div>
+      <div class="sliders">
+        <label>转速 <output id="rpm-out"></output><input type="range" min="0" max="180" value="72" id="rpm"></label>
+        <label>拍摄 <output id="fps-out"></output><input type="range" min="4" max="30" value="12" id="fps"></label>
+        <label>辐条 <output id="spokes-out"></output><input type="range" min="3" max="12" value="8" id="spokes"></label>
+      </div>
+      <label class="mark"><input type="checkbox" id="mark"> 给一根辐条刷红</label>
+    </div>
+    <section class="film" aria-labelledby="frames">
+      <div class="film-head"><h2 id="frames">逐格看底片</h2><button type="button" id="save">保存当前六格 PNG</button></div>
+      <canvas id="contact" width="980" height="222" aria-label="按时间排列的六格底片"></canvas>
+      <div class="transport">
+        <button type="button" id="play">播放</button>
+        <button type="button" id="prev" aria-label="上一格">←</button>
+        <button type="button" id="next" aria-label="下一格">→</button>
+        <label for="seek">帧 <output id="frame-out">0</output></label>
+        <input type="range" id="seek" min="0" max="47" value="0">
+      </div>
+      <p>按 0.35 倍慢放。左右两幅使用同一时间，右边只在拍摄时刻换一格。</p>
+      <p id="explain"></p>
+    </section>
+    <footer><a href="https://graphics.stanford.edu/courses/cs178-09/lectures/sampling-14apr09.pdf">斯坦福计算摄影课 · 时间采样讲义</a></footer>
+  </main>
+</body>
+</html>

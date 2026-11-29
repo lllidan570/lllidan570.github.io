@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>夜空留座的数据来源</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="desk"><a href="index.html">← 夜空留座</a></div>
+    <header class="banner"><h1>数据<span>来源</span></h1></header>
+    <section>
+      <h2>恒星</h2>
+      <p>星表采用 David Nash / Astronexus 的 HYG Database v4.1。<a href="https://github.com/astronexus/HYG-Database/blob/3bf37f4b2d5460e1278286320d1d62fab9b493c1/hyg/CURRENT/hygdata_v41.csv">HYG v4.1 原始版本</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</p>
+      <p>位置、视星等和 B−V 色指数沿用 Orrery 的 5,070 星过滤表，保留 V 视星等不大于 6.0 的恒星并去掉太阳。<a href="https://github.com/RTF22/Orrery/blob/master/src/data/stars/hyg.json">输入文件</a>，Git 对象 <code>2638e51cbd107aa450ae27b2cd8a9d3866b78dbf</code>。</p>
+      <p>星名、拜耳名与估计距离来自 astronomy-glasses 对同版 HYG 的子集。用 J2000 坐标及视星等核对后合入了 333 个名称。<a href="https://github.com/alexgraz360/astronomy-glasses/blob/main/phase1/data/stars.json">输入文件</a>，Git 对象 <code>4338c4cbafeb8176b468bc59d4d19192134f8731</code>。</p>
+      <p>本作重新组织了坐标和标识，合入部分中文常用名称。随作提供的 <code>stars-data.js</code> 数据及用它导出的星图按 CC BY-SA 4.0。<a href="https://www.nao.cas.cn/news/ky/201902/t20190219_6407635.html">夏季大三角的中文星名</a>。</p>
+    </section>
+    <section>
+      <h2>怎么算</h2>
+      <p>将输入的当地日期和 UTC 偏移换算成 UTC，以格林尼治平恒星时和观察地经度定位子午线。岁差将 J2000 星表转到所选日期，再将坐标换到观测地的地平线上。<a href="https://aa.usno.navy.mil/faq/GAST">USNO 平恒星时公式</a>，<a href="https://github.com/liberfa/erfa/blob/master/src/prec76.c">ERFA 文档中的 IAU 1976 岁差参数</a>。</p>
+      <p>星图采用以天顶为中心的球极投影。高度 0°、30°、60°为同心圆。采用几何地平线和目录星等，自行输入所需时区或夏令时偏移。图不计算天气、遮挡、月光、折射、章动和自行。<a href="https://ghzrzyw.beijing.gov.cn/ywdt/gzdt/202112/t20211222_2573506.html">北京示例坐标</a>。</p>
+    </section>
+  </main>
+</body>
+</html>

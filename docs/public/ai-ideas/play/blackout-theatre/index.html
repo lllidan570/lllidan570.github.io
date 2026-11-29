@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171e2a">
+  <title>黑场拾音</title>
+  <link rel="stylesheet" href="theatre.css">
+  <script defer src="rooms.js"></script>
+  <script defer src="sounds.js"></script>
+  <script defer src="stage.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#listening" id="instructions">听音说明 ↓</a></header>
+  <main>
+    <header class="intro">
+      <div><h1>黑场拾音</h1><p>灯灭了。沿着声音，把道具带到门口。</p></div>
+      <img src="cover.png" width="1448" height="1086" alt="熄灯的剧场后台，两只铃各在门的一边">
+    </header>
+    <div class="theatre">
+      <section class="map-box" aria-labelledby="room-title">
+        <div class="map-head"><h2 id="room-title"></h2><nav id="rooms" aria-label="选择场景"></nav></div>
+        <p id="dispatch" class="dispatch"></p>
+        <div id="floor" role="img" aria-label="剧场已探明的走廊"></div>
+        <div class="legend" id="legend"><span><i class="inside"></i>探明</span><span><i class="echo"></i>回声探过</span><span><i class="secret"></i>还在暗处</span></div>
+      </section>
+      <aside class="console" aria-label="行走和辨向">
+        <div class="orientation"><span id="compass" aria-hidden="true">↑</span><div><h2 id="facing">面向东</h2><p id="position"></p></div></div>
+        <section class="movement" aria-label="转身与走路">
+          <button id="left" type="button">↶ 左转</button><button id="forward" type="button">↑ 前进</button><button id="right" type="button">右转 ↷</button><button id="back" type="button">↓ 后退</button>
+        </section>
+        <label class="target-choice"><span>追听</span><select id="target"></select></label>
+        <div class="listen-actions"><button id="listen" type="button" class="primary">听目标 <kbd>空格</kbd></button><button id="echo" type="button">探回声 <kbd>E</kbd></button></div>
+        <div class="switches"><label><input id="caption" type="checkbox">显示文字方向</label><label><input id="silent" type="checkbox">静音</label><label><input id="hide-map" type="checkbox">藏起地图</label></div>
+        <div id="bag" class="bag" aria-label="需要带走的道具"></div>
+        <p id="message" role="status"></p>
+        <p id="signal" role="status"></p>
+        <div class="end"><button id="reset" type="button">回到入口</button><button id="next" type="button" hidden>去仓库 →</button></div>
+      </aside>
+    </div>
+    <details id="listening" class="instructions">
+      <summary>听音说明</summary>
+      <p>前方响两下，后方响三下。左或右只响一下，声音偏向对应的耳朵。距离远时，声音到得慢一些。</p>
+      <p>线索沿能绕开墙的最短路线指路。遇到转角，走到那里后再听一次。探回声可以照出当前格的四条直线走廊。</p>
+      <p>方向键或 WASD 行走和转身，空格听目标，E 探回声。开启文字方向就能用文字完成两间房。</p>
+    </details>
+  </main>
+</body>
+</html>

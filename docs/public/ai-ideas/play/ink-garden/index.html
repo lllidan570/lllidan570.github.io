@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#efe8d8">
+  <title>墨生群岛</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="growth.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro"><div><h1>墨生群岛</h1><p>在纸面点下一笔，看看两种成分在扩散和反应中长成什么纹路。</p></div><a href="../gallery.html">作品台 ↗</a></header>
+    <div class="studio">
+      <section class="paper" aria-label="活版画纸面">
+        <header><h2 id="texture">珊瑚</h2><span id="iteration"></span></header>
+        <div class="drawing"><canvas id="paper" tabindex="0" aria-label="墨纹纸面。可拖动落墨。键盘可用方向键移动和空格落墨。"></canvas></div>
+        <div class="paper-actions">
+          <button id="play" class="primary" type="button">▶ 生长</button>
+          <button id="step" type="button">推进 50 步</button>
+          <button id="export" type="button">导出版画 PNG</button>
+        </div>
+      </section>
+      <aside aria-label="纹路和落墨设置" class="controls">
+        <section aria-labelledby="type-heading">
+          <h2 id="type-heading">生长方式</h2>
+          <div class="choice" id="profiles" role="group" aria-label="生长预设"></div>
+          <div class="range"><label for="feed">补充</label><output id="feed-reading" for="feed"></output></div>
+          <input type="range" id="feed" min="0.012" max="0.080" step="0.0005" value="0.0545">
+          <div class="range"><label for="drain">消减</label><output id="drain-reading" for="drain"></output></div>
+          <input type="range" id="drain" min="0.040" max="0.074" step="0.0005" value="0.062">
+        </section>
+        <section aria-labelledby="brush-heading">
+          <h2 id="brush-heading">落墨</h2>
+          <div class="choice" aria-label="工具" role="group">
+            <button type="button" data-brush="ink" aria-pressed="true">添墨</button>
+            <button type="button" data-brush="clear" aria-pressed="false">擦白</button>
+          </div>
+          <div class="range"><label for="radius">笔宽</label><output id="radius-reading" for="radius">8</output></div>
+          <input type="range" id="radius" min="2" max="18" step="1" value="8">
+          <label for="ink" class="label">印色</label>
+          <select id="ink"><option value="blue">矿青</option><option value="red">赭石</option><option value="dusk">薄暮</option></select>
+        </section>
+        <section aria-labelledby="seed-heading">
+          <h2 id="seed-heading">起点</h2>
+          <label for="seed" class="label">种子编号</label>
+          <input type="number" id="seed" min="1" max="4294967295" step="1" value="9174">
+          <div class="choice"><button id="reseed" type="button">重新铺纸</button><button id="randomize" type="button">换个编号</button></div>
+          <p id="message" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

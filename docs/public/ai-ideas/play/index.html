@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d17">
+  <title>星潮 · 轨道实验室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="physics.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true"><i></i></span><span>星潮</span><span class="wordmark" lang="en">ORBITAL LAB</span></div>
+      <div class="masthead-right"><a href="gallery.html">作品台 <span aria-hidden="true">↗</span></a><div class="status"><i id="status-dot" aria-hidden="true"></i><span id="status">模拟待机</span></div></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">轨道实验室<span>.</span></h1>
+        <p>给航行器一次加速，看看太阳引力如何改写它的航线。</p>
+      </div>
+      <div class="clock"><span>模拟时间</span><div><strong id="elapsed">0.0</strong> <span>天</span></div></div>
+    </section>
+
+    <div class="workspace">
+      <section class="plot panel" aria-label="轨道观测窗">
+        <div class="scene" id="scene">
+          <canvas id="orbit-canvas" role="img" aria-label="太阳、航行器及轨道的俯视图"></canvas>
+          <div class="scene-top">
+            <div class="scene-label"><span class="crosshair" aria-hidden="true">⌖</span> 日心俯视图</div>
+            <div class="zoom-controls" aria-label="视图缩放" role="group">
+              <button id="zoom-out" type="button" aria-label="缩小视图" title="缩小视图">−</button>
+              <button id="zoom-reset" type="button" aria-label="恢复默认视图" title="恢复默认视图">⌖</button>
+              <button id="zoom-in" type="button" aria-label="放大视图" title="放大视图">+</button>
+              <button id="follow" type="button" aria-label="跟随航行器" aria-pressed="false" aria-keyshortcuts="F" title="跟随航行器 (F)">◎</button>
+            </div>
+          </div>
+          <div class="scene-bottom">
+            <div class="legend"><span><i class="orbit-key"></i>当前轨道</span><span id="preview-key" hidden><i class="preview-key"></i>变轨预览</span><span id="mission-key" hidden><i class="mission-key"></i>目标轨道</span></div>
+            <div class="scale" id="scale"><span id="scale-label">0.5 AU</span><i id="scale-line"></i></div>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="transport-start">
+            <button id="play" class="play" type="button"><span id="play-icon" aria-hidden="true">▶</span> <span id="play-label">开始</span></button>
+            <button id="reset" class="reset" type="button" title="重置场景 (R)"><span aria-hidden="true">↺</span> 重置</button>
+          </div>
+          <fieldset class="rates">
+            <legend class="visually-hidden">模拟倍率</legend>
+            <label><input type="radio" name="rate" value="1" checked><span>1×</span></label>
+            <label><input type="radio" name="rate" value="5"><span>5×</span></label>
+            <label><input type="radio" name="rate" value="20"><span>20×</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <aside class="inspector panel" aria-label="实验控制台">
+        <section class="inspector-section" aria-labelledby="orbit-heading">
+          <div class="section-heading"><h2 id="orbit-heading">轨道数据</h2><span class="orbit-badge" id="orbit-type">椭圆轨道</span></div>
+          <dl class="readouts">
+            <div><dt>日心距离</dt><dd><span id="radius">0.80</span><small> AU</small></dd></div>
+            <div><dt>日心速度</dt><dd><span id="velocity">38.65</span><small> km/s</small></dd></div>
+            <div><dt>近日点</dt><dd><span id="periapsis">0.68</span><small id="periapsis-unit"> AU</small></dd></div>
+            <div><dt>远日点</dt><dd><span id="apoapsis">1.76</span><small id="apoapsis-unit"> AU</small></dd></div>
+          </dl>
+          <button id="coast" class="coast" type="button" disabled><span id="coast-label">滑行到下一拱点</span><span id="coast-time"></span></button>
+        </section>
+        <section class="inspector-section" aria-labelledby="preset-heading">
+          <h2 id="preset-heading">选择场景</h2>
+          <fieldset class="segments">
+            <legend class="visually-hidden">初始轨道</legend>
+            <label><input type="radio" name="preset" value="circular"><span>圆形</span></label>
+            <label><input type="radio" name="preset" value="elliptic" checked><span>椭圆</span></label>
+            <label><input type="radio" name="preset" value="escape"><span>逃逸</span></label>
+          </fieldset>
+        </section>
+        <section class="inspector-section" aria-labelledby="burn-heading">
+          <div class="section-heading"><h2 id="burn-heading">施加变轨</h2><span class="formula" title="速度变化量">Δv</span></div>
+          <fieldset class="segments burn-directions">
+            <legend class="visually-hidden">变轨方向</legend>
+            <label><input type="radio" name="direction" value="1" checked><span>↗ 顺行加速</span></label>
+            <label><input type="radio" name="direction" value="-1"><span>↙ 逆行减速</span></label>
+          </fieldset>
+          <div class="range-label"><label for="impulse">速度变化量</label><span><output for="impulse" id="impulse-value">2.0</output> km/s</span></div>
+          <input id="impulse" type="range" min="0.1" max="15" step="0.1" value="2">
+          <label class="preview-toggle"><input id="preview" type="checkbox"><span>显示变轨预览</span></label>
+          <button id="burn" class="burn" type="button">施加速度变化 <span aria-hidden="true">↗</span></button>
+        </section>
+      </aside>
+    </div>
+
+    <section class="navigation panel" aria-labelledby="mission-heading">
+      <div class="mission-header">
+        <div>
+          <h2 id="mission-heading">导航任务 · 霍曼转移</h2>
+          <p id="mission-description">从 1.00 AU 的圆轨道出发，用两次点火进入 1.60 AU 的近圆轨道。</p>
+        </div>
+        <div class="mission-actions">
+          <label class="visually-hidden" for="mission-choice">选择导航任务</label>
+          <select id="mission-choice">
+            <option value="raise">升轨 · 1.60 AU</option>
+            <option value="lower">降轨 · 0.65 AU</option>
+          </select>
+          <button id="mission-toggle" class="burn" type="button" aria-expanded="false" aria-controls="mission-panel">开始任务</button>
+        </div>
+      </div>
+      <div class="mission-panel" id="mission-panel" hidden>
+        <p id="mission-guidance" aria-live="polite"></p>
+        <ol id="mission-steps" class="mission-steps">
+          <li>抬升远日点</li>
+          <li>滑行到远日点</li>
+          <li>再次加速圆化</li>
+        </ol>
+        <div class="mission-fuel"><span>推进预算</span><output id="mission-fuel"></output></div>
+        <details class="mission-hint"><summary>查看参考点火量</summary><p id="mission-solution"></p></details>
+      </div>
+    </section>
+
+    <details class="profile disclosure panel" id="period-profile">
+      <summary><span>轨道剖面</span><span id="profile-period"></span></summary>
+      <div class="disclosure-body">
+        <p class="flight-empty" id="profile-empty" hidden>剖面适用于可以安全飞完一整周的闭合轨道。</p>
+        <div id="profile-content">
+          <div class="profile-controls">
+            <fieldset class="segments">
+              <legend class="visually-hidden">图表指标</legend>
+              <label><input type="radio" name="profile-metric" value="radius" checked><span>距离</span></label>
+              <label><input type="radio" name="profile-metric" value="speed"><span>速度</span></label>
+            </fieldset>
+            <span id="profile-stats"></span>
+          </div>
+          <div class="profile-scene" id="profile-scene">
+            <canvas id="profile-canvas" role="img" aria-label="完整一周的轨道剖面，横轴为从周期起点经过的时间"></canvas>
+          </div>
+          <p class="profile-caption"><span id="profile-origin">横轴从近日点起算</span><span><i id="profile-marker" aria-hidden="true"></i>圆点表示当前位置</span></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="flight disclosure panel">
+      <summary><span>飞行记录</span><span id="flight-count">0 次点火</span></summary>
+      <div class="disclosure-body">
+        <p class="flight-empty" id="flight-empty">施加速度变化后，这里会记录点火前后的速度和轨道。</p>
+        <div id="flight-content" hidden>
+          <div class="flight-tools">
+            <button class="reset" id="flight-undo" type="button">↶ 回到上次点火前</button>
+            <button class="reset" id="flight-export" type="button">↓ 导出 CSV</button>
+          </div>
+          <div class="flight-table" tabindex="0" role="region" aria-label="点火记录表，可横向滚动">
+            <table aria-label="点火记录，最近一次在最上方">
+              <thead>
+                <tr><th scope="col">模拟天数</th><th scope="col">变轨量</th><th scope="col">速度 · km/s</th><th scope="col">近日点 · AU</th><th scope="col">远日点 · AU</th></tr>
+              </thead>
+              <tbody id="flight-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer><span>太阳与航行器的双体模型 · 标记尺寸已放大</span><span class="keyboard"><kbd>Space</kbd> 开始 / 暂停 <kbd>R</kbd> 重置</span></footer>
+    <p id="announcement" class="visually-hidden" aria-live="polite"></p>
+  </main>
+</body>
+</html>

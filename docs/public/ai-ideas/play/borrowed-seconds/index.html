@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181e1d">
+  <title>借来的十秒</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="clockwork.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="../gallery.html" class="back">← 作品台</a>
+    <span class="mast-mark"><i></i> 回放室</span>
+    <button id="sound" class="sound" type="button" aria-pressed="false">声音关</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>借来的<span>十秒</span></h1>
+        <p>封存一段行动。重来时，过去的你会和现在的你一起走。</p>
+      </div>
+      <nav id="rooms" aria-label="选择房间"></nav>
+    </div>
+
+    <div class="workbench">
+      <section class="console" aria-labelledby="room-name">
+        <div class="console-head">
+          <div>
+            <p id="room-count" class="label"></p>
+            <h2 id="room-name"></h2>
+          </div>
+          <div class="counter" aria-label="时间">
+            <output id="beat">00</output><span> / 10</span>
+          </div>
+        </div>
+        <div class="screen-wrap">
+          <div id="floor" class="floor" role="img" aria-label="房间地图"></div>
+        </div>
+        <div id="devices" class="devices" aria-label="门与踏板状态"></div>
+        <div class="console-message">
+          <p id="status" role="status"></p>
+          <button id="next" type="button" hidden>进入下一房间 →</button>
+        </div>
+      </section>
+
+      <aside class="control" aria-label="房间控制">
+        <p id="dispatch" class="dispatch"></p>
+        <div class="pad" aria-label="移动控制">
+          <button class="pad-up" data-move="U" type="button" aria-label="向上">↑</button>
+          <button class="pad-left" data-move="L" type="button" aria-label="向左">←</button>
+          <button class="pad-wait" data-move="." type="button" aria-label="等待一拍">等一拍</button>
+          <button class="pad-right" data-move="R" type="button" aria-label="向右">→</button>
+          <button class="pad-down" data-move="D" type="button" aria-label="向下">↓</button>
+        </div>
+        <div class="recording">
+          <button id="seal" type="button" class="seal"><span aria-hidden="true"></span>封存并回到起点 <kbd>R</kbd></button>
+          <div class="small-actions">
+            <button id="undo" type="button">撤回一拍 <kbd>Z</kbd></button>
+            <button id="restart" type="button">从起点再走</button>
+          </div>
+        </div>
+        <details>
+          <summary>操作说明</summary>
+          <p>方向键或 WASD 移动，空格等一拍。封存后的空拍会原地等待。每一步开始时，门按上一步结束时的踏板状态判断能否进入。回放和你可以站在同一格。</p>
+        </details>
+        <details id="hint">
+          <summary>房间提示</summary>
+          <ol id="hint-list"></ol>
+        </details>
+      </aside>
+
+      <section class="ledger" aria-labelledby="ledger-title">
+        <div class="ledger-head">
+          <div><h2 id="ledger-title">行动带</h2><p>点一下拍号，可以查看已经走过的任一拍。</p></div>
+          <button id="resume" type="button" hidden>回到当前拍</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <div id="tapes" class="tapes"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

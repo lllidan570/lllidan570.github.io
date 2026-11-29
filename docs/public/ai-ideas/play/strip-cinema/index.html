@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e40">
+  <title>条带放映机 · 鲸过舷窗</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="strips.js"></script>
+  <script defer src="whale.js"></script>
+  <script defer src="../lantern-frames/frames.js"></script>
+  <script defer src="pocket.js"></script>
+  <script defer src="projector.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>物理放映 / 透明遮片</span></div>
+    <header>
+      <div><h1>条带<span>放映机</span></h1><p>把几帧画面交错印在一张纸上。挪动带缝的遮片，鲸就会摆尾。</p></div>
+      <a class="print" href="../output/pdf/strip-cinema.pdf">打印《鲸过舷窗》 ↗<small>底图和遮片 · 两张横向 A4</small></a>
+    </header>
+    <section class="projector" aria-label="放映画面">
+      <div class="port-head">
+        <span id="scene-title">鲸过舷窗</span>
+        <div class="views" role="group" aria-label="查看制版图层">
+          <button type="button" aria-pressed="true" data-view="mask">带遮片</button>
+          <button type="button" aria-pressed="false" data-view="mixed">交错底图</button>
+          <button type="button" aria-pressed="false" data-view="frame">单帧原画</button>
+        </div>
+      </div>
+      <canvas id="stage" width="960" height="450" role="img" aria-label="鲸在舷窗中摆尾"></canvas>
+      <div class="transport">
+        <button type="button" id="play">播放</button>
+        <div class="offset">
+          <label for="phase">遮片位移 <output id="distance" for="phase">0.0 mm</output></label>
+          <input type="range" id="phase" min="0" max="29.95" step="0.05" value="0">
+        </div>
+        <label class="tempo" for="tempo">速度
+          <select id="tempo"><option value="1.5">慢</option><option value="3" selected>中</option><option value="6">快</option></select>
+        </label>
+      </div>
+    </section>
+    <section class="frames" aria-label="原画分镜">
+      <div class="frames-head"><h2>分镜</h2><span id="frame-count"></span></div>
+      <div id="frames" class="frame-list"></div>
+    </section>
+    <section class="workbench" aria-labelledby="bench-title">
+      <div><h2 id="bench-title">换一部片子</h2><p>选 2 至 8 张图片，按文件名顺序放映。也可以打开在<a href="../lantern-frames/index.html">口袋动画台</a>保存的 JSON 工程。</p></div>
+      <div class="actions">
+        <button type="button" id="choose">选择图片…</button><input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <button type="button" id="choose-project">打开动画工程…</button><input type="file" id="project" accept=".json,application/json" hidden>
+        <button type="button" id="snail">放映蜗牛灯</button>
+        <button type="button" id="restore">回到鲸过舷窗</button>
+        <button type="button" id="export-mix">底图 PNG</button>
+        <button type="button" id="export-mask">遮片 PNG</button>
+      </div>
+      <p id="status" role="status"></p>
+      <p>实物放映时，同尺寸打印两图。遮片印在透明胶片上，叠好后沿横向滑动。<a href="../output/pdf/snail-cinema.pdf">下载《蜗牛灯》A4 图纸 ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>

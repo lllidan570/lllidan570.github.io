@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#203633">
+  <title>第九次退潮</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dist/harbor.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="第九次退潮 · 3D 世界">
+    <div id="view"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <section id="arrival" class="arrival" aria-labelledby="title">
+      <div class="arrive-copy">
+        <nav class="arrival-links" aria-label="港口入口">
+          <a class="back" href="../gallery.html">← 作品台</a>
+          <a class="back" href="render-gallery.html">观看渲染 ↗</a>
+        </nav>
+        <p class="label">南栈桥 / 等潮</p>
+        <h1 id="title">第九次<br>退潮<span>。</span></h1>
+        <p class="intro">桥那头还有一盏灯。<br>沿着盐线进城，等海把另一条路还回来。</p>
+        <div class="arrival-actions"><button type="button" id="enter" disabled>正在搭起港口…</button><button type="button" id="arrive-destination" hidden disabled>进入场景</button><button type="button" id="start-tour" disabled>先看一圈</button></div>
+        <p class="arrival-note" id="arrival-note">可在本地离线游玩</p>
+      </div>
+      <div class="arrive-time" aria-hidden="true"><span>潮汐档案馆</span><span>北纬 37° 09′ · 虚构海港</span></div>
+    </section>
+    <div id="hud" hidden>
+      <div class="status panel">
+        <div class="location" id="location">南栈桥</div>
+        <div class="water-line"><span id="clock">17:21</span><span id="water">涨潮</span></div>
+        <canvas id="tide-graph" width="194" height="38" aria-label="潮位曲线，虚线为浅滩露出参考水位"></canvas>
+      </div>
+      <div class="compass" id="compass" aria-label="朝向"></div>
+      <nav class="tools panel" aria-label="工具">
+        <button type="button" id="show-map"><kbd>M</kbd> 海图</button>
+        <button type="button" id="show-notes"><kbd>J</kbd> 档案</button>
+        <button type="button" id="show-photo"><kbd>P</kbd> 拍照</button>
+        <button type="button" id="show-options"><kbd>Esc</kbd> 菜单</button>
+      </nav>
+      <div id="reticle" class="reticle" aria-hidden="true"></div>
+      <button type="button" id="interact" class="context panel" hidden><kbd>E</kbd><span></span></button>
+      <button type="button" id="toggle-lamp" class="handlamp panel" hidden><kbd>L</kbd><span>提灯</span></button>
+      <button type="button" id="rig" class="rig-hud panel" hidden>帆索 <span id="rig-speed"></span></button>
+      <div id="toast" class="toast panel" role="status" aria-live="polite" hidden></div>
+      <p id="wayfinding" class="wayfinding panel" hidden></p>
+      <div class="training panel" id="training"><span>WASD 移动</span><span>拖动鼠标环顾</span><span>E 交互</span></div>
+      <div id="touch" class="touch" hidden aria-label="触控移动">
+        <button type="button" data-walk="forward" aria-label="向前">↑</button>
+        <button type="button" data-walk="left" aria-label="向左">←</button>
+        <button type="button" data-walk="back" aria-label="向后">↓</button>
+        <button type="button" data-walk="right" aria-label="向右">→</button>
+      </div>
+    </div>
+    <section id="rover-hud" class="rover-hud panel" aria-label="蓝井探照舱" hidden>
+      <p id="rover-data"></p>
+      <p id="rover-status" aria-live="polite"></p>
+      <div class="rover-buttons">
+        <button type="button" data-depth="up">上浮</button>
+        <button type="button" data-depth="down">下潜</button>
+        <button type="button" id="rover-light">关探照灯</button>
+        <button type="button" id="rover-scan" disabled>记录铭牌</button>
+        <button type="button" id="rover-return">回收探照舱</button>
+      </div>
+    </section>
+    <section id="photo" class="photo" aria-label="摄影取景器" hidden>
+      <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="kite-cam-label" class="kite-cam-label panel" hidden><span>风筝取景</span><output id="kite-altitude"></output></div>
+      <div class="camera-controls panel">
+        <label for="zoom">视角 <output id="zoom-value">55°</output><input id="zoom" type="range" min="25" max="85" value="55"></label>
+        <label for="exposure">曝光 <output id="exposure-value">0</output><input id="exposure" type="range" min="-5" max="5" value="0"></label>
+        <label for="kite-flight-length" id="kite-length-row" hidden>风线 <output id="kite-length-value"></output><input id="kite-flight-length" type="range" min="14" max="59"></label>
+        <label for="kite-flight-steer" id="kite-steer-row" hidden>偏向 <output id="kite-steer-value"></output><input id="kite-flight-steer" type="range" min="-1" max="1" step=".02"></label>
+        <label>高清景深 <select id="photo-focus-mode"><option value="wide">全景清晰</option><option value="shallow">浅景深</option></select></label>
+        <label>画幅 <select id="photo-frame"><option value="view">随窗口</option><option value="wide">16:9 横幅</option><option value="classic">4:3 横幅</option><option value="square">1:1 方形</option><option value="portrait">9:16 竖幅</option></select></label>
+        <label>取景光线 <select id="photo-hour"><option value="">当前时刻</option><option value="6.75">日出</option><option value="14.05">午后</option><option value="17.55">日暮</option><option value="21.82">夜色</option></select></label>
+        <label>取景天气 <select id="photo-weather"><option value="">当前天气</option><option value="clear">晴空</option><option value="mist">海雾</option><option value="rain">下雨</option></select></label>
+        <label for="photo-focus" id="photo-focus-row" hidden>对焦 <output id="photo-focus-value">12 m</output><input id="photo-focus" type="range" min="1.5" max="65" step=".25" value="12"></label>
+        <label class="capture-soften"><input id="photo-soft" type="checkbox" checked> 环境柔影</label>
+        <label class="capture-soften"><input id="photo-bloom" type="checkbox" checked> 高清光晕</label>
+        <div id="photo-flight-controls" class="photo-flight-controls" hidden>
+          <label>机位速度 <select id="photo-speed"><option value="4">近移</option><option value="9" selected>巡航</option><option value="18">快移</option></select></label>
+          <output id="photo-altitude"></output>
+          <button type="button" data-flight="up">升高</button><button type="button" data-flight="down">降低</button>
+        </div>
+        <div class="camera-actions"><button type="button" id="take-photo">照片 PNG</button><button type="button" id="take-hq">高清渲染 PNG</button><button type="button" id="take-panorama">360° 全景 PNG</button><button type="button" id="take-card">明信片 PNG</button><button type="button" id="hang-photo">晒一张</button><button type="button" id="photo-flight" aria-pressed="false">启用自由机位</button><button type="button" id="edit-camera-track">机位轨迹</button><button type="button" id="photo-film">录制延时</button><button type="button" id="exit-photo">收起相机</button></div>
+      </div>
+      <p id="photo-status" class="photo-status panel" aria-live="polite"></p>
+    </section>
+    <section id="scope" class="scope" aria-label="天光台望远镜" hidden>
+      <div class="scope-mask" aria-hidden="true"><span></span></div>
+      <div class="scope-readout panel">
+        <p class="label">天光台 · 目镜</p>
+        <p id="scope-match">拖动转向，或转两只刻度盘。</p>
+      </div>
+      <div class="camera-controls panel">
+        <label for="bearing">方位 <output id="bearing-value">0°</output><input id="bearing" type="range" min="0" max="360" value="0" step="1"></label>
+        <label for="elevation">仰角 <output id="elevation-value">28°</output><input id="elevation" type="range" min="-10" max="78" value="28" step="1"></label>
+        <div class="camera-actions"><button type="button" id="wait-stars">等到晴夜</button><button type="button" id="mark-star">记录星图</button><button type="button" id="sky-book">翻星册</button><button type="button" id="exit-scope">离开目镜</button></div>
+      </div>
+    </section>
+    <section id="model" class="model" aria-label="港口鸟瞰" hidden>
+        <div class="model-title panel"><p class="label">雾港海图</p><h2 id="model-name">港口鸟瞰</h2><p>拖动旋转，双指或滚轮缩放。</p></div>
+      <div id="model-split" class="model-split" hidden aria-hidden="true"><span>低潮 −0.30 m</span><span>高潮 1.10 m</span></div>
+      <div class="camera-controls panel">
+        <label>地点 <select id="model-place"><option value="">全港</option></select></label>
+        <label for="model-distance">距离 <output id="model-distance-value">155 m</output><input id="model-distance" type="range" min="14" max="232" value="155"></label>
+        <label for="model-clock">时刻 <output id="model-clock-value"></output><input id="model-clock" type="range" min="0" max="23.9" step=".1"></label>
+        <label for="model-water">潮位 <output id="model-water-value"></output><input id="model-water" type="range" min="-.3" max="1.1" step=".01"></label>
+        <label>投影 <select id="model-lens"><option value="perspective">透视</option><option value="orthographic">正交</option></select></label>
+        <label>表面 <select id="model-finish"><option value="painted">原色</option><option value="plaster">素模</option><option value="contours">地形等高线</option></select></label>
+        <div class="camera-actions"><button type="button" id="model-compare" aria-pressed="false">对照低潮与高潮</button><button type="button" id="model-cut" aria-pressed="false">剖看屋内</button><button type="button" id="model-measure" aria-pressed="false">量距离</button><button type="button" id="model-post">保存明信片</button><button type="button" id="model-render">高清渲染</button><button type="button" id="model-export">导出静态 GLB</button><button type="button" id="model-export-section" hidden>导出剖面 GLB</button><button type="button" id="exit-model">回到地面</button></div>
+        <p id="model-measure-report" class="model-extra" role="status" hidden></p>
+        <label class="model-extra" id="split-control" hidden>对照位置 <input type="range" id="split-position" min="15" max="85" step="1" value="50"></label>
+        <label for="cut-height" class="model-extra" id="cut-control" hidden>剖面高度 <output id="cut-value">7.5 m</output><input type="range" id="cut-height" min="-14.8" max="22" step=".05" value="7.5"></label>
+      </div>
+      <p id="model-status" class="photo-status panel" aria-live="polite"></p>
+    </section>
+    <section id="tour" class="tour" aria-label="港口巡游" hidden>
+      <div class="tour-fade" aria-hidden="true"></div>
+      <div class="tour-caption">
+        <h2 id="tour-name"></h2>
+        <p id="tour-text"></p>
+        <progress id="tour-strip" max="1" value="0" aria-label="当前地点的巡游进度"></progress>
+      </div>
+      <p id="tour-render-status" class="photo-status panel" aria-live="polite"></p>
+      <div class="tour-buttons panel">
+        <button type="button" id="prev-tour" aria-label="上一处">←</button>
+        <button type="button" id="pause-tour">暂停</button>
+        <button type="button" id="next-tour" aria-label="下一处">→</button>
+        <button type="button" id="tour-render">渲染这一幕</button>
+        <button type="button" id="tour-panorama">360° 全景 PNG</button>
+        <button type="button" id="tour-film">录制延时</button>
+        <button type="button" id="stop-tour">结束巡游</button>
+      </div>
+    </section>
+    <section id="replay" class="replay" aria-label="行旅回放" hidden>
+      <div class="tour-fade" id="replay-fade" aria-hidden="true"></div>
+      <div class="model-title panel"><h2>行旅回放</h2><p id="replay-mode"></p></div>
+      <div class="camera-controls panel">
+        <label class="model-extra" for="replay-position">旅程 <output id="replay-progress"></output><input type="range" id="replay-position" min="0" max="1" step=".001" value="0"></label>
+        <div class="camera-actions"><button id="replay-play" type="button">暂停</button><button id="replay-return" type="button">回到港口</button></div>
+      </div>
+    </section>
+    <aside id="film-progress" class="film-progress panel" aria-label="影片录制" hidden>
+      <label for="film-meter" id="film-time"></label>
+      <progress id="film-meter" max="1" value="0"></progress>
+      <button type="button" id="film-cancel">取消录制</button>
+    </aside>
+    <section id="yard" class="yard-panel" aria-label="布置潮台" hidden>
+      <div class="model-title panel"><h2>布置潮台</h2><p>点选格位，拖动转动视角。</p></div>
+      <div class="camera-controls panel">
+        <label>格位 <select id="yard-cell"></select></label>
+        <label>物件 <select id="yard-kind"></select></label>
+        <p id="yard-selection" class="yard-selection" role="status"></p>
+        <div class="camera-actions">
+          <button type="button" id="yard-place">摆在这里</button><button type="button" id="yard-turn">转 90°</button>
+          <button type="button" id="yard-move">搬到别处</button><button type="button" id="yard-remove">收起</button>
+          <button type="button" id="yard-undo">撤销</button><button type="button" id="yard-light">看夜景</button>
+          <button type="button" id="yard-render">高清渲染</button><button type="button" id="yard-return">回到地面</button>
+        </div>
+      </div>
+      <p id="yard-status" class="photo-status panel" aria-live="polite"></p>
+    </section>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div><p class="label" id="drawer-kicker"></p><h2 id="drawer-title"></h2></div>
+        <button type="button" id="close-drawer" aria-label="关闭">×</button>
+      </div>
+      <div id="drawer-content"></div>
+    </dialog>
+    <noscript><p class="notice">开启浏览器的 JavaScript 后即可进入港口。</p></noscript>
+  </main>
+  <template id="map-template">
+    <div class="chart-tools" aria-label="海图缩放">
+      <button id="chart-out" type="button" aria-label="缩小海图">−</button><output id="chart-zoom" aria-label="海图倍率">100%</output><button id="chart-in" type="button" aria-label="放大海图">+</button>
+      <button id="chart-here" type="button">定位自己</button><button id="chart-full" type="button">看全港</button>
+    </div>
+    <div class="map-stage"><canvas id="map" width="720" height="535" tabindex="0" aria-label="港口海图。拖动平移，双指或滚轮缩放。也可用方向键和加减键。"></canvas></div>
+    <div class="map-legend"><span>● 已到访</span><span>○ 地标</span><span>▲ 你的方向</span><span>◆ 小划船码头</span><span>━ 电车线</span><label><input type="checkbox" id="map-trail"> 显示足迹</label></div>
+    <p id="map-tides" class="map-tides"></p>
+    <div class="places" id="places"></div>
+    <p id="route-report" class="route-report" role="status"></p>
+    <button type="button" id="see-model">鸟瞰港口</button>
+    <button type="button" id="see-shoal">对照浅滩</button>
+    <button type="button" id="map-tour">港口巡游</button>
+    <button type="button" id="map-log">行旅折页</button>
+  </template>
+  <template id="options-template">
+    <div class="guide">
+      <p><strong>步行</strong><span>W A S D 移动，Shift 快走，空格跨一步</span></p>
+      <p><strong>环顾</strong><span>拖动画面或按方向键。可开启鼠标自由环顾。</span></p>
+      <p><strong>操作</strong><span>E 与眼前的装置互动，M 打开海图，J 打开档案</span></p>
+    </div>
+    <div class="setting"><label><input type="checkbox" id="reduced"> 平稳镜头</label><label><input type="checkbox" id="sound"> 环境音</label><label><input type="checkbox" id="reflections"> 水面实时倒影</label></div>
+    <div class="setting"><label>天气 <select id="weather"><option value="harbor">随港口变化</option><option value="clear">晴</option><option value="mist">雾</option><option value="rain">雨</option></select></label><label>时刻 <select id="hour"><option value="">继续计时</option><option value="5.58">黎明</option><option value="13.5">午后</option><option value="17.18">日落</option><option value="22.4">深夜</option></select></label></div>
+    <div class="setting"><label>画质 <select id="quality"><option value="auto">自动</option><option value="balanced">均衡</option><option value="sharp">清晰</option></select></label><label>步速 <select id="pace"><option value="slow">散步</option><option value="standard">标准</option><option value="fast">快走</option></select></label></div>
+    <div class="setting"><label>环顾速度 <input id="sensitivity" type="range" min=".48" max="1.68" step=".06"></label><label>音量 <input id="volume" type="range" min="0" max="1" step=".05"></label></div>
+    <div class="setting"><label><input id="bench-music" type="checkbox"> 歇脚时播放旋律</label><label><input id="third-person" type="checkbox"> 第三人称步行（V）</label></div>
+    <div class="drawer-actions"><button type="button" id="mouse-lock">开启鼠标自由环顾</button><button type="button" id="return">返回南栈桥</button><a href="../gallery.html">作品台 ↗</a></div>
+    <div class="drawer-actions"><button type="button" id="save-file">导出存档</button><button type="button" id="load-file">从文件载入</button><input id="progress-file" type="file" accept=".json,application/json" hidden></div>
+    <p id="save-report" role="status"></p>
+  </template>
+</body>
+</html>

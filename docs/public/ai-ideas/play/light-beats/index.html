@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191320">
+  <title>同拍 · 光路谜题</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <h1>同拍<span>.</span></h1>
+        <p>光走一格用一拍。转动镜子和延时器，让两束光同时抵达。</p>
+      </div>
+      <div class="progress"><strong id="completion">0 / 4</strong> 已通关</div>
+    </header>
+    <nav class="stage-picker" id="stage-picker" aria-label="选择关卡"></nav>
+    <div class="layout">
+      <section class="machine" aria-label="光路板">
+        <div id="board" class="board" role="group" aria-label="光路谜题格子"><canvas id="beams" aria-hidden="true"></canvas></div>
+        <div class="controls">
+          <button id="pulse" class="pulse" type="button"><span aria-hidden="true">▷</span> 发射脉冲</button>
+          <button id="undo" type="button" disabled>撤回</button>
+          <button id="restart" type="button">重开</button>
+        </div>
+      </section>
+      <aside class="console" aria-label="关卡信息">
+        <div class="goal">
+          <h2 id="stage-name"></h2>
+          <p id="stage-goal"></p>
+        </div>
+        <div class="telemetry" id="telemetry" aria-label="各路到达拍数"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="hint-wrap">
+          <button id="hint" type="button">标出下一步</button>
+          <p id="hint-text" aria-live="polite"></p>
+        </div>
+        <button id="next" class="pulse next" type="button" hidden>下一关 <span aria-hidden="true">→</span></button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桥还没落下</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="case.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../gallery.html">← 作品台</a>
+    <header>
+      <div><h1>桥还没落下</h1><p>雾起来时，一口旧铜铃从北岸齿轮间消失了。门锁完好，四个人当晚有钥匙。铜铃架在铃离开的一刻记下了信号，三只钟却各走各的。</p></div>
+      <img src="picture.png" alt="雾中抬起的桥和一盏正在亮起的黄灯" width="900" height="500">
+    </header>
+    <section aria-labelledby="calibrate">
+      <h2 id="calibrate">把三只钟拨回真实时间</h2>
+      <p>这些钟只差整分钟。填正数表示走快，填负数表示走慢。每条线索的两次记录指向同一瞬间。</p>
+      <div id="dials"></div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">同一瞬间</th><th scope="col">第一份记录</th><th scope="col">第二份记录</th><th scope="col">校正结果</th></tr></thead><tbody id="signals"></tbody></table>
+      </div>
+    </section>
+    <section aria-labelledby="read">
+      <div class="section-head"><h2 id="read">谁到得了齿轮间？</h2><p class="alert" id="alarm"></p></div>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <form id="decide">
+        <fieldset><legend class="sr">选择能取走铜铃的人</legend><div id="people"></div></fieldset>
+        <button type="submit">提交推理</button>
+        <p id="feedback" role="status"></p>
+      </form>
+    </section>
+    <section id="ending" hidden tabindex="-1" aria-labelledby="answer-title">
+      <h2 id="answer-title">铃声从水上来</h2>
+      <p>22:26，苏禾从北站台折回齿轮间。旧铃沉得厉害，她用油布兜住铃舌，免得在石阶上敲响。后来她去塔亭领走的是一块新的油布。</p>
+      <p>她那条小渡船的手铃刚掉进水里。桥落下前，还有两个人等在对岸。雾里看不见船，苏禾把铜铃挂到船头，每摇一下，南岸就摇一下手电。</p>
+      <p>夜里，铃回到齿轮间。铃架上压着一根湿漉漉的桨绳，和一张写着「两位，已到」的票。</p>
+    </section>
+  </main>
+</body>
+</html>

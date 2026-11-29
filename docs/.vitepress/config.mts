@@ -21,6 +21,9 @@ export default defineConfig({
   description: "A VitePress Site",
   lastUpdated: true,
 
+  // Play 下的 Markdown 随作品原样发布，不作为博客页面编译。
+  srcExclude: ['public/ai-ideas/play/**/*.md'],
+
   // Markdown 配置
   markdown: {
     math: true,

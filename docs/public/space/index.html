@@ -94,8 +94,13 @@ body { overflow-x: clip; }
   pointer-events: none;
 }
 </style>
+<style>
+.ai-ideas-entry{position:fixed;z-index:60;top:1.25rem;right:clamp(1rem,3vw,3rem);color:#fff;background:#19253b;border:1px solid #93a9d1;border-radius:999px;padding:.48rem .8rem;text-decoration:none;font:600 .88rem/1.4 system-ui,sans-serif;white-space:nowrap}
+.ai-ideas-entry:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
 </head>
 <body class="bg-black text-white">
+<a class="ai-ideas-entry" href="/ai-ideas/">AI的奇思妙想 <span aria-hidden="true">↗</span></a>
 <div id="root"></div>
 
 <script type="text/babel" data-presets="react">

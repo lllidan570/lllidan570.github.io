@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ecdfc8">
+  <title>口袋潮汐</title>
+  <link rel="stylesheet" href="tide.css">
+  <script defer src="scene.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="tide.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="../gallery.html">← 作品台</a>
+    <a href="../output/pdf/pocket-tide.pdf" download>下载打印版 PDF ↓</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>口袋潮汐</h1><p>五片卡纸，一座在拱窗里转身的海口。</p></div>
+      <div class="switch" role="group" aria-label="查看纸景的方式">
+        <button id="joined" type="button" aria-pressed="true" aria-controls="stage">从窗里看</button>
+        <button id="separate" type="button" aria-pressed="false" aria-controls="parts">逐层看</button>
+      </div>
+    </div>
+
+    <section id="stage" class="stage" aria-label="纸景预览">
+      <canvas id="bay" width="1112" height="824" role="img" aria-label="纸景拱窗。近浪掩映着岬角，右侧有一座灯塔，远处是月亮。"></canvas>
+      <div class="adjustments">
+        <p>拖动画面，或用下方滑杆移动视线。</p>
+        <div class="sliders">
+          <label>左右 <input id="pan" type="range" min="-38" max="38" value="0"></label>
+          <label>上下 <input id="tilt" type="range" min="-15" max="15" value="0"></label>
+          <button id="center" type="button">回正</button>
+        </div>
+      </div>
+    </section>
+    <section id="parts" hidden aria-label="五张纸景卡片"></section>
+
+    <section class="make" aria-labelledby="make-title">
+      <div><h2 id="make-title">把它折进纸里</h2><p>成品宽 136 mm、高 94 mm、深 64 mm。准备三张 A4 卡纸、剪刀和双面胶。</p></div>
+      <ol>
+        <li>把 PDF 第 2–4 页按实际大小打印。先量页脚的 50 mm 校准线。</li>
+        <li>沿实线剪出五张卡片和两面侧墙。挖掉四张卡片的白色窗洞，保留背板。</li>
+        <li>两翼向背面折 90°。由远到近，把两翼贴到侧墙上相同深度的刻度线上。</li>
+      </ol>
+      <a href="../output/pdf/pocket-tide.pdf" download>取走 A4 图纸 ↓</a>
+    </section>
+  </main>
+</body>
+</html>

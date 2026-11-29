@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeebdf">
+  <title>太阳签字处 · 纸上日晷</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dial.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>太阳时 / 钟表时</span></div>
+    <header>
+      <div><h1>太阳<span>签字</span>处</h1><p>把笔尖沿日期移一移，太阳会在纸上写下时刻。</p></div>
+      <a class="pdf" href="../output/pdf/sun-sign-beijing.pdf">打印北京日晷 <span aria-hidden="true">↗</span><small>A4 横向 · 2027 日期表</small></a>
+    </header>
+    <section class="room" aria-label="日晷模拟">
+      <div class="desk">
+        <div class="desk-head"><strong>北向椭圆日晷</strong><span id="plate-location"></span></div>
+        <canvas id="dial" width="1000" height="765" role="img" aria-label="太阳时刻度和模拟笔影"></canvas>
+        <div class="legend"><span><i></i>笔影</span><span><i></i>笔尖与日期尺（mm）</span><span><i></i>与椭圆的交点</span></div>
+      </div>
+      <div class="panel">
+        <div class="time-readings" aria-label="时间读数">
+          <div><span>影线读出的太阳时</span><strong id="solar">—</strong></div>
+          <div><label for="clock">钟表时</label><strong id="civil">—</strong></div>
+        </div>
+        <input type="range" min="0" max="1439" step="1" value="875" id="clock">
+        <div class="time-scale" aria-hidden="true"><span>00 时</span><span>06 时</span><span>12 时</span><span>18 时</span><span>24 时</span></div>
+        <button type="button" class="noon-link" id="jump">跳到当地真太阳正午 ↗</button>
+        <div class="mark-controls">
+          <div><label for="date">日期</label><input id="date" type="date" min="2000-01-01" max="2099-12-31" required></div>
+          <div><label for="height">笔高 <output id="height-value" for="height">145 mm</output></label><input id="height" type="range" min="30" max="220" value="145"></div>
+        </div>
+        <fieldset>
+          <legend>地点与时区</legend>
+          <button type="button" id="beijing">用北京示例</button>
+          <div class="coordinates">
+            <div><label for="lat">纬度°</label><input id="lat" type="number" step="any" min="-65" max="65" required></div>
+            <div><label for="lon">经度°</label><input id="lon" type="number" step="any" min="-180" max="180" required></div>
+            <div><label for="zone">UTC 偏移（小时）</label><input id="zone" type="number" step="any" min="-12" max="14" required></div>
+          </div>
+          <p>南纬、西经用负数。日晷适用于南北纬 25° 至 65°。</p>
+        </fieldset>
+        <p id="status" role="status"></p>
+        <dl class="numbers">
+          <div><dt>笔尖位置</dt><dd id="base">—</dd></div>
+          <div><dt>钟表校正</dt><dd id="delta">—</dd></div>
+          <div><dt>太阳高度</dt><dd id="altitude">—</dd></div>
+          <div><dt>真太阳正午</dt><dd id="noon">—</dd></div>
+        </dl>
+      </div>
+    </section>
+    <footer>
+      <p>纸面刻的是当地太阳时。将地点和日期算出的校正量加到读数，就得到设置的时区里的钟表时。</p>
+      <div><a href="https://sundialsoc.org.uk/documents/BSS_Glossary_Equations.pdf">日晷公式</a><a href="https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF">太阳位置近似</a><a href="https://ghzrzyw.beijing.gov.cn/ywdt/gzdt/202112/t20211222_2573506.html">北京示例坐标</a></div>
+    </footer>
+  </main>
+</body>
+</html>

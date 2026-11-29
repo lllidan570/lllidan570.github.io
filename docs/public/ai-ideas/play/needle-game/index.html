@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee8d7">
+  <title>针脚</title>
+  <link rel="stylesheet" href="loom.css">
+  <script defer src="thread.js"></script>
+  <script defer src="cloth.js"></script>
+  <script defer src="match.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a href="#rules" id="show-rules">游戏规则 ↓</a></header>
+  <main>
+    <header class="heading"><div><h1>针脚</h1><p>两个人，一个线轴。每段线只走一次。</p></div><div class="choices">
+      <label>棋布 <select id="board-select"></select></label>
+      <label>对局 <select id="mode"><option value="local">双人同屏</option><option value="red">执赭先走 · 对电脑</option><option value="blue">执蓝后走 · 对电脑</option></select></label>
+    </div></header>
+
+    <div class="workbench">
+      <section class="field" aria-label="针脚棋盘">
+        <div class="cloth">
+          <canvas id="canvas" width="784" height="784" aria-hidden="true"></canvas>
+          <div id="nodes" class="nodes" role="group" aria-label="针眼。选择带实线圈或虚线圈的针眼移动。"></div>
+        </div>
+      </section>
+      <aside class="panel" aria-label="对局控制">
+        <div class="score" aria-label="双方得分">
+          <div class="red" id="red"><span>赭线</span><strong id="red-score">0</strong><small id="red-long"></small></div>
+          <div class="blue" id="blue"><span>蓝线</span><strong id="blue-score">0</strong><small id="blue-long"></small></div>
+        </div>
+        <p id="turn" role="status"></p>
+        <p id="description" class="description"></p>
+        <div class="legend"><div><i class="single"></i>一步</div><div><i class="double"></i>长针</div><div><i class="award">2</i>得分环</div></div>
+        <div class="actions"><button id="undo" type="button">撤回</button><button id="reset" type="button">重新开局</button></div>
+        <details id="coaching">
+          <summary>比较当前走法</summary>
+          <p>电脑假设双方之后都做最佳选择，计算每步最终会赢或输几分。</p>
+          <div id="ranking"></div>
+        </details>
+      </aside>
+    </div>
+
+    <details id="rules" class="rules">
+      <summary>游戏规则</summary>
+      <ol>
+        <li>赭线先走，双方共用一个线轴。每手向横向或纵向走到相邻针眼，留下自己颜色的线。</li>
+        <li>用过的线段封住，任何人都不能再经过。针眼可以重访，环上的分只在第一次经过时获得。</li>
+        <li>每人各有一次长针，沿同一方向走两段空线。中途与末尾的得分环都算。</li>
+        <li>线轴无路可走时立即结算。得分多的一方赢，同分握手。</li>
+      </ol>
+    </details>
+    <details class="log" id="record">
+      <summary>对局记录</summary>
+      <ol id="stitches"></ol>
+    </details>
+  </main>
+</body>
+</html>

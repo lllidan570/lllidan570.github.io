@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14161c">
+  <title>时间切片台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="volume.js"></script>
+  <script defer src="studies.js"></script>
+  <script defer src="slit.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a href="../gallery.html">← 作品台</a>
+      <span>运动影像 / 狭缝取样</span>
+    </header>
+    <header class="headline">
+      <h1>时间<span>切片</span>台</h1>
+      <p>每帧只留一条细线。按时间排开这些细线，运动就变成一张照片。</p>
+    </header>
+    <section class="catalog" aria-label="选择片源">
+      <div class="sources">
+        <button type="button" aria-pressed="false" data-study="orbiter">旋灯</button>
+        <button type="button" aria-pressed="false" data-study="tickets">票带</button>
+        <button type="button" id="choose">打开视频…</button>
+        <input id="file" type="file" accept="video/*" hidden>
+      </div>
+      <div class="ingest">
+        <span id="clip-status" role="status">准备示例</span>
+        <progress id="progress" aria-label="取样进度" max="1" hidden></progress>
+        <button id="cancel" type="button" hidden>取消取样</button>
+      </div>
+    </section>
+
+    <div class="screens">
+      <section class="monitor" aria-labelledby="source-title">
+        <header><h2 id="source-title">影像</h2><output id="source-size">—</output></header>
+        <div class="screen">
+          <div id="source-picture" class="picture">
+            <canvas id="source" width="420" height="272" role="img" aria-label="当前影格和扫描线"></canvas>
+            <span id="slit-line" class="signal" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+        <footer><span id="slit-pixel">拖动扫描线</span><span id="source-clock">—</span></footer>
+      </section>
+      <section class="monitor exposure" aria-labelledby="exposure-title">
+        <header><h2 id="exposure-title">时间切片</h2><output id="exposure-size">—</output></header>
+        <div class="screen">
+          <div id="target-picture" class="picture">
+            <canvas id="target" width="180" height="272" role="img" aria-label="按时间排列的全部扫描线"></canvas>
+            <span id="time-line" class="signal cursor" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+        <footer><span id="axis-text">时间 →</span><span>点图跳到对应时刻</span></footer>
+      </section>
+    </div>
+
+    <section class="transport" aria-label="查看影像">
+      <button type="button" id="play" disabled>播放</button>
+      <label class="visually-hidden" for="time">时刻</label>
+      <input type="range" id="time" min="0" max="1" value="0" disabled>
+      <output id="transport-clock" for="time">0.00 / 0.00 秒</output>
+    </section>
+
+    <section class="settings" aria-label="切片设置">
+      <fieldset>
+        <legend>扫描线方向</legend>
+        <label><input type="radio" name="axis" value="vertical" checked> 竖线</label>
+        <label><input type="radio" name="axis" value="horizontal"> 横线</label>
+      </fieldset>
+      <div class="parameter">
+        <label for="position">中心位置 <output id="position-value" for="position">50%</output></label>
+        <input type="range" id="position" min="0" max="100" step="0.1" value="50">
+      </div>
+      <div class="parameter">
+        <label for="drift">从头到尾扫过 <output id="drift-value" for="drift">0%</output></label>
+        <input type="range" id="drift" min="-100" max="100" step="1" value="0">
+      </div>
+      <button type="button" id="save" disabled>导出切片 PNG</button>
+    </section>
+    <p class="notes">竖线让时间从左往右，横线让时间从上往下。拖动「从头到尾扫过」可以让线在取样期间移动。导入视频后会在本机均匀取样，每条线在导出图里占一个像素。</p>
+  </main>
+</body>
+</html>

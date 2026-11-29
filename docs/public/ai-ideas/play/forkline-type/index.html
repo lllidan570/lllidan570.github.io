@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee7d7">
+  <title>岔路时标</title>
+  <link rel="stylesheet" href="sample.css">
+  <script defer src="font-data.js"></script>
+  <script defer src="sample.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../gallery.html">← 作品台</a><a class="source" href="ForklineDisplay-VF.ttf" download>下载可变字体 TTF ↓</a></header>
+  <main>
+    <header class="intro"><div><h1>岔路时标</h1><p>一套给时刻表、门牌和方向标记用的等宽英数字体。</p></div><p class="latin">FORKLINE<br>DISPLAY</p></header>
+    <div class="workbench">
+      <section class="sign" aria-label="字体预览">
+        <div class="signtop"><span>试字牌</span><span id="plate-info">wght 620 / slnt −7°</span></div>
+        <div id="display" class="sample-text" aria-live="polite">07:42 → B2</div>
+        <div class="examples" id="examples" aria-label="试字例句"></div>
+      </section>
+      <aside class="sliders" aria-label="试字设置">
+        <label for="copy">在牌上写 <textarea id="copy" rows="2" maxlength="72">07:42 → B2</textarea></label>
+        <label class="slider"><span>字重</span><output id="weight-value" for="weight">620</output><input id="weight" type="range" min="280" max="760" value="620"></label>
+        <label class="slider"><span>右倾</span><output id="slant-value" for="slant">7°</output><input id="slant" type="range" min="0" max="13" value="7"></label>
+        <div class="toggles"><button id="light" type="button" aria-pressed="false">浅色牌</button><button id="reset" type="button">恢复设置</button></div>
+        <p id="status" role="status"></p>
+      </aside>
+    </div>
+    <section class="charset" aria-labelledby="charset-heading">
+      <h2 id="charset-heading">字形表</h2>
+      <p>小写字母使用相应的大写字形。字母、数字与方向箭头共用同一字宽。</p>
+      <div class="letters" id="alphabet" aria-label="支持字符"></div>
+    </section>
+  </main>
+</body>
+</html>
