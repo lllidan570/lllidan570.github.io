@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e5d6">
+  <title>断岸拼图 · 接通一条河</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="levels.js"></script>
+  <script defer src="puzzle.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>圆湾、堤坝与河口</span></div>
+    <header><h1>断岸<span>拼图</span></h1><p>用拼片填满河岸，同时接通从「来水」到「出水」的一条河。</p></header>
+    <nav id="stages" aria-label="四道河岸"></nav>
+    <div class="desk">
+      <section class="map" aria-label="当前河岸">
+        <div><strong id="title"></strong><span id="count"></span></div>
+        <canvas id="board" width="760" height="555" tabindex="0" role="img" aria-label="交互式河岸地图" aria-describedby="keys"></canvas>
+        <p id="keys">先选拼片，再点地图，落点是其外框左上角。用键盘时，方向键移动，R 旋转，Enter 放下。</p>
+      </section>
+      <section class="tray" aria-labelledby="tray-title">
+        <h2 id="tray-title">拼片</h2>
+        <div id="tray"></div>
+        <div class="actions"><button type="button" id="rotate">顺时针旋转</button><button type="button" id="place" class="primary">放下</button><button type="button" id="unselect">取消选择</button></div>
+        <div class="actions"><button type="button" id="hint">提示一步</button><button type="button" id="undo">撤回</button><button type="button" id="restart">重来</button><button type="button" id="next" class="primary" hidden>下一道河岸</button></div>
+        <p id="notice" role="status"></p>
+        <p class="note">浅蓝色是河道。相接的两边要么都有水，要么都没水。取消选择后，点地图上已放的拼片可以取下。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
