@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  --ink: #26433f;
+  --quiet: #546960;
+  --line: #bdcfc3;
+  --paper: #e8eee7;
+  --card: #f4f6ef;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.45 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(ellipse at 0% 0%, #f8f8ec, transparent 55rem); }
+main { max-width: 990px; width: calc(100% - 48px); margin: auto; padding: 29px 0; }
+header { margin-bottom: 16px; }
+h1, p { margin: 0; }
+h1 { font: 650 clamp(44px, 8vw, 76px)/1.05 "Noto Serif SC", "KaiTi", Georgia, serif; }
+header p { color: var(--quiet); margin-top: 9px; font-size: 14px; }
+.work { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.stage { position: relative; background: radial-gradient(ellipse at 50% 42%, #f4f8ee, #cbd9ce); }
+.stage canvas { display: block; width: 100%; height: clamp(260px, 58vw, 525px); touch-action: none; cursor: grab; }
+.stage canvas.dragging { cursor: grabbing; }
+.stage canvas:focus-visible { outline: 2px solid #3c7770; outline-offset: -3px; }
+.stage img { display: block; width: 100%; height: auto; }
+.controls { display: grid; gap: 7px; border-top: 1px solid var(--line); padding: 12px 15px 14px; }
+.readout, .actions, footer { display: flex; align-items: center; gap: 8px; }
+.readout { justify-content: space-between; font-size: 13px; }
+output { font: 12px "Cascadia Mono", Consolas, monospace; white-space: nowrap; color: var(--quiet); }
+input { width: 100%; accent-color: #3a655d; cursor: pointer; margin: 0; }
+button { min-height: 34px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: #e6eee4; color: var(--ink); font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+button.primary { background: #335c53; border-color: #335c53; color: #f8f4e6; }
+button:hover { filter: brightness(.95); }
+:is(button, input, a):focus-visible { outline: 2px solid #3c7770; outline-offset: 3px; }
+.actions, footer { flex-wrap: wrap; }
+.actions output { margin-left: auto; }
+footer { justify-content: end; margin-top: 12px; font-size: 12px; }
+footer a { color: var(--ink); text-underline-offset: 3px; }
+footer span { color: var(--quiet); margin-right: auto; }
+@media (max-width: 500px) {
+  main { width: calc(100% - 24px); padding-top: 18px; }
+  .actions output { width: 100%; margin: 2px 0 0; }
+}
