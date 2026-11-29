@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131a2a">
+  <title>夜空留座 · 当地恒星图</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stars-data.js"></script>
+  <script defer src="sky.js"></script>
+  <script defer src="patterns.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <div class="desk"><a href="../gallery.html">← 作品台</a><span>恒星图 / 观测札记</span></div>
+    <header class="banner">
+      <div><h1>夜空<span>留座</span></h1><p>给某一天、某个地方的天空留一张图。</p></div>
+      <button type="button" id="export">导出观测卡 PNG ↗</button>
+    </header>
+    <div class="layout">
+      <section class="atlas" aria-labelledby="atlas-title">
+        <div class="atlas-head"><h2 id="atlas-title">地平线上方</h2><span id="visible"></span></div>
+        <canvas id="chart" width="960" height="960" role="img" aria-label="天顶在中央的恒星图"></canvas>
+        <div class="atlas-foot"><span id="local-readout"></span><span>仰视图 · 东在左</span></div>
+        <div class="constellations" id="lines" aria-label="连线示意"></div>
+      </section>
+      <div class="sidebar">
+        <section class="controls" aria-labelledby="where-title">
+          <h2 id="where-title">在哪里、几点看</h2>
+          <div class="location">
+            <label>纬度° <input id="lat" type="number" min="-90" max="90" required step="any" value="39.906111"></label>
+            <label>经度° <input id="lon" type="number" min="-180" max="180" required step="any" value="116.391111"></label>
+            <label>UTC 偏移 <input id="zone" type="number" min="-12" max="14" required step="any" value="8"></label>
+          </div>
+          <div class="date-controls">
+            <label for="date">当地日期</label><input id="date" type="date" required min="2000-01-01" max="2099-12-31" value="2027-01-18">
+            <button type="button" id="example">北京示例</button><button type="button" id="now">此刻</button>
+          </div>
+          <div class="time-controls">
+            <div><label for="time">当地时间</label><output id="time-label" for="time">21:40</output></div>
+            <input id="time" type="range" min="0" max="1439" value="1300" step="1">
+            <button type="button" id="play">转动一天</button>
+          </div>
+          <div class="filter">
+            <label for="magnitude">最暗显示至 <output id="magnitude-label" for="magnitude">5.5</output> 等</label>
+            <input id="magnitude" type="range" min="1" max="6" step="0.1" value="5.5">
+            <label class="names"><input type="checkbox" id="names" checked> 星名</label>
+          </div>
+          <p class="location-note">南纬和西经填负数，UTC 偏移单位为小时。</p>
+          <p id="settings-status" role="status"></p>
+        </section>
+        <section class="find" aria-labelledby="find-title">
+          <h2 id="find-title">找一颗星</h2>
+          <label for="search" class="hidden-label">星名、英文名或拜耳名</label>
+          <input id="search" type="search" placeholder="例如天狼星、Vega、Alp Lyr" autocomplete="off">
+          <div id="search-results" class="search-results"></div>
+          <article id="info" class="info" aria-labelledby="star-name">
+            <header><div><h3 id="star-name"></h3><p id="star-subtitle"></p></div><button type="button" id="remember">留座</button></header>
+            <dl id="numbers"></dl>
+            <div class="track-header"><h4>一天里的高度</h4><span>0° 是地平线</span></div>
+            <canvas id="track" width="440" height="135" role="img" aria-label="所选恒星一天之中的高度"></canvas>
+          </article>
+        </section>
+        <section class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">留下的天空</h2>
+          <p id="saved-status" role="status"></p>
+          <ul id="saved-list"></ul>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <p>圆心是天顶，圆边是几何地平线。图上显示恒星，实际能否看见还取决于天光、空气和遮挡。</p>
+      <p>星表取自 David Nash / Astronexus 的 HYG v4.1（CC BY-SA 4.0）。本作合并了 5,070 条位置、亮度和色指数与 333 个星名。<a href="data-credits.html">数据与计算来源 ↗</a></p>
+    </footer>
+  </main>
+</body>
+</html>
