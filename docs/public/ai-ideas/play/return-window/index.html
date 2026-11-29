@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121820">
+  <title>把窗放回天上</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="story.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="screen.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><a href="../gallery.html">← 作品台</a><span>原创短片 · 42 秒</span></div>
+    <header>
+      <h1>把窗放回天上</h1>
+      <p>一扇旧车窗，留着一场还没下完的雨。</p>
+    </header>
+    <section class="theater" aria-label="短片放映">
+      <div class="stage" id="stage" tabindex="0" aria-describedby="shortcuts">
+        <img id="poster" src="cover.png" alt="旧车库里扶起一扇缀着雨滴的车窗">
+        <canvas id="screen" width="1280" height="720" role="img" aria-label="短片画面" hidden></canvas>
+      </div>
+      <audio id="sound" preload="auto" src="soundtrack.wav"></audio>
+      <div class="transport">
+        <button type="button" id="play" disabled>播放</button>
+        <label for="scrub" class="hidden-label">短片进度</label>
+        <input type="range" id="scrub" min="0" max="42" step="0.01" value="0" disabled>
+        <output id="time" for="scrub">00:00 / 00:42</output>
+        <button type="button" id="mute" aria-pressed="false">静音</button>
+        <button type="button" id="captions" aria-pressed="true">字幕</button>
+      </div>
+      <p id="status" role="status">正在准备放映。</p>
+      <p id="shortcuts" class="hidden-label">聚焦画面后，空格播放或暂停，左右方向键跳转五秒。</p>
+      <p id="spoken" class="hidden-label" aria-live="polite"></p>
+    </section>
+    <nav id="chapters" class="chapters" aria-label="跳到任意镜头">
+      <button data-shot="0" type="button" disabled><img src="depot.png" alt=""><span>扶起车窗</span></button>
+      <button data-shot="1" type="button" disabled><img src="tag.png" alt=""><span>窗角纸签</span></button>
+      <button data-shot="2" type="button" disabled><img src="courtyard.png" alt=""><span>玻璃朝天</span></button>
+    </nav>
+    <footer>
+      <details id="transcript"><summary>全文字幕</summary></details>
+      <div class="files"><a href="return-window.avi" download>保存短片 AVI</a><a href="soundtrack.wav" download>保存原声 WAV</a></div>
+    </footer>
+  </main>
+</body>
+</html>
