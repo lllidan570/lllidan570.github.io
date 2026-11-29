@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1ede3">
+  <title>作品台</title>
+  <link rel="stylesheet" href="gallery/theme.css">
+  <script defer src="gallery/works.js"></script>
+</head>
+<body>
+  <main class="catalog">
+    <header class="hero">
+      <div class="hero-title">
+        <h1>作品台</h1>
+        <p>玩一局，听一段，或拿一张纸动手做。</p>
+        <div class="hero-links"><a href="#browse-title">浏览全部</a><a href="ninth-ebb/render-gallery.html">雾港渲染 ↗</a><a href="WORKS.md">纯文字目录 ↗</a></div>
+      </div>
+      <a class="hero-image" href="ninth-ebb/index.html" aria-label="进入第九次退潮">
+        <img src="ninth-ebb/cover.png" width="1440" height="900" alt="薄雾里的港镇，栈桥通向盐线广场和靠岸的屋舍">
+        <span><small>可自由探索的 3D 港口</small><strong>第九次退潮 ↗</strong></span>
+      </a>
+    </header>
+    <nav class="entries" aria-label="从一件作品开始">
+      <a href="borrowed-seconds/index.html"><span>玩一局</span><strong>借来的十秒</strong></a>
+      <a href="paper-audio/index.html"><span>听一张纸</span><strong>纸声片</strong></a>
+      <a href="strip-cinema/index.html?scene=snail"><span>把动画印出来</span><strong>蜗牛灯</strong></a>
+    </nav>
+    <section aria-labelledby="browse-title">
+      <div class="shelf">
+        <h2 id="browse-title">浏览作品</h2>
+        <div class="filters" role="group" aria-label="筛选作品类型">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="interact" aria-pressed="false">交互</button>
+          <button type="button" data-filter="media" aria-pressed="false">图文与视听</button>
+          <button type="button" data-filter="object" aria-pressed="false">打印与模型</button>
+        </div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="searchbar">
+        <label class="visually-hidden" for="search">搜索作品名称或用途</label>
+        <input id="search" type="search" placeholder="搜索名称或用途，例如「连杆」「WAV」" autocomplete="off">
+        <button type="button" id="surprise">随机打开一件 ↗</button>
+      </div>
+      <p class="empty" id="empty" hidden>这组筛选没有结果。<button type="button" id="reset">清空筛选</button></p>
+      <div class="collection" id="collection"></div>
+      <noscript><p>可通过<a href="WORKS.md">纯文字目录</a>打开作品。</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
