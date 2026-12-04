@@ -33,7 +33,7 @@
 - [Vue 3](https://vuejs.org/): 前端框架
 - 多种 VitePress 插件：
   - vitepress-plugin-comment-with-giscus: 基于 GitHub Discussions 的评论系统
-  - vitepress-plugin-mermaid: 支持 Mermaid 图表
+  - Mermaid: 在包含图表的文章中按需加载
   - vitepress-plugin-rss: RSS 订阅功能
   - vitepress-sidebar: 自动生成侧边栏
 

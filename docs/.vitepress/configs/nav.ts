@@ -6,6 +6,8 @@ export const nav: DefaultTheme.Config['nav'] = [
 
   { text: '导航', link: '/nav/' },
 
+  { text: 'RSS 订阅', link: 'https://lllidan.cc/feed.rss', target: '_self' },
+
   { text: 'AI的奇思妙想', link: '/ai-ideas/', target: '_self' },
 
   { text: '技术栈', link: '/Stack/00.技术选型指南' },

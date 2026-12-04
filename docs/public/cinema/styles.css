@@ -94,11 +94,12 @@ button { border: 0; font: inherit }
   z-index: 10;
   top: 0; left: 0; right: 0;
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) auto minmax(260px, 1fr);
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
-  gap: 32px;
+  gap: clamp(16px, 2.4vw, 32px);
   padding: 32px;
   color: rgba(253, 241, 225, 0.86);
+  background: linear-gradient(#17202070, transparent);
   pointer-events: auto;
 }
 
@@ -116,35 +117,16 @@ button { border: 0; font: inherit }
 .site-nav {
   display: flex;
   justify-content: center;
-  gap: clamp(24px, 2.2vw, 44px);
-}
-
-.site-nav a, .language-switcher {
-  color: rgba(253, 241, 225, 0.86);
-  font-weight: 700;
-  line-height: 1;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+  gap: clamp(14px, 2.2vw, 32px);
 }
 
 .site-nav a {
-  font-size: 20px;
+  color: rgba(253, 241, 225, 0.86);
+  line-height: 1.25;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+  font-size: clamp(16px, 1.65vw, 20px);
   font-weight: 400;
-}
-
-.language-switcher {
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0;
-  background: transparent;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.language-switcher span {
-  display: inline-flex;
-  line-height: 1;
+  white-space: nowrap;
 }
 
 /* ---------- Scene images (shared) ---------- */
@@ -253,6 +235,7 @@ button { border: 0; font: inherit }
   cursor: pointer;
   pointer-events: auto;
   user-select: none;
+  text-decoration: none;
 }
 
 .sight-card::before, .sight-card::after { content: none }
@@ -263,7 +246,7 @@ button { border: 0; font: inherit }
   z-index: 1;
 }
 
-.sight-card:focus-visible, .sight-card.is-active { outline: none }
+.sight-card:focus-visible { outline: 3px solid #274337; outline-offset: -6px; }
 
 .sight-kicker {
   display: block;
@@ -340,6 +323,14 @@ button { border: 0; font: inherit }
 }
 
 .sights-controls.is-ready { pointer-events: auto }
+
+.sights-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 
 .sight-nav {
   width: 54px;
@@ -601,11 +592,14 @@ button { border: 0; font: inherit }
   .sight-card { flex-basis: clamp(320px, 40vw, 390px); min-height: 178px; }
 }
 
+@media (max-width: 900px) {
+  .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; }
+}
+
 @media (max-width: 640px) {
   .stage { min-height: 640px; }
-  .site-header { grid-template-columns: 1fr auto; gap: 18px; padding: 24px; }
-  .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 18px; overflow-x: auto; scrollbar-width: none; }
-  .site-nav::-webkit-scrollbar { display: none; }
+  .site-header { gap: 14px; padding: 22px; }
   .hero-title { top: 27vh; font-size: 4.5rem; } /* 避开两行式头部导航 */
   .bridge-img { bottom: 2vh; width: 190vw; }
   .frame-two-img { width: 176vw; }
@@ -628,7 +622,7 @@ button { border: 0; font: inherit }
   .sight-pin { top: 24px; right: 24px; width: 57.6px; height: 57.6px; }
 
   /* ---- 中文内容移动端优化 ---- */
-  .site-nav { gap: 14px; }
+  .site-nav { gap: 8px 13px; }
   .site-nav a { font-size: 16px; }
   .story-panel h2 { line-height: 1.02; }
   .story-panel p { line-height: 1.3; }
@@ -643,8 +637,6 @@ button { border: 0; font: inherit }
   .story-panel, .sights-track, .sights-slider { transition: none; }
 }
 
-.site-header{grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr) max-content}
 .site-header .ai-ideas-entry{grid-column:3;grid-row:1;justify-self:end;color:#fff;background:#1f3028;border:1px solid #77906b;border-radius:999px;padding:.4rem .72rem;white-space:nowrap;font-size:clamp(.75rem,2.8vw,1rem);text-decoration:none}
-.site-header .language-switcher{grid-column:4;grid-row:1}
 .site-header .ai-ideas-entry:focus-visible{outline:2px solid #e4ffae;outline-offset:3px}
-@media(max-width:640px){.site-header{grid-template-columns:minmax(0,1fr) auto auto}.site-header .ai-ideas-entry{grid-column:2}.site-header .language-switcher{grid-column:3}.site-header .site-nav{grid-column:1 / -1}}
+@media(max-width:900px){.site-header .ai-ideas-entry{grid-column:2}}

@@ -1,18 +1,26 @@
 import { defineConfig } from 'vitepress'
+import { readFile } from 'node:fs/promises'
 import { nav } from './configs'
 import { generateSidebar } from 'vitepress-sidebar';
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { RSSOptions, RssPlugin } from 'vitepress-plugin-rss'
 import { GitChangelog, GitChangelogMarkdownSection, } from '@nolebase/vitepress-plugin-git-changelog/vite'
-import { MermaidMarkdown, MermaidPlugin } from 'vitepress-plugin-mermaid'
 
 const baseUrl = 'https://lllidan.cc'
 const siteTitle = 'lllidan - 个人博客'
 const siteDescription = 'lllidan 的中文技术笔记，涵盖 Java、Linux、Docker、MySQL、Git、设计模式和技术选型。'
+const feedPath = '/feed.rss'
+const cinemaPage = new URL('../public/cinema/index.html', import.meta.url)
+
+function isArticlePath(path: string) {
+  return /^\/?(?:Notes|Stack|DP|Exam|GFW)\/.+/.test(path) && !path.endsWith('/')
+}
+
 const RSS: RSSOptions = {
   title: 'lllidan',
   baseUrl,
   copyright: 'Copyright (c) 2021-present, lllidan',
+  filter: ({ url }) => isArticlePath(url),
 }
 
 export default defineConfig({
@@ -23,8 +31,11 @@ export default defineConfig({
   description: siteDescription,
   lastUpdated: true,
 
-  // Play 下的 Markdown 随作品原样发布，不作为博客页面编译。
-  srcExclude: ['public/ai-ideas/play/**/*.md'],
+  // Play 下的 Markdown 随作品原样发布。样式测试页仅在开发环境保留。
+  srcExclude: [
+    'public/ai-ideas/play/**/*.md',
+    ...(process.env.NODE_ENV === 'production' ? ['test.md'] : []),
+  ],
 
   // Markdown 配置
   markdown: {
@@ -37,7 +48,14 @@ export default defineConfig({
     },
     config(md) {
       md.use(groupIconMdPlugin) // 代码组图标
-      md.use(MermaidMarkdown)
+      const renderFence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, index, options, env, self) => {
+        const token = tokens[index]
+        if (token.info.trim() === 'mermaid') {
+          return `<SiteDiagram source="${encodeURIComponent(token.content)}" />\n`
+        }
+        return renderFence(tokens, index, options, env, self)
+      }
     }
   },
 
@@ -69,7 +87,6 @@ export default defineConfig({
         repoURL: () => 'https://github.com/lllidan570/lllidan570.github.io',
       }),
       GitChangelogMarkdownSection(),
-      MermaidPlugin(),
     ],
     optimizeDeps: {
       exclude: [
@@ -77,14 +94,12 @@ export default defineConfig({
         'vitepress',
         '@nolebase/ui',
       ],
-      include: ['mermaid'],
     },
     ssr: {
       noExternal: [
         '@nolebase/vitepress-plugin-enhanced-readabilities',
         '@nolebase/vitepress-plugin-highlight-targeted-heading',
         '@nolebase/ui',
-        'mermaid'
       ],
     },
   },
@@ -92,16 +107,19 @@ export default defineConfig({
   // Fav 图标
   head: [
     ['link', { rel: 'icon', href: '/logo.png' }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'lllidan 文章订阅', href: feedPath }],
   ],
+  async transformHtml(_, __, { pageData }) {
+    if (pageData.relativePath === 'index.md') return readFile(cinemaPage, 'utf8')
+  },
   transformHead({ pageData }) {
-    if (pageData.relativePath === '404.md') return []
+    if (['404.md', 'test.md'].includes(pageData.relativePath)) return []
     const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     const url = `${baseUrl}/${path.split('/').map(encodeURIComponent).join('/')}`
-    const isArticle = !pageData.relativePath.endsWith('/index.md') && /^(?:Notes|Stack|DP|Exam|GFW)\//.test(pageData.relativePath)
     return [
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:site_name', content: siteTitle }],
-      ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+      ['meta', { property: 'og:type', content: isArticlePath(path) ? 'article' : 'website' }],
       ['meta', { property: 'og:title', content: pageData.title || siteTitle }],
       ['meta', { property: 'og:description', content: pageData.description || siteDescription }],
       ['meta', { property: 'og:url', content: url }],
