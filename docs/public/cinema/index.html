@@ -4,8 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>lllidan - 个人博客</title>
-<meta name="description" content="A cinematic scroll story for lllidan - 个人博客。你的时间花在哪里，你的收获就在哪里。" />
-<link rel="icon" href="data:," />
+<meta name="description" content="lllidan 的中文技术笔记，涵盖 Java、Linux、Docker、MySQL、Git 和技术选型。" />
+<link rel="canonical" href="https://lllidan.cc/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="lllidan - 个人博客" />
+<meta property="og:description" content="按主题浏览 Java、Linux、Docker、MySQL 和 Git 学习笔记，或搜索文章全文。" />
+<meta property="og:url" content="https://lllidan.cc/" />
+<meta property="og:image" content="https://lllidan.cc/logo.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/logo.png" />
 <link rel="stylesheet" href="styles.css" />
 <script src="script.js" defer></script>
 </head>
@@ -14,12 +21,14 @@
   <section class="cinema-scroll" id="cinema" aria-label="lllidan cinematic scroll story">
     <div class="stage">
       <div class="world">
-        <img class="scene-img sky-img" src="https://raft-blast-61784561.figma.site/_assets/v11/16b5007d9c93971e26ffe4e0e3e37946f6bd538c.png" alt="" />
+        <img class="scene-img sky-img" src="images/sky-1440.webp"
+             srcset="images/sky-800.webp 800w, images/sky-1440.webp 1440w, images/sky-1920.webp 1920w"
+             sizes="100vw" decoding="async" fetchpriority="high" alt="" />
         <header class="site-header" aria-label="Primary navigation">
           <a class="site-logo" href="#cinema">lllidan</a>
           <nav class="site-nav" aria-label="Main menu">
             <a href="#cinema">首页</a>
-            <a href="/Notes/Lang/Java/第一阶段/00.Java-环境配置">学习笔记</a>
+            <a href="/Notes/">学习笔记</a>
             <a href="/Stack/00.技术选型指南">技术栈</a>
             <a href="/nav/">友链</a>
           </nav>
@@ -30,7 +39,9 @@
           </button>
         </header>
         <div class="back-stack">
-          <img class="scene-img back-img back-four" src="https://raft-blast-61784561.figma.site/_assets/v11/8a7f8af50e0ce92ec2e228e7b0b4112178c51cf1.png" alt="" />
+          <img class="scene-img back-img back-four" src="images/town-1440.webp"
+               srcset="images/town-800.webp 800w, images/town-1440.webp 1440w, images/town-1920.webp 1920w"
+               sizes="100vw" decoding="async" fetchpriority="low" alt="" />
           <section class="sights-slider" aria-label="lllidan notes slider">
             <div class="sights-track">
               <article class="sight-card" tabindex="0" role="button" aria-label="打开 Java 笔记卡片">
@@ -65,26 +76,35 @@
               </article>
             </div>
           </section>
-          <img class="scene-img back-img back-bazaar" src="https://raft-blast-61784561.figma.site/_assets/v11/864afe00e41e2fa20a5aa546e15cb807e0f81384.png" alt="" />
+          <img class="scene-img back-img back-bazaar" src="images/bazaar-1440.webp"
+               srcset="images/bazaar-800.webp 800w, images/bazaar-1440.webp 1440w, images/bazaar-1920.webp 1920w"
+               sizes="100vw" decoding="async" fetchpriority="low" alt="" />
         </div>
         <div class="sights-controls" aria-label="Slider controls">
           <button class="sight-nav sight-prev" aria-label="Previous sight">←</button>
           <button class="sight-nav sight-next" aria-label="Next sight">→</button>
         </div>
         <h1 class="hero-title">LLLIDAN</h1>
-        <img class="scene-img splitframe-img splitframe-left" src="https://raft-blast-61784561.figma.site/_assets/v11/7536d7b60a1fce482cf6edf3f0bffd3bad5d0f8a.png" alt="" />
-        <img class="scene-img splitframe-img splitframe-right" src="https://raft-blast-61784561.figma.site/_assets/v11/392db6a6a6b98e868bd7f8d3f55bb719d51e5028.png" alt="" />
-        <img class="scene-img bridge-img" src="https://raft-blast-61784561.figma.site/_assets/v11/c6a6d8ef49bca43f708aa852692942c45ec950d4.png" alt="" />
-        <img class="scene-img frame-two-img" src="https://raft-blast-61784561.figma.site/_assets/v11/ba75252bab2b1c510987b74837770f7bc8a6b2d4.png" alt="" />
+        <img class="scene-img splitframe-img splitframe-left" src="images/left-1440.webp"
+             srcset="images/left-800.webp 800w, images/left-1440.webp 1440w, images/left-1920.webp 1920w"
+             sizes="(max-width: 640px) 100vw, 70vw" decoding="async" alt="" />
+        <img class="scene-img splitframe-img splitframe-right" src="images/right-1440.webp"
+             srcset="images/right-800.webp 800w, images/right-1440.webp 1440w, images/right-1920.webp 1920w"
+             sizes="(max-width: 640px) 100vw, 70vw" decoding="async" alt="" />
+        <img class="scene-img bridge-img" src="images/bridge-1440.webp"
+             srcset="images/bridge-800.webp 800w, images/bridge-1440.webp 1440w, images/bridge-1920.webp 1920w"
+             sizes="(max-width: 640px) 125vw, 100vw" decoding="async" alt="" />
+        <img class="scene-img frame-two-img" data-src="images/second-1440.webp"
+             data-srcset="images/second-800.webp 800w, images/second-1440.webp 1440w, images/second-1920.webp 1920w"
+             sizes="100vw" decoding="async" alt="" />
         <div class="shade"></div>
       </div>
       <section class="intro-copy" aria-label="lllidan overview">
         <p>把学过的语言、用过的工具、走过的弯路，沉淀成一百多篇可以反复翻阅的笔记。你的时间花在哪里，你的收获就在哪里。</p>
-        <div class="hero-tags" aria-label="lllidan highlights">
-          <span>理论扎实</span>
-          <span>体系全面</span>
-          <span>综合运用</span>
-        </div>
+        <nav class="hero-actions" aria-label="笔记入口">
+          <a href="/Notes/?search=1">搜索笔记</a>
+          <a href="/Notes/">按主题浏览</a>
+        </nav>
       </section>
       <section class="story-panel story-panel-bridge" aria-label="Knowledge system details">
         <h2>知识，值得被整理成体系。</h2>
@@ -100,10 +120,10 @@
           </div>
         </dl>
       </section>
-      <section class="story-panel story-panel-bazaar" aria-label="Tools and experience details">
+      <section class="story-panel story-panel-bazaar" aria-label="工具与经验" inert>
         <h2>工具与经验，拿来就能用。</h2>
         <p>科学上网、Docker 部署、软考备考、设计模式——都是亲测可用的记录，省去你重新趟坑的时间。</p>
-        <a class="note-button" href="/Notes/Lang/Java/第一阶段/00.Java-环境配置">
+        <a class="note-button" href="/Notes/">
           <span aria-hidden="true">↗</span>
           <span>打开学习笔记</span>
         </a>

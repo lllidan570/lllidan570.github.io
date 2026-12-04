@@ -7,6 +7,8 @@ import { GitChangelog, GitChangelogMarkdownSection, } from '@nolebase/vitepress-
 import { MermaidMarkdown, MermaidPlugin } from 'vitepress-plugin-mermaid'
 
 const baseUrl = 'https://lllidan.cc'
+const siteTitle = 'lllidan - 个人博客'
+const siteDescription = 'lllidan 的中文技术笔记，涵盖 Java、Linux、Docker、MySQL、Git、设计模式和技术选型。'
 const RSS: RSSOptions = {
   title: 'lllidan',
   baseUrl,
@@ -16,9 +18,9 @@ const RSS: RSSOptions = {
 export default defineConfig({
   cleanUrls: true,
   lang: 'zh-CN',
-  title: "lllidan - 个人博客",
-  titleTemplate: 'Remember me.',
-  description: "A VitePress Site",
+  title: siteTitle,
+  titleTemplate: 'lllidan',
+  description: siteDescription,
   lastUpdated: true,
 
   // Play 下的 Markdown 随作品原样发布，不作为博客页面编译。
@@ -36,12 +38,6 @@ export default defineConfig({
     config(md) {
       md.use(groupIconMdPlugin) // 代码组图标
       md.use(MermaidMarkdown)
-      // 组件插入 h1 标题下
-      md.renderer.rules.heading_close = (tokens, idx, options, env, slf) => {
-        let htmlResult = slf.renderToken(tokens, idx, options);
-        if (tokens[idx].tag === 'h1') htmlResult += `<ArticleMetadata />`;
-        return htmlResult;
-      }
     }
   },
 
@@ -97,10 +93,26 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: '/logo.png' }],
   ],
+  transformHead({ pageData }) {
+    if (pageData.relativePath === '404.md') return []
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = `${baseUrl}/${path.split('/').map(encodeURIComponent).join('/')}`
+    const isArticle = !pageData.relativePath.endsWith('/index.md') && /^(?:Notes|Stack|DP|Exam|GFW)\//.test(pageData.relativePath)
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:site_name', content: siteTitle }],
+      ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+      ['meta', { property: 'og:title', content: pageData.title || siteTitle }],
+      ['meta', { property: 'og:description', content: pageData.description || siteDescription }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: `${baseUrl}/logo.png` }],
+      ['meta', { name: 'twitter:card', content: 'summary' }],
+    ]
+  },
 
   // 站点地图
   sitemap: {
-    hostname: 'https://lllidan.cc',
+    hostname: baseUrl,
   },
 
   // 默认主题配置

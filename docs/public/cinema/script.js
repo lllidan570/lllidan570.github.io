@@ -8,6 +8,9 @@ const track = document.querySelector('.sights-track');
 const sightsControls = document.querySelector('.sights-controls');
 const sightPrev = document.querySelector('.sight-prev');
 const sightNext = document.querySelector('.sight-next');
+const secondScene = document.querySelector('.frame-two-img');
+const intro = document.querySelector('.intro-copy');
+const laterPanel = document.querySelector('.story-panel-bazaar');
 
 /* Original sight cards (before cloning) */
 const originalCards = Array.from(document.querySelectorAll('.sight-card'));
@@ -50,6 +53,11 @@ function getScrollDistance() {
 /* ---------- Per-frame update ---------- */
 function update() {
   targetScroll = getScrollDistance();
+  if (targetScroll > 160 && secondScene.dataset.srcset) {
+    secondScene.srcset = secondScene.dataset.srcset;
+    secondScene.src = secondScene.dataset.src;
+    delete secondScene.dataset.srcset;
+  }
 
   if (!initialized || reduceMotion.matches) {
     smoothScroll = targetScroll;
@@ -74,6 +82,8 @@ function update() {
   const splitDrift = Math.pow(frame2.enter, 1.5);
   const panel2Opacity = frame2.active * (1 - frame2.exit);
   const panel3Opacity = frame3.active * (1 - frame3.exit);
+  intro.inert = introExit > 0.95;
+  laterPanel.inert = panel3Opacity < 0.05;
   const backScale = 0.76 + progress * 0.2 + frame2.enter * 0.18 + frame3.enter * 0.16;
   const sharedHeroY = progress * -74;
   const sharedHeroScale = progress * 0.23;

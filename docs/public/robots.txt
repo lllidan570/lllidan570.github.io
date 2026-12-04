@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lllidan.cc/sitemap.xml

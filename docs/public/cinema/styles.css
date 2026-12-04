@@ -458,7 +458,7 @@ button { border: 0; font: inherit }
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
 }
 
-.hero-tags {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -466,8 +466,8 @@ button { border: 0; font: inherit }
   margin-top: 26px;
 }
 
-.hero-tags span {
-  min-height: 42px;
+.hero-actions a {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -476,8 +476,20 @@ button { border: 0; font: inherit }
   border-radius: 999px;
   background: #fdf1e1;
   font-size: 0.98rem;
-  font-weight: 500;
+  font-weight: 650;
+  text-decoration: none;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-actions a + a {
+  color: #fff9ee;
+  background: #263727;
+  border: 1px solid #fdf1e1;
+}
+
+.hero-actions a:focus-visible {
+  outline: 2px solid #fff9ee;
+  outline-offset: 3px;
 }
 
 /* ---------- story-panel (z 10) ---------- */
@@ -599,8 +611,8 @@ button { border: 0; font: inherit }
   .frame-two-img { width: 176vw; }
   .intro-copy { bottom: 42px; }
   .intro-copy p, .story-panel p { font-size: 1rem; }
-  .hero-tags { gap: 8px; }
-  .hero-tags span { min-height: 38px; padding: 0 16px; font-size: 0.88rem; }
+  .hero-actions { gap: 8px; margin-top: 18px; }
+  .hero-actions a { padding: 0 16px; font-size: 0.92rem; }
   .story-panel { top: 42%; }
   .story-panel-bazaar { top: 26%; }
   .story-panel h2 { font-size: 2.45rem; }

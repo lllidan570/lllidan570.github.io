@@ -22,6 +22,7 @@ export const nav: DefaultTheme.Config['nav'] = [
   {
     text: '学习笔记',
     items: [
+      { text: '按主题浏览', link: '/Notes/' },
       {
         text: '语言基础',
         items: [
