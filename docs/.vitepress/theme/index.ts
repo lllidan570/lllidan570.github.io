@@ -4,7 +4,6 @@ import MyLayout from './components/MyLayout.vue'
 import confetti from "./components/confetti.vue"
 import MNavLinks from './components/MNavLinks.vue'
 import HomeUnderline from "./components/HomeUnderline.vue"
-import ArticleMetadata from "./components/ArticleMetadata.vue"
 import HomePageAnimations from "./components/HomePageAnimations.vue"
 import CinematicHero from "./components/CinematicHero.vue"
 import ScrollProgress from "./components/ScrollProgress.vue"
@@ -40,7 +39,6 @@ export default {
     app.component('confetti', confetti)
     app.component('MNavLinks', MNavLinks)
     app.component('HomeUnderline', HomeUnderline)
-    app.component('ArticleMetadata', ArticleMetadata)
     app.component('HomePageAnimations', HomePageAnimations)
     app.component('CinematicHero', CinematicHero)
     app.component('ScrollProgress', ScrollProgress)

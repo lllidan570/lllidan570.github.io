@@ -5,8 +5,9 @@ import { nextTick, provide } from "vue";
 import ScrollProgress from "./ScrollProgress.vue";
 import DocPageAnimations from "./DocPageAnimations.vue";
 import NavScrollHide from "./NavScrollHide.vue";
+import ArticleMetadata from "./ArticleMetadata.vue";
 
-const { isDark } = useData();
+const { isDark, page, frontmatter } = useData();
 
 const enableTransitions = () => "startViewTransition" in document && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
@@ -44,15 +45,17 @@ provide("toggle-appearance", async ({ clientX: x, clientY: y }: MouseEvent) => {
     <template #nav-screen-content-after>
       <NolebaseEnhancedReadabilitiesScreenMenu />
     </template>
-    <!-- 闪烁高亮当前的目标标题 -->
+    <template #doc-before>
+      <ArticleMetadata v-if="!page.isNotFound && page.relativePath !== 'Notes/index.md' && frontmatter.layout !== 'home'" />
+    </template>
     <template #layout-top>
-      <NolebaseHighlightTargetedHeading />
-      <!-- 顶部滚动进度条（全站） -->
-      <ScrollProgress />
-      <!-- 文章页动效（h1/元信息/图片） -->
-      <DocPageAnimations />
-      <!-- 导航栏滚动隐藏/显示（仅桌面端） -->
-      <NavScrollHide />
+      <!-- 滚动和高亮只在浏览器中运行，避免服务端与客户端的空节点不一致。 -->
+      <ClientOnly>
+        <NolebaseHighlightTargetedHeading />
+        <ScrollProgress />
+        <DocPageAnimations />
+        <NavScrollHide />
+      </ClientOnly>
     </template>
   </DefaultTheme.Layout>
 </template>

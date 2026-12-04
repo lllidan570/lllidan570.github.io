@@ -29,7 +29,7 @@ function init() {
     /* ---------- 1. h1 + 元信息入场 ---------- */
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
     tl.from('.vp-doc h1', { y: 26, opacity: 0, duration: 0.6 })
-      .from('.vp-doc .word', { y: 14, opacity: 0, duration: 0.5 }, '-=0.3')
+      .from('.VPDoc .word', { y: 14, opacity: 0, duration: 0.5 }, '-=0.3')
 
     /* ---------- 2. 正文图片滚动揭示 ---------- */
     const imgs = gsap.utils.toArray<HTMLElement>('.vp-doc img')
