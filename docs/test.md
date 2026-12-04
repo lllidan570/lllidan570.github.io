@@ -1,3 +1,12 @@
+---
+search: false
+publish: false
+head:
+  - - meta
+    - name: robots
+      content: noindex
+---
+
 # 测试页
 
 ::: info 注释

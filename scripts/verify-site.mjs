@@ -32,6 +32,10 @@ try {
   browser = await chromium.launch({ executablePath: process.env.BLOG_VERIFY_BROWSER || undefined })
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
   const hydrationErrors = []
+  const scripts = []
+  page.on('request', request => {
+    if (request.resourceType() === 'script') scripts.push(new URL(request.url()).pathname)
+  })
   page.on('console', message => {
     if (/hydrat\w+.*mismatch/i.test(message.text())) hydrationErrors.push(`${page.url()} ${message.text()}`)
   })
@@ -49,8 +53,13 @@ try {
     assert.match(await page.locator('meta[name="description"]').getAttribute('content'), description)
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://lllidan.cc${encodeURI(path)}`)
   }
+  assert.equal(scripts.some(path => /mermaid|katex|diagram/i.test(path)), false)
+  assert.equal(await page.locator('link[type="application/rss+xml"]').getAttribute('href'), '/feed.rss')
 
-  await page.goto(`${origin}/cinema/`)
+  await page.goto(`${origin}/`)
+  assert.equal(new URL(page.url()).pathname, '/')
+  assert.equal(await page.locator('script[src^="/assets/"]').count(), 0)
+  assert.equal(await page.getByRole('link', { name: '太空首页' }).isVisible(), true)
   const hero = page.getByRole('navigation', { name: '笔记入口' })
   const searchLink = hero.getByRole('link', { name: '搜索笔记' })
   await searchLink.waitFor()
@@ -76,9 +85,51 @@ try {
   await page.locator('.vp-doc h1').getByText('学习笔记').waitFor()
   await page.locator('.vp-doc').getByRole('link', { name: 'MySQL', exact: true }).click()
   await page.locator('.vp-doc').getByText(/MySQL 是一个开源的关系型数据库管理系统/).first().waitFor()
+  await page.getByRole('link', { name: 'lllidan - 个人博客', exact: true }).click()
+  await hero.getByRole('link', { name: '搜索笔记' }).waitFor()
+  assert.equal(new URL(page.url()).pathname, '/')
+
+  await page.goto(`${origin}/cinema/`)
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  const next = page.getByRole('button', { name: '下一条笔记' })
+  const previous = page.getByRole('button', { name: '上一条笔记' })
+  await previous.waitFor()
+  await previous.press('Enter')
+  const featured = page.locator('.sight-card:not([inert])')
+  assert.equal(await featured.count(), 1)
+  assert.equal(await featured.getAttribute('aria-label'), 'Cursor 笔记')
+  await next.press('Enter')
+  assert.equal(await featured.getAttribute('aria-label'), 'Java 笔记')
+  await featured.press('ArrowRight')
+  assert.equal(await featured.getAttribute('aria-label'), 'Docker 笔记')
+  await featured.press('Enter')
+  await page.locator('.vp-doc').getByText(/本教程将指导你在 Linux 系统上安装 Docker/).waitFor()
+
+  const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+  await staticPage.goto(`${origin}/space/`)
+  const spaceActions = staticPage.getByRole('navigation', { name: '笔记入口' })
+  await spaceActions.getByRole('link', { name: '搜索笔记' }).waitFor()
+  await spaceActions.getByRole('link', { name: '按主题浏览' }).waitFor()
+  assert.equal(await staticPage.locator('script[src^="https:"]').count(), 0)
+  await staticPage.close()
+
+  await page.goto(`${origin}/Stack/05.部署方案`)
+  await page.locator('.site-diagram svg').waitFor({ timeout: 15000 })
+  await page.locator('.site-diagram').getByText('Nginx 服务器', { exact: true }).waitFor()
+  await page.goto(`${origin}/Exam/SDE/01.软件设计师-计算机系统`)
+  await page.locator('.vp-doc mjx-container').first().waitFor()
+
+  const feed = await (await fetch(`${origin}/feed.rss`)).text()
+  const entries = Array.from(feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>[\s\S]*?<\/item>/g), match => new URL(match[1]).pathname)
+  assert.ok(entries.some(path => path.startsWith('/Notes/')))
+  assert.ok(entries.every(path => /^\/(?:Notes|Stack|DP|Exam|GFW)\/.+/.test(path) && !path.endsWith('/')))
+  const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text()
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/lllidan\.cc\/test(?:\.html)?<\/loc>/)
+  const fixturePage = await fetch(`${origin}/test`)
+  assert.equal(fixturePage.status, 404)
 
   assert.deepEqual(hydrationErrors, [])
-  console.log('Verified hydrated articles, mobile homepage links and responsive images, notes search, and crawl metadata.')
+  console.log('Verified article hydration, both homepages, keyboard navigation, search, on-demand diagrams and math, and RSS.')
 } finally {
   await browser?.close()
   preview.kill()

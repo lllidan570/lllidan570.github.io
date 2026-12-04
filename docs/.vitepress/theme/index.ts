@@ -7,6 +7,7 @@ import HomeUnderline from "./components/HomeUnderline.vue"
 import HomePageAnimations from "./components/HomePageAnimations.vue"
 import CinematicHero from "./components/CinematicHero.vue"
 import ScrollProgress from "./components/ScrollProgress.vue"
+import SiteDiagram from './components/SiteDiagram.vue'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus';
 import './style/index.css'
 import 'virtual:group-icons.css' //代码组样式
@@ -42,6 +43,7 @@ export default {
     app.component('HomePageAnimations', HomePageAnimations)
     app.component('CinematicHero', CinematicHero)
     app.component('ScrollProgress', ScrollProgress)
+    app.component('SiteDiagram', SiteDiagram)
     app.component('NolebaseHighlightTargetedHeading', NolebaseHighlightTargetedHeading)
     app.component('NolebaseEnhancedReadabilitiesMenu', NolebaseEnhancedReadabilitiesMenu)
     app.component('NolebaseEnhancedReadabilitiesScreenMenu', NolebaseEnhancedReadabilitiesScreenMenu)
@@ -56,6 +58,17 @@ export default {
 
     // 彩虹背景动画样式
     if (typeof window !== 'undefined') {
+      if (import.meta.env.PROD) {
+        const beforeRouteChange = router.onBeforeRouteChange
+        router.onBeforeRouteChange = (href) => {
+          const url = new URL(href, location.href)
+          if (url.origin === location.origin && url.pathname === '/' && location.pathname !== '/') {
+            location.assign(url.href)
+            return false
+          }
+          return beforeRouteChange?.(href)
+        }
+      }
       watch(
         () => router.route.data.relativePath,
         () => updateHomePageStyle(location.pathname === '/'),

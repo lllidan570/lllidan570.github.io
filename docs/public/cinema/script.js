@@ -8,6 +8,7 @@ const track = document.querySelector('.sights-track');
 const sightsControls = document.querySelector('.sights-controls');
 const sightPrev = document.querySelector('.sight-prev');
 const sightNext = document.querySelector('.sight-next');
+const sightStatus = document.querySelector('.sights-status');
 const secondScene = document.querySelector('.frame-two-img');
 const intro = document.querySelector('.intro-copy');
 const laterPanel = document.querySelector('.story-panel-bazaar');
@@ -146,6 +147,7 @@ function update() {
   set('--sights-opacity', sightsEnter);
   set('--sights-controls-opacity', sightsControlsEnter);
   sightsControls.classList.toggle('is-ready', sightsControlsEnter > 0.98);
+  sightsControls.inert = sightsControlsEnter <= 0.98;
   set('--sights-visibility', sightsEnter > 0.01 ? 'visible' : 'hidden');
   set('--sights-y', '0px');
   set('--sights-enter-x', `${(1 - sightsEnter) * 420}vw`);
@@ -180,6 +182,13 @@ window.addEventListener('pointermove', (e) => {
 
 sightPrev.addEventListener('click', () => moveSightSlider(-1));
 sightNext.addEventListener('click', () => moveSightSlider(1));
+for (const region of [track, sightsControls]) {
+  region.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveSightSlider(event.key === 'ArrowRight' ? 1 : -1);
+  });
+}
 
 /* ---------- Infinite slider ---------- */
 function setupSightSlider() {
@@ -187,22 +196,11 @@ function setupSightSlider() {
   for (let setIndex = 0; setIndex < 3; setIndex++) {
     for (let cardIndex = 0; cardIndex < originalCards.length; cardIndex++) {
       const clone = originalCards[cardIndex].cloneNode(true);
-      clone.dataset.sightIndex = setIndex * originalSightCount + cardIndex;
       track.appendChild(clone);
     }
   }
   sightCards = Array.from(track.children);
   activeSight = originalSightCount;
-
-  sightCards.forEach((card) => {
-    card.addEventListener('click', () => selectSightCard(card));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectSightCard(card);
-      }
-    });
-  });
 
   track.addEventListener('transitionend', normalizeSightSlider);
   updateSightSlider();
@@ -212,22 +210,23 @@ function updateSightSlider() {
   const cardWidth = sightCards[0].offsetWidth;
   const gap = parseFloat(getComputedStyle(track).columnGap || '0');
   rootEl.style.setProperty('--sights-shift', `${-(cardWidth + gap) * activeSight}px`);
-  sightCards.forEach((card) => {
-    card.classList.toggle('is-active', Number(card.dataset.sightIndex) === activeSight);
+  const focusedCard = track.contains(document.activeElement);
+  sightCards.forEach((card, index) => {
+    const active = index === activeSight;
+    card.classList.toggle('is-active', active);
+    card.inert = !active;
   });
+  const current = sightCards[activeSight];
+  const label = current.getAttribute('aria-label');
+  if (sightStatus.textContent !== label) sightStatus.textContent = label;
+  if (focusedCard) current.focus({ preventScroll: true });
 }
 
 function moveSightSlider(dir) {
+  normalizeSightSlider();
   activeSight += dir;
   updateSightSlider();
-}
-
-function selectSightCard(card) {
-  const idx = Number(card.dataset.sightIndex);
-  if (Number.isFinite(idx)) {
-    activeSight = idx;
-    updateSightSlider();
-  }
+  if (reduceMotion.matches) normalizeSightSlider();
 }
 
 function jumpSightSlider(i) {

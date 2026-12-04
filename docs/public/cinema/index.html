@@ -13,89 +13,89 @@
 <meta property="og:image" content="https://lllidan.cc/logo.png" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="/logo.png" />
-<link rel="stylesheet" href="styles.css" />
-<script src="script.js" defer></script>
+<link rel="alternate" type="application/rss+xml" title="lllidan 文章订阅" href="/feed.rss" />
+<link rel="stylesheet" href="/cinema/styles.css" />
+<script src="/cinema/script.js" defer></script>
 </head>
 <body>
 <main class="site-shell">
   <section class="cinema-scroll" id="cinema" aria-label="lllidan cinematic scroll story">
     <div class="stage">
       <div class="world">
-        <img class="scene-img sky-img" src="images/sky-1440.webp"
-             srcset="images/sky-800.webp 800w, images/sky-1440.webp 1440w, images/sky-1920.webp 1920w"
+        <img class="scene-img sky-img" src="/cinema/images/sky-1440.webp"
+             srcset="/cinema/images/sky-800.webp 800w, /cinema/images/sky-1440.webp 1440w, /cinema/images/sky-1920.webp 1920w"
              sizes="100vw" decoding="async" fetchpriority="high" alt="" />
-        <header class="site-header" aria-label="Primary navigation">
+        <header class="site-header">
           <a class="site-logo" href="#cinema">lllidan</a>
-          <nav class="site-nav" aria-label="Main menu">
+          <nav class="site-nav" aria-label="主导航">
             <a href="#cinema">首页</a>
             <a href="/Notes/">学习笔记</a>
             <a href="/Stack/00.技术选型指南">技术栈</a>
             <a href="/nav/">友链</a>
+            <a href="/space/">太空首页</a>
+            <a href="/feed.rss">RSS 订阅</a>
           </nav>
           <a class="ai-ideas-entry" href="/ai-ideas/">AI的奇思妙想 <span aria-hidden="true">↗</span></a>
-          <button class="language-switcher" aria-label="Change language">
-            <span>中</span>
-            <span aria-hidden="true">⌄</span>
-          </button>
         </header>
         <div class="back-stack">
-          <img class="scene-img back-img back-four" src="images/town-1440.webp"
-               srcset="images/town-800.webp 800w, images/town-1440.webp 1440w, images/town-1920.webp 1920w"
+          <img class="scene-img back-img back-four" src="/cinema/images/town-1440.webp"
+               srcset="/cinema/images/town-800.webp 800w, /cinema/images/town-1440.webp 1440w, /cinema/images/town-1920.webp 1920w"
                sizes="100vw" decoding="async" fetchpriority="low" alt="" />
-          <section class="sights-slider" aria-label="lllidan notes slider">
+          <section class="sights-slider" aria-label="精选笔记">
             <div class="sights-track">
-              <article class="sight-card" tabindex="0" role="button" aria-label="打开 Java 笔记卡片">
+              <a class="sight-card" href="/Notes/Lang/Java/第一阶段/00.Java-环境配置" aria-label="Java 笔记">
                 <span class="sight-kicker">编程语言</span>
                 <span class="sight-pin" aria-hidden="true">📖</span>
                 <h3>Java</h3>
                 <p>从环境配置、运算符到集合框架、多线程与反射的完整学习路径。</p>
-              </article>
-              <article class="sight-card" tabindex="0" role="button" aria-label="打开 Docker 笔记卡片">
+              </a>
+              <a class="sight-card" href="/Notes/Sys/Docker/00.Docker-安装教程" aria-label="Docker 笔记">
                 <span class="sight-kicker">系统运维</span>
                 <span class="sight-pin" aria-hidden="true">🐳</span>
                 <h3>Docker</h3>
                 <p>安装教程、镜像源配置、Portainer 管理与常用容器镜像。</p>
-              </article>
-              <article class="sight-card" tabindex="0" role="button" aria-label="打开 MySQL 笔记卡片">
+              </a>
+              <a class="sight-card" href="/Notes/DB/MySQL/00.MySQL-学习笔记" aria-label="MySQL 笔记">
                 <span class="sight-kicker">数据存储</span>
                 <span class="sight-pin" aria-hidden="true">🗄️</span>
                 <h3>MySQL</h3>
                 <p>SQL 基础、查询优化与学习心得，数据库起步的必备笔记。</p>
-              </article>
-              <article class="sight-card" tabindex="0" role="button" aria-label="打开 Git 笔记卡片">
+              </a>
+              <a class="sight-card" href="/Notes/Tool/Git/00.Git-学习笔记" aria-label="Git 笔记">
                 <span class="sight-kicker">协作工具</span>
                 <span class="sight-pin" aria-hidden="true">🔧</span>
                 <h3>Git</h3>
                 <p>版本控制常用操作、GitHub 协作与开源许可证速查。</p>
-              </article>
-              <article class="sight-card" tabindex="0" role="button" aria-label="打开 Cursor 笔记卡片">
+              </a>
+              <a class="sight-card" href="/Notes/AI/Cursor/01.Cursor-基本使用" aria-label="Cursor 笔记">
                 <span class="sight-kicker">人工智能</span>
                 <span class="sight-pin" aria-hidden="true">🤖</span>
                 <h3>Cursor</h3>
                 <p>AI 辅助编程工具的基本使用与高效配置技巧。</p>
-              </article>
+              </a>
             </div>
           </section>
-          <img class="scene-img back-img back-bazaar" src="images/bazaar-1440.webp"
-               srcset="images/bazaar-800.webp 800w, images/bazaar-1440.webp 1440w, images/bazaar-1920.webp 1920w"
+          <img class="scene-img back-img back-bazaar" src="/cinema/images/bazaar-1440.webp"
+               srcset="/cinema/images/bazaar-800.webp 800w, /cinema/images/bazaar-1440.webp 1440w, /cinema/images/bazaar-1920.webp 1920w"
                sizes="100vw" decoding="async" fetchpriority="low" alt="" />
         </div>
-        <div class="sights-controls" aria-label="Slider controls">
-          <button class="sight-nav sight-prev" aria-label="Previous sight">←</button>
-          <button class="sight-nav sight-next" aria-label="Next sight">→</button>
+        <div class="sights-controls" role="group" aria-label="切换精选笔记" inert>
+          <button type="button" class="sight-nav sight-prev" aria-label="上一条笔记">←</button>
+          <button type="button" class="sight-nav sight-next" aria-label="下一条笔记">→</button>
+          <span class="sights-status" role="status"></span>
         </div>
         <h1 class="hero-title">LLLIDAN</h1>
-        <img class="scene-img splitframe-img splitframe-left" src="images/left-1440.webp"
-             srcset="images/left-800.webp 800w, images/left-1440.webp 1440w, images/left-1920.webp 1920w"
+        <img class="scene-img splitframe-img splitframe-left" src="/cinema/images/left-1440.webp"
+             srcset="/cinema/images/left-800.webp 800w, /cinema/images/left-1440.webp 1440w, /cinema/images/left-1920.webp 1920w"
              sizes="(max-width: 640px) 100vw, 70vw" decoding="async" alt="" />
-        <img class="scene-img splitframe-img splitframe-right" src="images/right-1440.webp"
-             srcset="images/right-800.webp 800w, images/right-1440.webp 1440w, images/right-1920.webp 1920w"
+        <img class="scene-img splitframe-img splitframe-right" src="/cinema/images/right-1440.webp"
+             srcset="/cinema/images/right-800.webp 800w, /cinema/images/right-1440.webp 1440w, /cinema/images/right-1920.webp 1920w"
              sizes="(max-width: 640px) 100vw, 70vw" decoding="async" alt="" />
-        <img class="scene-img bridge-img" src="images/bridge-1440.webp"
-             srcset="images/bridge-800.webp 800w, images/bridge-1440.webp 1440w, images/bridge-1920.webp 1920w"
+        <img class="scene-img bridge-img" src="/cinema/images/bridge-1440.webp"
+             srcset="/cinema/images/bridge-800.webp 800w, /cinema/images/bridge-1440.webp 1440w, /cinema/images/bridge-1920.webp 1920w"
              sizes="(max-width: 640px) 125vw, 100vw" decoding="async" alt="" />
-        <img class="scene-img frame-two-img" data-src="images/second-1440.webp"
-             data-srcset="images/second-800.webp 800w, images/second-1440.webp 1440w, images/second-1920.webp 1920w"
+        <img class="scene-img frame-two-img" data-src="/cinema/images/second-1440.webp"
+             data-srcset="/cinema/images/second-800.webp 800w, /cinema/images/second-1440.webp 1440w, /cinema/images/second-1920.webp 1920w"
              sizes="100vw" decoding="async" alt="" />
         <div class="shade"></div>
       </div>

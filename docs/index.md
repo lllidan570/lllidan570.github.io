@@ -12,6 +12,8 @@ description: lllidan 的中文技术笔记。按主题浏览 Java、Linux、Dock
     <a href="/Notes/?search=1">搜索笔记</a>
     <a href="/Notes/">按主题浏览</a>
     <a href="/ai-ideas/">AI的奇思妙想</a>
+    <a href="/space/">太空首页</a>
+    <a href="/feed.rss">RSS 订阅</a>
   </nav>
 </main>
 
@@ -21,12 +23,3 @@ description: lllidan 的中文技术笔记。按主题浏览 Java、Linux、Dock
 .home-fallback nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
 .home-fallback a { color: var(--vp-c-brand-1); text-decoration: underline; text-underline-offset: .2em; }
 </style>
-
-<!-- 双首页随机跳转：每次打开 50/50 在电影首页 /cinema/ 与空间首页 /space/ 之间随机 -->
-<script setup>
-import { onMounted } from 'vue'
-onMounted(() => {
-  const target = Math.random() < 0.5 ? '/cinema/' : '/space/'
-  window.location.replace(target)
-})
-</script>
