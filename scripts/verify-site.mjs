@@ -97,6 +97,25 @@ try {
   await spaceHeading.waitFor()
   assert.equal(new URL(page.url()).pathname, '/')
 
+  await hero.getByRole('link', { name: '探索学习星图' }).click()
+  await page.getByRole('heading', { level: 1, name: '学习星图' }).waitFor()
+  assert.equal(new URL(page.url()).pathname, '/star-map/')
+  assert.equal(await page.locator('.star-link').count(), 9)
+  const resume = page.getByRole('link', { name: /继续上次阅读/ })
+  assert.equal(await resume.count(), 0)
+  await page.getByRole('link', { name: 'Docker 安装' }).press('Enter')
+  await page.locator('.vp-doc').getByText(/本教程将指导你在 Linux 系统上安装 Docker/).waitFor()
+  await page.goBack()
+  await page.reload()
+  await page.getByRole('link', { name: 'Docker 安装 已打开' }).waitFor()
+  assert.match(await resume.getAttribute('href'), /Docker-.*$/)
+  await resume.click()
+  await page.locator('.vp-doc').getByText(/本教程将指导你在 Linux 系统上安装 Docker/).waitFor()
+  await page.goBack()
+  await page.getByRole('link', { name: '连接查询' }).click()
+  await page.locator('.vp-doc h3').getByText('连接查询', { exact: true }).waitFor()
+  assert.equal(decodeURIComponent(new URL(page.url()).hash), '#连接查询')
+
   await page.goto(`${origin}/cinema/`)
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   const next = page.getByRole('button', { name: '下一条笔记' })
@@ -119,6 +138,8 @@ try {
   await spaceActions.getByRole('link', { name: '搜索笔记' }).waitFor()
   await spaceActions.getByRole('link', { name: '按主题浏览' }).waitFor()
   assert.equal(await staticPage.locator('script[src^="https:"]').count(), 0)
+  await spaceActions.getByRole('link', { name: '探索学习星图' }).click()
+  assert.equal(await staticPage.getByRole('link', { name: 'Linux 基础' }).isVisible(), true)
   await staticPage.close()
 
   await page.goto(`${origin}/Stack/05.部署方案`)
@@ -137,7 +158,7 @@ try {
   assert.equal(fixturePage.status, 404)
 
   assert.deepEqual(hydrationErrors, [])
-  console.log('Verified article hydration, both homepages, keyboard navigation, search, on-demand diagrams and math, and RSS.')
+  console.log('Verified article hydration, both homepages, learning star map progress, keyboard navigation, search, on-demand diagrams and math, and RSS.')
 } finally {
   await browser?.close()
   preview.kill()

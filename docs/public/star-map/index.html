@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习星图 | lllidan</title>
+  <meta name="description" content="沿着 Java、Linux 与部署、MySQL 三条学习路线探索 lllidan 的技术笔记。">
+  <link rel="canonical" href="https://lllidan.cc/star-map/">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/star-map/styles.css">
+  <script defer src="/star-map/progress.js"></script>
+</head>
+<body>
+  <header class="map-header shell">
+    <a class="home-link" href="/"><span aria-hidden="true">←</span> 返回首页</a>
+    <a class="all-notes" href="/Notes/">全部笔记 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell">
+    <div class="map-intro">
+      <div class="orbit" aria-hidden="true"></div>
+      <h1>学习星图</h1>
+      <p>选一条路线，点亮一颗星，打开对应的技术笔记。</p>
+      <a class="resume" data-resume hidden>
+        <span class="resume-label">继续上次阅读</span>
+        <strong data-resume-title></strong>
+        <span class="resume-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="constellations">
+      <section class="route route-java" aria-labelledby="route-java">
+        <div class="route-label">
+          <h2 id="route-java">Java 入门</h2>
+          <p>从搭环境到组织数据</p>
+        </div>
+        <ol class="route-stars">
+          <li>
+            <a class="star-link" id="java-setup" href="/Notes/Lang/Java/第一阶段/00.Java-环境配置">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">环境配置</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="java-variables" href="/Notes/Lang/Java/第一阶段/01.Java-变量">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">变量与类型</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="java-collections" href="/Notes/Lang/Java/第二阶段/03.Java-集合框架">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">集合框架</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="route route-deploy" aria-labelledby="route-deploy">
+        <div class="route-label">
+          <h2 id="route-deploy">Linux 与部署</h2>
+          <p>从终端到服务上线</p>
+        </div>
+        <ol class="route-stars">
+          <li>
+            <a class="star-link" id="linux" href="/Notes/Sys/Linux/00.Linux-学习笔记">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">Linux 基础</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="docker" href="/Notes/Sys/Docker/00.Docker-安装教程">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">Docker 安装</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="deploy" href="/Stack/05.部署方案">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">网站部署</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="route route-mysql" aria-labelledby="route-mysql">
+        <div class="route-label">
+          <h2 id="route-mysql">MySQL 进阶</h2>
+          <p>从写查询到用好索引</p>
+        </div>
+        <ol class="route-stars">
+          <li>
+            <a class="star-link" id="mysql-sql" href="/Notes/DB/MySQL/00.MySQL-学习笔记#sql-语句">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">SQL 语句</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="mysql-joins" href="/Notes/DB/MySQL/00.MySQL-学习笔记#连接查询">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">连接查询</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+          <li>
+            <a class="star-link" id="mysql-indexes" href="/Notes/DB/MySQL/00.MySQL-学习笔记#索引优化">
+              <span class="star-point" aria-hidden="true"></span>
+              <span class="star-title">索引优化</span><span class="star-status" hidden>已打开</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <p class="map-note" data-storage-note hidden>已打开的笔记会在当前浏览器中保持点亮。</p>
+  </main>
+</body>
+</html>
