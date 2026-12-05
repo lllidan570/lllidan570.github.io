@@ -10,6 +10,7 @@ description: lllidan 的中文技术笔记。按主题浏览 Java、Linux、Dock
   <p>Java、Linux、Docker、MySQL、Git、设计模式和技术选型的中文学习笔记。</p>
   <nav aria-label="博客入口">
     <a href="/Notes/?search=1">搜索笔记</a>
+    <a href="/star-map/">探索学习星图</a>
     <a href="/Notes/">按主题浏览</a>
     <a href="/ai-ideas/">AI的奇思妙想</a>
     <a href="/space/">太空首页</a>
