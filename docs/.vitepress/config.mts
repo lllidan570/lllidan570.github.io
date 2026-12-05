@@ -10,7 +10,7 @@ const baseUrl = 'https://lllidan.cc'
 const siteTitle = 'lllidan - 个人博客'
 const siteDescription = 'lllidan 的中文技术笔记，涵盖 Java、Linux、Docker、MySQL、Git、设计模式和技术选型。'
 const feedPath = '/feed.rss'
-const cinemaPage = new URL('../public/cinema/index.html', import.meta.url)
+const spacePage = new URL('../public/space/index.html', import.meta.url)
 
 function isArticlePath(path: string) {
   return /^\/?(?:Notes|Stack|DP|Exam|GFW)\/.+/.test(path) && !path.endsWith('/')
@@ -110,7 +110,7 @@ export default defineConfig({
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'lllidan 文章订阅', href: feedPath }],
   ],
   async transformHtml(_, __, { pageData }) {
-    if (pageData.relativePath === 'index.md') return readFile(cinemaPage, 'utf8')
+    if (pageData.relativePath === 'index.md') return readFile(spacePage, 'utf8')
   },
   transformHead({ pageData }) {
     if (['404.md', 'test.md'].includes(pageData.relativePath)) return []
