@@ -7,8 +7,79 @@
   <meta name="description" content="沿着 Java、Linux 与部署、MySQL 三条学习路线探索 lllidan 的技术笔记。">
   <link rel="canonical" href="https://lllidan.cc/star-map/">
   <link rel="icon" href="/logo.png">
+  <script>
+    (() => {
+      const storageKey = 'lllidan.star-map.progress'
+      let opened = new Set()
+      let last = null
+      let canSave = false
+
+      function readProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey))
+          const ids = Array.isArray(saved?.opened) ? saved.opened : []
+          opened = new Set(ids.filter(id => typeof id === 'string'))
+          last = saved?.last
+          canSave = true
+        } catch {
+          canSave = false
+        }
+      }
+
+      function renderProgress() {
+        const resume = document.querySelector('[data-resume]')
+        const storageNote = document.querySelector('[data-storage-note]')
+        if (!resume || !storageNote) return
+
+        const stars = [...document.querySelectorAll('.star-link')]
+        for (const star of stars) {
+          const isOpened = opened.has(star.id)
+          star.classList.toggle('is-opened', isOpened)
+          star.querySelector('.star-status').hidden = !isOpened
+        }
+
+        const previous = stars.find(star => star.id === last)
+        resume.hidden = !previous
+        if (previous) {
+          resume.href = previous.href
+          resume.querySelector('[data-resume-title]').textContent = previous.querySelector('.star-title').textContent
+        }
+        storageNote.hidden = !canSave
+      }
+
+      function syncProgress() {
+        readProgress()
+        renderProgress()
+      }
+
+      function remember(event) {
+        if (!(event.target instanceof Element) || (event.type === 'auxclick' && event.button !== 1)) return
+        const star = event.target.closest('.star-link')
+        if (!star) return
+
+        readProgress()
+        opened.add(star.id)
+        last = star.id
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({ opened: [...opened], last }))
+          canSave = true
+        } catch {
+          canSave = false
+        }
+        renderProgress()
+      }
+
+      // Register before loading styles so an early click still saves progress.
+      document.addEventListener('click', remember)
+      document.addEventListener('auxclick', remember)
+      document.addEventListener('DOMContentLoaded', syncProgress, { once: true })
+      window.addEventListener('pageshow', syncProgress)
+      window.addEventListener('storage', event => {
+        if (event.key === storageKey || event.key === null) syncProgress()
+      })
+    })()
+  </script>
   <link rel="stylesheet" href="/star-map/styles.css">
-  <script defer src="/star-map/progress.js"></script>
 </head>
 <body>
   <header class="map-header shell">

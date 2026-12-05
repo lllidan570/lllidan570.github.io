@@ -97,6 +97,9 @@ try {
   await spaceHeading.waitFor()
   assert.equal(new URL(page.url()).pathname, '/')
 
+  // First-click progress must work before any separate map scripts load.
+  const mapScripts = `${origin}/star-map/*.js`
+  await page.route(mapScripts, route => route.abort())
   await hero.getByRole('link', { name: '探索学习星图' }).click()
   await page.getByRole('heading', { level: 1, name: '学习星图' }).waitFor()
   assert.equal(new URL(page.url()).pathname, '/star-map/')
@@ -115,6 +118,7 @@ try {
   await page.getByRole('link', { name: '连接查询' }).click()
   await page.locator('.vp-doc h3').getByText('连接查询', { exact: true }).waitFor()
   assert.equal(decodeURIComponent(new URL(page.url()).hash), '#连接查询')
+  await page.unroute(mapScripts)
 
   await page.goto(`${origin}/cinema/`)
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
