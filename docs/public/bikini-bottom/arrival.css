@@ -137,3 +137,48 @@ html.sea-wide #port{display:none}
 @media(pointer:coarse) and (max-width:630px) and (orientation:portrait){
  #enter span:after{content:" · 横屏";margin-left:.15em}
 }
+
+#arrivalTools{display:flex;gap:8px;align-items:center}
+#previewScore .slash{display:none;stroke:#c54240;stroke-width:3px}
+#previewScore.muted .slash{display:block}
+#previewScore.active{background:#ffdf4e}
+#playlistPanel{width:min(92vw,422px);overscroll-behavior:contain}
+.scoreCard{padding:18px 23px 22px}
+.scoreCard h2{margin:0}
+.scoreCard #playlistLink,.scoreCard .stationLine,.saveRow,.queueActions{display:flex;align-items:center;gap:9px}
+.scoreCard #playlistLink{background:#ffdf90;border:2px solid var(--navy);border-radius:16px;box-shadow:0 3px var(--navy);margin:16px 0 19px;padding:12px}
+.scoreCard #playlistLink:hover{background:#ffd568}
+#playlistLink b,#songTitle{display:block;font-size:17px}
+#playlistLink strong{margin-left:auto;font-size:21px}
+#playlistLink i{width:50px;height:50px;flex:none;border-radius:50%;background:radial-gradient(circle,#fff8d9 7%,#fd7671 9% 25%,#153957 27% 48%,#496783 50% 53%,#143c59 55% 62%,#305678 64% 67%,#143c59 69%)}
+#saveHint,#songInfo,#playlistLink small{font-size:13px;color:#28536b}
+.scoreCard p,.saveRow{font-size:14px;line-height:1.65;text-wrap:balance}
+.saveRow{margin:9px 0 14px;font-weight:700;cursor:pointer}
+#saveSongs{margin:0;width:18px;height:18px;accent-color:#0c6574}
+#musicLoad,.queueActions button{box-shadow:0 3px var(--navy);background:var(--gold);border:2px solid var(--navy);border-radius:24px;font-weight:750;padding:9px 16px;flex:none}
+#queueBar{background:#b9f1e4;padding:14px 23px 20px;border-top:2px solid var(--navy)}
+#songTitle{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.queueActions{justify-content:center;margin-top:12px}
+.queueActions button{background:#fff9e7;height:40px;padding:0 14px}
+#songNext,#songPrev{font-size:22px}
+#songPlay{background:var(--gold)}
+.queueActions button:disabled{opacity:.45}
+@media(max-width:740px) and (min-aspect-ratio:9/10),(max-width:369px){
+ #previewScore span{display:none}
+ #previewScore{padding:0;aspect-ratio:1}
+}
+@media(max-width:350px){
+ #arrivalTools{gap:4px}.chip{padding:0 9px}
+ .scoreCard,#queueBar{padding:13px 14px 17px}
+ .scoreCard .stationLine{flex-wrap:wrap}
+ .queueActions button{padding:0 11px}
+}
+@media(max-width:510px) and (orientation:landscape){
+ #tips{font-size:0;aspect-ratio:1}#tips svg{width:19px}
+}
+@media(max-height:470px){
+ #playlistPanel{max-height:94dvh}
+ .scoreCard{padding:10px 16px 14px}
+ .scoreCard #playlistLink,.saveRow{margin:6px 0 9px}
+ .scoreCard #playlistLink{padding:6px 12px}
+}

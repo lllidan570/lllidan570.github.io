@@ -68,7 +68,7 @@
  guide.addEventListener('click',e=>{if(e.target===guide)guide.close()})
  guide.addEventListener('change',link)
  window.addEventListener('keydown',e=>{
-  if(guide.open||e.ctrlKey||e.metaKey||e.altKey)return
+  if(port.inert||guide.open||el('playlistPanel').open||e.ctrlKey||e.metaKey||e.altKey)return
   const moves={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:places.length-1}
   if(!Object.hasOwn(moves,e.key))return
   e.preventDefault();choose(moves[e.key],track.contains(document.activeElement))

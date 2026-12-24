@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://lllidan.cc/bikini-bottom/views/street.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/logo.png">
-  <link rel="stylesheet" href="./arrival.css">
+  <link rel="stylesheet" href="./arrival.css?v=3">
 </head>
 <body>
 <main id="port" aria-label="比奇堡选景">
@@ -25,7 +25,10 @@
  </div>
  <header>
   <a class="chip" href="/" aria-label="返回 lllidan 博客首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7M4 12h16"/></svg>返回博客</a>
+  <div id="arrivalTools">
+  <button type="button" class="chip" id="previewScore" aria-label="漫游歌单" aria-haspopup="dialog" title="漫游歌单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.6" cy="17.7" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="14.7" rx="3.3" ry="2.8"/><path class="slash" d="M3 3l18 18"/></svg><span>歌单</span></button>
   <button class="chip" id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M16.9 7.1 14 14l-6.9 2.9L10 10zM10 10l4 4"/></svg>漫游指南</button>
+  </div>
  </header>
  <h1 aria-label="比奇堡"><span aria-hidden="true"><b>比</b><b>奇</b><b>堡</b></span><small lang="en">BIKINI BOTTOM</small></h1>
  <div class="turn" aria-label="切换街景">
@@ -43,6 +46,22 @@
   <nav id="line" aria-label="六处街景"></nav>
  </section>
 </main>
+<dialog id="playlistPanel" aria-labelledby="playlistHeading">
+ <div class="scoreCard">
+  <div class="heading"><h2 id="playlistHeading">漫游歌单</h2><button class="close" id="closePlaylist" aria-label="关闭歌单">×</button></div>
+  <a id="playlistLink" aria-label="在网易云打开海绵宝宝纯音乐歌单，新窗口" href="https://music.163.com/m/playlist?id=4936252290&amp;creatorId=1299933719" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i><span><b>海绵宝宝纯音乐</b><small>浮雲_fuyuna · 去网易云查看</small></span><strong aria-hidden="true">↗</strong></a>
+<p>选入原歌单后循环播放，文件不会上传。</p>
+<label class="saveRow"><input type="checkbox" id="saveSongs" checked>记住歌单，下次进入时自动播放</label>
+<div class="stationLine"><input type="file" id="musicFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.opus" multiple hidden><button type="button" id="musicLoad" class="pill">选择歌单音频</button><span role="status" id="saveHint"></span></div>
+
+ </div>
+ <div id="queueBar" hidden>
+  <div id="songDetails"><b id="songTitle"></b><small id="songInfo" role="status"></small></div>
+  <div class="queueActions"><button id="songPrev" aria-label="上一首">‹</button><button id="songPlay">播放</button><button id="songNext" aria-label="下一首">›</button><button id="songClear" title="清空此设备保存的歌单">清空</button></div>
+ </div>
+
+</dialog>
+<audio id="player" preload="none" hidden></audio>
 <dialog id="guide" aria-labelledby="how">
  <form method="dialog">
   <div class="heading"><h2 id="how">漫游指南</h2><button class="close" aria-label="关闭指南">×</button></div>
@@ -50,7 +69,7 @@
   <dl>
    <dt>手机</dt><dd>横握手机，左手推摇杆，右手拖动画面。摇杆推满加速，点向上箭头跳跃。</dd>
    <dt>电脑</dt><dd>用 WASD 移动，Shift 加速，空格跳跃。点空白处环视，按 Esc 释放鼠标。</dd>
-   <dt>声音</dt><dd>点「居民」找邻居聊天，听国语原声。点音符可试听或打开网易云歌单。</dd>
+   <dt>声音</dt><dd>点音符选入歌单音频，记住后进入漫游就会自动播放。点「居民」找邻居聊天，可以听国语对白。</dd>
    <dt>探索</dt><dd>靠近居民或大门，点提示或按 E 互动。点地图换地点，太阳切昼夜，相机保存照片。</dd>
   </dl>
   <fieldset><legend>3D 画质</legend>
@@ -61,10 +80,275 @@
   <p class="credit">lllidan · 非官方同人作品</p>
  </form>
 </dialog>
-<noscript><style>#tips,.turn,#dock{display:none!important}</style><nav class="still" aria-label="浏览实景图片"><a href="views/street.webp">海螺街</a><a href="views/pineapple.webp">菠萝屋</a><a href="views/diner.webp">蟹堡王</a><a href="views/fields.webp">水母田</a><a href="views/tree.webp">珊迪树屋</a><a href="views/night.webp">海螺街夜景</a></nav></noscript>
+<noscript><style>#arrivalTools,.turn,#dock{display:none!important}</style><nav class="still" aria-label="浏览实景图片"><a href="views/street.webp">海螺街</a><a href="views/pineapple.webp">菠萝屋</a><a href="views/diner.webp">蟹堡王</a><a href="views/fields.webp">水母田</a><a href="views/tree.webp">珊迪树屋</a><a href="views/night.webp">海螺街夜景</a></nav></noscript>
 <script>const places=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];</script>
-<script src="arrival.js"></script>
-<script>// Keep the game's coordinate space landscape even on devices with the rotation
+<script src="arrival.js?v=3"></script>
+<script>// The host owns the player so the same element keeps its user activation
+// during loading, screen rotation and transitions into the same-origin game.
+;(()=>{
+ if(window.frameElement?.id==='seaViewport'&&parent.coastScore){
+  window.coastScore=parent.coastScore
+  return
+ }
+ const player=document.getElementById('player')
+ const key='coast.radio.paused'
+ let list=[],index=0,objectURL='',generation=0,misses=0,revision=0,attempt=0
+ let active=false,enabled=true,pending=false,blocked=false,problem='',saving=false
+ let stored=false,notice='',ready=false,db,ducked=false,enteredWithClick=false
+ const listeners=new Set()
+ try{enabled=sessionStorage.getItem(key)!=='1'}catch{}
+ function setEnabled(value){
+  enabled=value
+  try{sessionStorage.setItem(key,value?'0':'1')}catch{}
+ }
+ function state(){
+  return {title:list[index]?.name||'',count:list.length,index,active,enabled,ready,stored,notice,
+   saving,blocked,pending,problem,ducked,playing:!!(list.length&&active&&enabled&&!document.hidden&&!player.paused&&!player.ended&&!blocked&&!pending&&!problem)}
+ }
+ function emit(){
+  const value=state()
+  for(const fn of [...listeners])try{fn(value)}catch{listeners.delete(fn)}
+ }
+ function subscribe(fn){listeners.add(fn);fn(state());return ()=>listeners.delete(fn)}
+ function release(){
+  ++generation
+  ++attempt
+  player.onerror=player.onended=null
+  player.pause()
+  if(objectURL){
+   player.removeAttribute('src')
+   player.load()
+   URL.revokeObjectURL(objectURL)
+   objectURL=''
+  }
+  pending=blocked=false
+  problem=''
+ }
+ function duck(on){
+  ducked=on
+  try{player.volume=on ? .13 : .55}catch{}
+ }
+ function wanted(){return active&&enabled&&list.length&&!document.hidden}
+ function pause(){
+  ++attempt
+  pending=blocked=false
+  player.pause()
+  emit()
+ }
+ function skipBad(id){
+  if(id!==generation)return
+  if(++misses>=list.length){
+   release()
+   problem='无法播放，请换用普通音频文件'
+   emit()
+  }else at(index+1)
+ }
+ function play(){
+  if(!wanted()){emit();return}
+  if(!objectURL){at(index);return}
+  const id=generation,n=++attempt
+  blocked=false
+  pending=true
+  problem=''
+  let promise
+  try{promise=player.play()}catch{skipBad(id);return}
+  emit()
+  Promise.resolve(promise).then(()=>{
+   if(id!==generation||n!==attempt)return
+   misses=0
+   pending=false
+   if(!wanted())pause()
+   else emit()
+  },e=>{
+   if(id!==generation||n!==attempt)return
+   pending=false
+   if(e.name==='NotAllowedError'||e.name==='AbortError'){
+    blocked=wanted()
+    emit()
+   }else skipBad(id)
+  })
+ }
+ function at(n){
+  release()
+  if(!list.length){emit();return}
+  index=(n+list.length)%list.length
+  const id=generation
+  try{player.src=objectURL=URL.createObjectURL(list[index])}catch{skipBad(id);return}
+  player.onended=()=>{if(id===generation){misses=0;at(index+1)}}
+  player.onerror=()=>skipBad(id)
+  duck(ducked)
+  if(wanted())play()
+  else emit()
+ }
+ function begin(gesture){
+  enteredWithClick=!!gesture
+  active=true
+  if(!enabled||!list.length||pending||!player.paused){emit();return}
+  if(!gesture&&!objectURL){blocked=true;emit();return}
+  misses=0
+  play()
+ }
+ function toggle(){
+  if(!list.length)return
+  if(active&&enabled&&(!player.paused||pending)){
+   setEnabled(false)
+   pause()
+  }else{
+   setEnabled(true)
+   begin(true)
+  }
+ }
+ function step(by){
+  if(!list.length)return
+  active=true
+  setEnabled(true)
+  misses=0
+  at(index+by)
+ }
+ function leave(){
+  active=false
+  release()
+  duck(false)
+  emit()
+ }
+ player.onpause=player.onplaying=()=>emit()
+ // Files come only from a local file picker. Persist an entire selection
+ // atomically and keep playing from memory when private storage is disabled.
+ function openDB(){
+  if(db)return db
+  return db=new Promise((resolve,reject)=>{
+   const req=indexedDB.open('lllidan-coast-radio',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('playlist')
+   req.onsuccess=()=>{
+    const store=req.result
+    store.onversionchange=()=>{store.close();db=null}
+    resolve(store)
+   }
+   req.onblocked=req.onerror=()=>reject(Error('Storage unavailable'))
+  })
+ }
+ async function access(mode,fn){
+  const store=await openDB()
+  return new Promise((resolve,reject)=>{
+   const tx=store.transaction('playlist',mode),request=fn(tx.objectStore('playlist'))
+   tx.oncomplete=()=>resolve(request.result)
+   tx.onerror=tx.onabort=()=>reject(Error('Storage unavailable'))
+  })
+ }
+ async function save(remember){
+  const token=++revision,files=remember?list:null
+  const previous=stored
+  saving=true
+  stored=false
+  notice=''
+  emit()
+  try{
+   await access('readwrite',s=>files?s.put(files,'tracks'):s.delete('tracks'))
+   if(token===revision)stored=!!files
+  }catch{
+   if(token===revision){
+    notice=files?'未能保存，仅本次播放':previous?'未能移除，请清除此站点数据':''
+    if(previous&&files)notice+='，原歌单仍保留'
+   }
+  }finally{
+   if(token===revision){saving=false;emit()}
+  }
+ }
+ async function restore(){
+  const token=revision
+  try{
+   const files=await access('readonly',s=>s.get('tracks'))
+   if(token===revision&&Array.isArray(files)&&files.length&&files.every(f=>f instanceof Blob&&f.size>0&&typeof f.name==='string')){
+    list=files
+    stored=true
+   }
+  }catch{}
+  ready=true
+  if(token===revision&&wanted()&&!blocked)begin(enteredWithClick)
+  else emit()
+ }
+ function choose(files,remember){
+  if(!files.length)return
+  list=files
+  active=true
+  setEnabled(true)
+  misses=0
+  at(0)
+  save(remember)
+ }
+ function clear(){
+  leave()
+  list=[]
+  index=0
+  setEnabled(true)
+  save(false)
+ }
+ function bind(doc){
+  const get=id=>doc.getElementById(id)
+  const picker=get('musicFile'),bar=get('queueBar'),keep=get('saveSongs')
+  const button=get('radioBtn')||get('previewScore')
+  get('musicLoad').onclick=()=>picker.click()
+  picker.onchange=()=>{
+   const files=Array.from(picker.files).filter(f=>f.size&&(/^audio\//i.test(f.type)||/\.(?:mp3|wav|m4a|aac|ogg|opus|flac)$/i.test(f.name)))
+   picker.value=''
+   if(!files.length){notice='请选择可播放的音频文件';emit();return}
+   choose(files,keep.checked)
+   bar.scrollIntoView({block:'nearest'})
+  }
+  keep.onchange=()=>{if(list.length)save(keep.checked)}
+  get('songPlay').onclick=toggle
+  get('songNext').onclick=()=>step(1)
+  get('songPrev').onclick=()=>step(-1)
+  get('songClear').onclick=clear
+  get('playlistLink').addEventListener('click',()=>{
+   if(list.length&&enabled){setEnabled(false);pause()}
+  })
+  return subscribe(s=>{
+   if(button.id==='radioBtn')button.setAttribute('aria-pressed',String(s.playing))
+   else{
+    button.classList.toggle('active',s.playing)
+    button.classList.toggle('muted',s.count>0&&!s.enabled)
+    button.title=s.playing?'正在播放 '+s.title:'漫游歌单'
+   }
+   const pauseNow=s.playing||s.pending
+   bar.hidden=!s.count
+   get('musicLoad').textContent=s.count?'更换音频':'选择歌单音频'
+   get('songTitle').textContent=s.title
+   get('songTitle').title=s.title
+   get('songInfo').textContent=s.count?(s.problem||(s.blocked?'点播放继续':(s.index+1)+' / '+s.count+' · '+(s.pending?'加载中':s.playing?'列表循环':'已暂停'))):''
+   get('songNext').disabled=get('songPrev').disabled=s.count<2
+   get('songPlay').textContent=pauseNow?'暂停':s.problem?'重试':'播放'
+   get('songPlay').setAttribute('aria-pressed',String(pauseNow))
+   if(s.count&&!s.saving)keep.checked=s.stored
+   get('saveHint').textContent=s.notice||(s.saving?'正在更新…':s.stored?'已保存在此设备':'仅在本机播放')
+  })
+ }
+ function unlock(){
+  if(!active)return
+  enteredWithClick=true
+  if(wanted()&&player.paused&&!pending&&!problem)play()
+ }
+ window.coastScore={begin,unlock,toggle,leave,subscribe,bind,duck,status:state}
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(!player.paused||pending)pause()}
+  else if(wanted()&&!blocked&&!problem)play()
+ })
+ addEventListener('pagehide',leave)
+ addEventListener('pageshow',e=>{
+  if(e.persisted&&(window.seaHandset?.enabled||window.__trip?.started))begin(false)
+ })
+ restore()
+ const open=document.getElementById('previewScore')
+ if(open){
+  const dialog=document.getElementById('playlistPanel')
+  bind(document)
+  open.onclick=()=>{dialog.showModal();dialog.scrollTop=0}
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+  document.getElementById('closePlaylist').onclick=()=>dialog.close()
+ }
+})()
+;
+// Keep the game's coordinate space landscape even on devices with the rotation
 // lock on. The browser maps touches into the same-origin frame, including two
 // simultaneous sticks, popovers, file pickers and the WebGL projection.
 ;(()=>{
@@ -73,6 +357,7 @@
  const landing=document.getElementById('port')
  const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<630
  if(!landing&&!isPhone())return
+ let mobile=false
  let panel,frame,wait,entry,loading,locked=false,landscape=true
  const full=()=>document.fullscreenElement||document.webkitFullscreenElement
  function unlock(){
@@ -88,7 +373,7 @@
     if(page.requestFullscreen)await page.requestFullscreen({navigationUI:'hide'})
     else if(page.webkitRequestFullscreen)page.webkitRequestFullscreen()
    }
-   if(panel&&landscape&&screen.orientation?.lock){
+   if(panel&&mobile&&landscape&&screen.orientation?.lock){
     await screen.orientation.lock('landscape')
     locked=true
     if(!panel||!landscape)unlock()
@@ -102,7 +387,7 @@
  function fitFrame(){
   if(!frame)return
   const w=panel.clientWidth,h=panel.clientHeight
-  const turned=landscape&&w<h
+  const turned=mobile&&landscape&&w<h
   frame.style.width=(turned?h:w)+'px'
   frame.style.height=(turned?w:h)+'px'
   frame.style.transform='translate(-50%,-50%)'+(turned?' rotate(90deg)':'')
@@ -120,6 +405,7 @@
  const origTitle=document.title
  function close(){
   if(!panel)return
+  window.coastScore?.leave()
   minimize()
   clearTimeout(wait)
   panel.remove()
@@ -144,7 +430,9 @@
  function mount(url,gesture){
   if(panel)return
   entry=new URL(url,location.href)
-  landscape=true
+  mobile=isPhone()
+  landscape=mobile
+  window.coastScore?.begin(gesture)
   document.documentElement.classList.add('sea-wide')
   document.title='比奇堡 · 海底漫游'
   if(landing)landing.inert=true
@@ -153,15 +441,15 @@
   panel.style.cssText='position:fixed;inset:0;z-index:10000;background:#063c61;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:none;color:#fff6b1;display:grid;place-items:center'
   loading=document.createElement('div')
   loading.style.cssText='text-align:center;font:700 16px/2 system-ui'
-  loading.innerHTML='<div role="status">请横握手机，正在前往比奇堡…</div><button type="button" style="color:white;padding:12px">← 返回选景</button>'
+  loading.innerHTML='<div role="status">'+(mobile?'请横握手机，':'')+'正在前往比奇堡…</div><button type="button" style="color:white;padding:12px">← 返回选景</button>'
   loading.querySelector('button').onclick=back
   panel.append(loading)
   document.body.append(panel)
-  if(gesture)maximize()
+  if(gesture&&mobile)maximize()
   frame=document.createElement('iframe')
-  frame.title='比奇堡 · 横屏漫游'
+  frame.title=mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
   frame.id='seaViewport'
-  frame.allow='fullscreen'
+  frame.allow='fullscreen; autoplay'
   frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
   const target=new URL(entry)
   target.searchParams.set('screen','inside')
@@ -177,10 +465,12 @@
    loading.hidden=true
    frame.style.opacity='1'
    frame.style.pointerEvents='auto'
+   frame.focus({preventScroll:true})
    fitFrame()
   },
   back,updateRetry,
   get enabled(){return !!panel},
+  get mobile(){return mobile},
   get landscape(){return landscape},
   get canFull(){return Boolean(document.fullscreenEnabled||document.webkitFullscreenEnabled)},
   fullscreen(){if(full())minimize();else maximize()},
@@ -197,7 +487,7 @@
  addEventListener('pageshow',fitFrame)
  if(!landing){mount(location.href,false);return}
  document.getElementById('enter').addEventListener('click',e=>{
-  if(!isPhone()||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
   const target=e.currentTarget.href
   e.preventDefault()
   history.pushState({handset:true},'',target)
