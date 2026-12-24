@@ -11,6 +11,7 @@ description: lllidan 的中文技术笔记。按主题浏览 Java、Linux、Dock
   <nav aria-label="博客入口">
     <a href="/Notes/?search=1">搜索笔记</a>
     <a href="/star-map/">探索学习星图</a>
+    <a href="/bikini-bottom/">漫游比奇堡</a>
     <a href="/Notes/">按主题浏览</a>
     <a href="/ai-ideas/">AI的奇思妙想</a>
     <a href="/space/">太空首页</a>

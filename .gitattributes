@@ -1,0 +1,5 @@
+# Preserve the hashes and byte counts of exported WebGL bundles, even on Windows.
+docs/public/bikini-bottom/town-*.js -text -diff linguist-generated=true
+docs/public/bikini-bottom/people-*.json -text -diff linguist-generated=true
+docs/public/bikini-bottom/reef-*.json -text -diff linguist-generated=true
+docs/public/bikini-bottom/views/*.webp binary

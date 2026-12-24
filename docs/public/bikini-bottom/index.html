@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#072e4d">
+  <title>比奇堡 · 海底漫游 | lllidan</title>
+  <meta name="description" content="从海螺街出发，去蟹堡王吃午饭，到水母田散步。六处街景任选起点，在电脑或手机上自由探索 3D 比奇堡。">
+  <link rel="canonical" href="https://lllidan.cc/bikini-bottom/">
+  <meta property="og:title" content="比奇堡 · 海底漫游">
+  <meta property="og:description" content="选个落脚点，走进这座海底小城。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lllidan.cc/bikini-bottom/">
+  <meta property="og:image" content="https://lllidan.cc/bikini-bottom/views/street.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="./arrival.css">
+</head>
+<body>
+<main id="port" aria-label="比奇堡选景">
+ <div class="ocean" id="ocean">
+  <picture id="scenery"><source media="(max-aspect-ratio: 9/10)" srcset="views/street-p.webp"><img src="views/street.webp" fetchpriority="high" alt="从海螺街望向圆石屋、石像屋和菠萝屋" draggable="false"></picture>
+  <div class="pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <header>
+  <a class="chip" href="/" aria-label="返回 lllidan 博客首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7M4 12h16"/></svg>返回博客</a>
+  <button class="chip" id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M16.9 7.1 14 14l-6.9 2.9L10 10zM10 10l4 4"/></svg>漫游指南</button>
+ </header>
+ <h1 aria-label="比奇堡"><span aria-hidden="true"><b>比</b><b>奇</b><b>堡</b></span><small lang="en">BIKINI BOTTOM</small></h1>
+ <div class="turn" aria-label="切换街景">
+  <button id="before" aria-label="上一处"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button id="after" aria-label="下一处"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+ </div>
+ <section id="dock" aria-label="选择漫游起点">
+  <div class="summary">
+   <div class="caption" aria-live="polite" aria-atomic="true">
+    <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><h2 id="place">海螺街</h2><span class="count"><b id="current">01</b> / 06</span></div>
+    <p id="intro">沿着贝壳铺的小路，去敲敲三位邻居的门。</p>
+   </div>
+   <a id="enter" href="./walk/?place=street"><span>进入 3D 漫游</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <nav id="line" aria-label="六处街景"></nav>
+ </section>
+</main>
+<dialog id="guide" aria-labelledby="how">
+ <form method="dialog">
+  <div class="heading"><h2 id="how">漫游指南</h2><button class="close" aria-label="关闭指南">×</button></div>
+  <p>左右滑动或点下方的街景，选好出发点，再点「进入 3D 漫游」。</p>
+  <dl>
+   <dt>手机</dt><dd>左手推摇杆，推到底加速。右手拖动画面环视，点向上箭头跳跃。</dd>
+   <dt>电脑</dt><dd>用 WASD 移动，Shift 加速，空格跳跃。点空白处环视，按 Esc 释放鼠标。</dd>
+   <dt>探索</dt><dd>靠近居民或大门，点提示或按 E 互动。点地图换地点，太阳切昼夜，相机保存照片。</dd>
+  </dl>
+  <fieldset><legend>3D 画质</legend>
+   <div id="options"><label><input type="radio" name="quality" value="auto" checked><span>自动</span></label><label><input type="radio" name="quality" value="compact"><span>轻量</span></label><label><input type="radio" name="quality" value="standard"><span>高清</span></label></div>
+  </fieldset>
+  <p class="small">手机建议选轻量。首次进入的文件大小约为 11 MB（轻量）或 17 MB（高清），支持压缩时流量更小。没有 WebGL 2 也能看街景。</p>
+  <button class="done">选好了</button>
+  <p class="credit">lllidan · 非官方同人作品</p>
+ </form>
+</dialog>
+<noscript><style>#tips,.turn,#dock{display:none!important}</style><nav class="still" aria-label="浏览实景图片"><a href="views/street.webp">海螺街</a><a href="views/pineapple.webp">菠萝屋</a><a href="views/diner.webp">蟹堡王</a><a href="views/fields.webp">水母田</a><a href="views/tree.webp">珊迪树屋</a><a href="views/night.webp">海螺街夜景</a></nav></noscript>
+<script>const places=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];</script>
+<script src="arrival.js"></script>
+</body>
+</html>

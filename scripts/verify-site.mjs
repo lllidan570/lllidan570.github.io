@@ -136,6 +136,32 @@ try {
   await featured.press('Enter')
   await page.locator('.vp-doc').getByText(/本教程将指导你在 Linux 系统上安装 Docker/).waitFor()
 
+  // The six previews should work even with WebGL disabled. A visit to the
+  // blog or the preview selector must not transfer the town or its textures.
+  const coast = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+  const bundles = []
+  coast.on('request', r => {
+    if (/\/bikini-bottom\/(?:town-.*\.js|.*\.json)$/.test(new URL(r.url()).pathname)) bundles.push(r.url())
+  })
+  await coast.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }))
+  await coast.goto(origin + '/')
+  const entrance = coast.getByRole('link', { name: '漫游比奇堡' })
+  assert.equal(await entrance.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight), true)
+  await entrance.tap()
+  await coast.locator('#line button').first().waitFor()
+  assert.equal(await coast.locator('#line button').count(), 6)
+  await coast.locator('#line button').nth(3).tap()
+  await coast.locator('#scenery img').evaluate(image => image.decode())
+  assert.equal(await coast.locator('#place').textContent(), '水母田')
+  assert.match(await coast.locator('#enter').getAttribute('href'), /place=fields/)
+  await coast.locator('#enter').tap()
+  await coast.getByText('当前设备无法开启 3D').waitFor()
+  await coast.locator('#returnView').tap()
+  await coast.locator('#line button').first().waitFor()
+  assert.equal(await coast.locator('#place').textContent(), '水母田')
+  assert.deepEqual(bundles, [])
+  await coast.close()
+
   const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   await staticPage.goto(`${origin}/space/`)
   const spaceActions = staticPage.getByRole('navigation', { name: '笔记入口' })
@@ -162,7 +188,7 @@ try {
   assert.equal(fixturePage.status, 404)
 
   assert.deepEqual(hydrationErrors, [])
-  console.log('Verified article hydration, both homepages, learning star map progress, keyboard navigation, search, on-demand diagrams and math, and RSS.')
+  console.log('Verified article hydration, both homepages, mobile world entry and WebGL fallback, learning star map progress, keyboard navigation, search, on-demand diagrams and math, and RSS.')
 } finally {
   await browser?.close()
   preview.kill()
