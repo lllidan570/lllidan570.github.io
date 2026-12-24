@@ -157,8 +157,12 @@ try {
   assert.equal(listUrl, 'https://music.163.com/m/playlist?id=4936252290&creatorId=1299933719')
   assert.equal(await coast.locator('#musicFile').evaluate(input => input.multiple), true)
   assert.equal(await coast.locator('#saveSongs').isChecked(), true)
-  assert.equal(await coast.locator('#queueBar').isHidden(), true)
-  assert.equal(await coast.evaluate(() => window.coastScore.status().count), 0)
+  assert.equal(await coast.locator('#queueBar').isVisible(), true)
+  assert.equal(await coast.locator('#songPicker option').count(), 14)
+  assert.equal(await coast.evaluate(() => window.coastScore.status().playing), false)
+  const album = await coast.evaluate(() => coastPlaylist)
+  assert.equal(album.tracks.length, 14)
+  assert.equal(Math.floor(album.tracks.reduce((s, t) => s + t.frames, 0) / album.rate), 1618)
   await coast.locator('#closePlaylist').tap()
   await coast.locator('#line button').nth(3).tap()
   await coast.locator('#scenery img').evaluate(image => image.decode())
@@ -171,7 +175,16 @@ try {
   const clipUrl = await coast.locator('#playlistLink').getAttribute('href')
   assert.equal(clipUrl, listUrl)
   assert.equal(await coast.locator('#player').getAttribute('src'), null)
+  assert.deepEqual(await coast.evaluate(() => coastPlaylist), album)
   const manifest = [...Object.values(coastAssets.clips)]
+  for (const song of album.tracks) {
+    assert.ok(song.name && song.artist && song.parts.length)
+    assert.equal(song.parts.reduce((sum, part) => sum + part[1], 0), song.frames)
+    for (const [digest] of song.parts) {
+      assert.match(digest, /^[a-f0-9]{64}$/)
+      manifest.push({ url: '../music/track-' + digest.slice(0, 16) + '.json', digest })
+    }
+  }
   for (const key of ['compact', 'standard', 'world', 'people', 'smallPeople']) {
     assert.ok(coastAssets[key].files.length > 1)
     manifest.push(...coastAssets[key].files)
@@ -184,11 +197,12 @@ try {
     seenFiles.add(file.url)
     const assetUrl = new URL(file.url, coast.url())
     assert.equal(assetUrl.origin, origin)
-    assert.match(assetUrl.pathname, /^\/bikini-bottom\/(packs|voices)\//)
+    assert.match(assetUrl.pathname, /^\/bikini-bottom\/(packs|voices|music)\//)
     const item = await fetch(assetUrl)
     assert.equal(item.status, 200)
     const bytes = new Uint8Array(await item.arrayBuffer())
-    assert.equal(bytes.length, file.bytes)
+    if (file.bytes !== undefined) assert.equal(bytes.length, file.bytes)
+    else assert.ok(bytes.length > 60 && bytes.length <= 330000)
     assert.equal(createHash('sha256').update(bytes).digest('hex'), file.digest)
   }
   await coast.locator('#returnView').tap()

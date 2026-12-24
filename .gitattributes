@@ -5,3 +5,4 @@ docs/public/bikini-bottom/reef-*.json -text -diff linguist-generated=true
 docs/public/bikini-bottom/views/*.webp binary
 docs/public/bikini-bottom/packs/*.json -text -diff linguist-generated=true
 docs/public/bikini-bottom/voices/*.json -text -diff linguist-generated=true
+docs/public/bikini-bottom/music/*.json -text -diff linguist-generated=true
