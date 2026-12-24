@@ -98,6 +98,7 @@ function createCoastAlbum(catalog,opening,changed){
  const {tracks,rate,pad}=catalog
  const queued=[]
  let ctx,master,token=0,request,active=false,quiet=false,pumping=false,issue='',failures=0
+ let retryTimer=null,retries=0
  let next={track:0,part:0,offset:0},current=next
  const fade=.012
  const storage='lllidan-coast-playlist-v1'
@@ -121,6 +122,7 @@ function createCoastAlbum(catalog,opening,changed){
   const p=position(),t=tracks[p.index]
   return {index:p.index,title:t.name,artist:t.artist,count,playing:!!(active&&queued.length&&ctx?.state==='running'),
    blocked:!!(active&&ctx&&ctx.state!=='running'),pending:!!(active&&!queued.length&&!issue),
+   recovering:active&&retries>0,
    problem:queued.length?'':issue,buffered:queued.length,state:ctx?.state||'waiting'}
  }
  function volume(on){
@@ -140,6 +142,7 @@ function createCoastAlbum(catalog,opening,changed){
   if(offset!==pack.size)throw Error('Incomplete audio block')
   return bytes.buffer
  }
+ class TemporaryFailure extends Error{}
  let storagePromise
  async function read(point,id){
   const [digest]=tracks[point.track].parts[point.part]
@@ -148,8 +151,9 @@ function createCoastAlbum(catalog,opening,changed){
   if(!storagePromise)storagePromise=(async()=>{try{return await window.caches?.open(storage)}catch{}})()
   const cache=await storagePromise
   async function check(response){
-   if(!response?.ok)throw Error('Audio unavailable')
-   const bytes=await response.arrayBuffer()
+   if(response.status>=500||[408,425,429].includes(response.status))throw new TemporaryFailure()
+   if(!response.ok)throw Error('Audio unavailable')
+   const bytes=await response.arrayBuffer().catch(()=>{throw new TemporaryFailure()})
    if(bytes.byteLength>330000||bytes.byteLength<60)throw Error('Unexpected audio length')
    const fingerprint=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
    if(Array.from(fingerprint,n=>n.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Damaged track')
@@ -161,17 +165,18 @@ function createCoastAlbum(catalog,opening,changed){
    if(hit)return (await check(hit)).data
   }catch{}
   for(let i=0;i<3;i++){
-   if(token!==id)throw Error('Changed track')
+   if(token!==id||!active)throw Error('Stopped')
    const controller=new AbortController()
    request=controller
-   const timeout=setTimeout(()=>controller.abort(),14000)
+   const timeout=setTimeout(()=>controller.abort(),i?24000:14000)
    try{
-    const response=await fetch(url,{credentials:'omit',redirect:'error',cache:i?'reload':'default',signal:controller.signal})
+    const response=await fetch(url,{credentials:'omit',redirect:'error',cache:i||retries?'reload':'default',signal:controller.signal})
+     .catch(()=>{throw new TemporaryFailure()})
     const {data,bytes}=await check(response)
     if(cache)cache.put(url,new Response(bytes,{headers:{'Content-Type':'application/json'}})).catch(()=>{})
     return data
    }catch(e){
-    if(i===2||token!==id)throw e
+    if(i===2||token!==id||!active||e instanceof TemporaryFailure&&(retries||navigator.onLine===false))throw e
     await new Promise(r=>setTimeout(r,220*(i+1)))
    }finally{
     if(request===controller)request=null
@@ -179,6 +184,18 @@ function createCoastAlbum(catalog,opening,changed){
    }
   }
  }
+ function cancelRetry(){
+  clearTimeout(retryTimer)
+  retryTimer=null
+  retries=0
+ }
+ function retry(){
+  if(retryTimer===null)return
+  clearTimeout(retryTimer)
+  retryTimer=null
+  pump()
+ }
+ window.addEventListener('online',retry)
  function schedule(buffer,point,id){
   const source=ctx.createBufferSource(),level=ctx.createGain()
   const prev=queued[queued.length-1]
@@ -215,11 +232,11 @@ function createCoastAlbum(catalog,opening,changed){
   if(queued.length===1)current=point
  }
  async function pump(){
-  if(pumping||!active||!ctx)return
+  if(pumping||retryTimer!==null||!active||!ctx)return
   const id=token
   pumping=true
   try{
-   while(id===token&&active&&queued.length<2){
+   while(id===token&&active&&queued.length<3){
     const point=next
     try{
      const data=await read(point,id)
@@ -228,10 +245,19 @@ function createCoastAlbum(catalog,opening,changed){
      if(token!==id)return
      schedule(decoded,point,id)
      next=ahead(point)
-     failures=0;issue=''
+     failures=0;retries=0;issue=''
      changed()
-    }catch{
-     if(id!==token)return
+    }catch(error){
+     if(id!==token||!active)return
+     // Only skip genuinely unavailable or invalid material. While offline,
+     // keep the same next sample even when all queued audio has run out.
+     if(error instanceof TemporaryFailure){
+      const delay=Math.min(30000,1500*2**Math.min(retries++,5))
+      retryTimer=setTimeout(retry,delay)
+      changed()
+      return
+     }
+     retries=0
      if(++failures>=2){issue='音频加载失败，点重试';changed();return}
      next={track:mod(point.track+1),part:0,offset:0}
     }
@@ -240,6 +266,8 @@ function createCoastAlbum(catalog,opening,changed){
  }
  function pause(){
   active=false
+  cancelRetry()
+  request?.abort()
   if(ctx&&ctx.state!=='closed')ctx.suspend().catch(()=>{})
  }
  function play(){
@@ -263,6 +291,7 @@ function createCoastAlbum(catalog,opening,changed){
  }
  function reset(track=0,seconds=0){
   token++
+  cancelRetry()
   request?.abort();request=null
   issue='';failures=0;pumping=false
   for(const node of queued.splice(0)){
@@ -602,7 +631,8 @@ function createCoastAlbum(catalog,opening,changed){
    get('songSource').textContent=s.local?'切回原歌单':'播放本机歌单'
    get('songTitle').textContent=s.title
    get('songTitle').title=s.title
-   get('songInfo').textContent=s.problem||(s.blocked?'点播放继续':(s.index+1)+' / '+s.count+' · '+(s.pending?'缓冲中':s.playing?'列表循环':!s.active&&s.enabled?'进入漫游自动播放':'已暂停'))
+   const caption=s.pending?(s.recovering?'正在重连':'缓冲中'):s.playing?'列表循环':!s.active&&s.enabled?'进入漫游自动播放':'已暂停'
+   get('songInfo').textContent=s.problem||(s.blocked?'点播放继续':(s.index+1)+' / '+s.count+' · '+caption)
    get('songNext').disabled=get('songPrev').disabled=s.count<2
    get('songPlay').textContent=pauseNow?'暂停':s.problem?'重试':'播放'
    get('songPlay').setAttribute('aria-pressed',String(pauseNow))
