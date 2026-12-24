@@ -22,7 +22,7 @@
  function link(){
   const d=places[index],q='?place='+d.id+(quality.value==='auto'?'':'&mode='+quality.value)
   el('enter').href='./walk/'+q
-  el('enter').setAttribute('aria-label','进入 3D 漫游，从'+d.title+'出发')
+  el('enter').setAttribute('aria-label','进入 3D 漫游，从'+d.title+'出发'+(matchMedia('(pointer:coarse)').matches?'，手机横屏':''))
   try{history.replaceState(null,'',index===0&&quality.value==='auto'?location.pathname:q)}catch{}
  }
  function show(d){

@@ -131,3 +131,9 @@ legend{font-weight:900}
 }
 @media(max-width:370px){.summary{gap:11px;margin-bottom:13px}.caption p{font-size:13px}.count{font-size:12px}.turn button{width:36px;height:36px}#line button{height:42px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pearls{display:none}}
+
+html.sea-wide,html.sea-wide body{overflow:hidden;overscroll-behavior:none;height:100%}
+html.sea-wide #port{display:none}
+@media(pointer:coarse) and (max-width:630px) and (orientation:portrait){
+ #enter span:after{content:" · 横屏";margin-left:.15em}
+}

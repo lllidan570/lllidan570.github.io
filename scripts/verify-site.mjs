@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
@@ -156,6 +157,30 @@ try {
   assert.match(await coast.locator('#enter').getAttribute('href'), /place=fields/)
   await coast.locator('#enter').tap()
   await coast.getByText('当前设备无法开启 3D').waitFor()
+  const coastAssets = await coast.evaluate(() => assets)
+  assert.equal(Object.keys(coastAssets.clips).length, 18)
+  const clipUrl = await coast.locator('#playlistLink').getAttribute('href')
+  assert.equal(clipUrl, 'https://music.163.com/m/playlist?id=4936252290&creatorId=1299933719')
+  const manifest = [...Object.values(coastAssets.clips)]
+  for (const key of ['compact', 'standard', 'world', 'people', 'smallPeople']) {
+    assert.ok(coastAssets[key].files.length > 1)
+    manifest.push(...coastAssets[key].files)
+  }
+  // Both device profiles reuse the same mesh files. Check every published
+  // part once, including audio that is never requested on the fallback page.
+  const seenFiles = new Set()
+  for (const file of manifest) {
+    if (seenFiles.has(file.url)) continue
+    seenFiles.add(file.url)
+    const assetUrl = new URL(file.url, coast.url())
+    assert.equal(assetUrl.origin, origin)
+    assert.match(assetUrl.pathname, /^\/bikini-bottom\/(packs|voices)\//)
+    const item = await fetch(assetUrl)
+    assert.equal(item.status, 200)
+    const bytes = new Uint8Array(await item.arrayBuffer())
+    assert.equal(bytes.length, file.bytes)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.digest)
+  }
   await coast.locator('#returnView').tap()
   await coast.locator('#line button').first().waitFor()
   assert.equal(await coast.locator('#place').textContent(), '水母田')

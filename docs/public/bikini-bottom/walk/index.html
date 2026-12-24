@@ -532,6 +532,123 @@ main>header,main>footer{left:max(env(safe-area-inset-left),var(--margin));right:
  #exit{max-width:80px}
 }
 
+/* Keep the whole row reachable with landscape bezels and gesture navigation. */
+html.sea-wide{overflow:hidden;overscroll-behavior:none}
+@media(pointer:coarse) and (orientation:landscape) and (min-width:554px){
+ #shortcut{position:static;display:flex;gap:6px}
+ #shortcut button{height:38px;font-size:14px;padding:0 12px}
+ #shortcut svg{display:none}
+ #shortcut span{display:inline}
+ #mapBtn{height:38px;font-size:14px}
+ main>header{top:max(12px,var(--sea-top,0px))}
+ #actions{gap:6px}
+ #actions .round{width:39px;height:39px}
+ #jumpBtn{height:54px;width:54px;bottom:65px}
+ #pad{width:94px;height:94px;bottom:0}
+ #act{max-width:calc(100vw - 335px)}
+ #act span{overflow:hidden;text-overflow:ellipsis}
+ #location{max-width:calc(100vw - 290px)}
+ #frameHint{bottom:70px;left:105px}
+ #dinerStatus{top:calc(98px + var(--sea-top,0px))}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:690px){
+ #home b{font-size:25px}
+ #actions{gap:5px}
+ #shortcut button{font-size:13px;padding:0 10px}
+ #mapBtn{width:38px;height:38px;padding:0}
+ #mapBtn span{display:none}
+ #actions .round{width:37px;height:37px}
+ #pad{width:82px;height:82px}
+ #frameHint{left:92px}
+ #act{font-size:13px;max-width:calc(100vw - 292px)}
+ #location{min-width:142px}
+}
+@media(pointer:coarse) and (max-width:460px) and (orientation:portrait){
+ #home b{font-size:23px}
+ #actions{gap:4px}
+ #home small{font-size:7px}
+ #actions .round,#actions #mapBtn{width:34px;height:34px}
+ #shortcut{top:43px}
+}
+@media(pointer:coarse) and (max-width:350px) and (orientation:portrait){
+ #actions .round,#actions #mapBtn{width:31px;height:31px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:440px){
+ #followDock{top:58px}
+ #wayfinder{top:58px}
+ #dinerStatus{top:90px}
+ #act{bottom:74px}
+ #frameHint{bottom:61px}
+ #help .top,#friends .top{position:sticky;top:0;z-index:4}
+ #friends .top{padding-block:5px}
+}
+main>header, main>footer{left:max(var(--sea-left,0px),env(safe-area-inset-left),var(--margin));right:max(var(--sea-right,0px),env(safe-area-inset-right),var(--margin))}
+main>footer{bottom:max(var(--sea-bottom,0px),env(safe-area-inset-bottom),17px)}
+
+#radioBox{width:min(92vw,678px);max-height:91dvh;overflow:auto;overscroll-behavior:contain;background:#fff8dc;touch-action:pan-y}
+#radioBox .top{background:#a5eee1;position:sticky;top:0;z-index:1;border-bottom:2px solid var(--navy);display:flex;justify-content:space-between}
+#radioBox .stationGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:17px}
+.stationGrid section{min-width:0;padding:14px;border:2px solid #214960;border-radius:17px;background:#fffdf0}
+.stationGrid h3{margin:0;font-size:18px}
+#radioBox .stationGrid p{font-size:13px;font-weight:600;line-height:1.65;margin:10px 0;color:#3d6170}
+.stationTitle,.stationLine,#queueBar,.queueActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stationTitle,#queueBar{justify-content:space-between}
+.stationLine{margin-top:12px}
+#radioBox label,.stationLine,.stationTitle span,#songInfo{font-size:12px;color:#2e616e}
+#radioBox .stationChip{border:2px solid var(--navy);border-radius:20px;font-size:13px;padding:5px 10px}
+.stationChip[aria-pressed=true]{background:#94e9d5}
+.stationChip[aria-pressed=false]{background:#ffd2ba}
+#radioBox #voiceCue{display:block;margin-top:6px;font-size:14px;font-weight:600;height:43px;max-width:100%;text-overflow:ellipsis}
+#radioBox .pill{height:37px;font-size:14px;box-shadow:0 3px 0 var(--navy)}
+#voicePlay{background:var(--sun);min-width:72px}
+#voiceStatus{flex:1}
+#radioBox #playlistLink{display:flex;gap:10px;align-items:center;background:#ffdb9a;text-decoration:none;border:2px solid var(--navy);border-radius:13px;margin:10px 0;padding:9px;box-shadow:0 3px 0 var(--navy)}
+#radioBox #playlistLink:hover{background:#ffce62}
+#playlistLink b{display:block;font-size:15px}
+#playlistLink small{font-size:12px}
+#playlistLink strong{font-size:20px;margin-left:auto}
+#playlistLink i{display:block;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#fff8d9 7%,#fd7671 9% 25%,#153957 27% 48%,#496783 50% 53%,#143c59 55% 62%,#305678 64% 67%,#143c59 69%);flex:none;transform:rotate(-15deg)}
+#queueBar{padding:12px 18px;background:#c0f4ed;border-top:var(--border)}
+#songDetails{flex:1;min-width:110px}
+#songTitle{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.queueActions{gap:6px}
+.queueActions button{min-height:36px;background:var(--cream);min-width:36px;font-size:13px;border:2px solid var(--navy);border-radius:18px;padding:0 9px}
+#songPrev,#songNext{font-size:21px}
+#songPlay{background:var(--sun)}
+.queueActions button:disabled{opacity:.45}
+#voiceHint{align-self:center;font-size:12px;color:#fff;background:#0a344ebf;letter-spacing:.03em;border-radius:20px;padding:5px 12px}
+#voiceHint:empty{display:none}
+#turnPhone{margin-right:22px}
+#radioBtn[aria-pressed=true] svg{animation:deckBeat 1.35s ease-in-out infinite}
+@keyframes deckBeat{50%{transform:rotate(-13deg) scale(1.14)}}
+@media(max-width:550px) and (orientation:portrait){
+ #radioBox .stationGrid{grid-template-columns:1fr;gap:10px;padding:12px}
+ .stationGrid section{padding:12px}
+ #queueBar{display:grid;justify-content:stretch}
+ .queueActions{justify-content:center}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #radioBox{width:min(96vw,710px);max-height:95dvh}
+ #radioBox .stationGrid{gap:9px;padding:9px 12px}
+ #radioBox .top{padding:6px 14px}
+ #radioBox .top button{width:30px;height:30px}
+ .stationGrid section{padding:9px 12px}
+ #radioBox .stationGrid p{line-height:1.45;font-size:12px;margin:5px 0}
+ .stationTitle h3{font-size:16px}
+ #radioBox #playlistLink{padding:5px 9px;margin:4px 0 7px}
+ #radioBox #playlistLink i{width:36px;height:36px}
+ .stationLine{margin-top:7px}
+ #radioBox #voiceCue{height:35px;margin-top:3px}
+ #radioBox .pill{height:32px;font-size:13px}
+ #queueBar{padding:7px 14px}
+ #voiceHint{display:none}
+}
+
+@media(max-height:480px) and (orientation:landscape){
+ #voiceHint:not(:empty){display:block;position:absolute;top:39px;right:0;white-space:nowrap}
+ #voiceHint:empty{display:none}
+}
+
 </style><link rel="icon" href="/logo.png"><link rel="canonical" href="https://lllidan.cc/bikini-bottom/"></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="可自由漫游的比奇堡三维场景"></canvas>
@@ -547,6 +664,8 @@ main>header,main>footer{left:max(env(safe-area-inset-left),var(--margin));right:
 </div>
 <button class="pill" id="mapBtn" aria-label="观光地图" title="地图 (M)"><svg viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3z" fill="#7cdbc8"/><path d="M8 3v15m8-12v15"/></svg><span>地图</span></button>
 <button class="round" id="sun" aria-label="切换昼夜" aria-pressed="false" title="切换昼夜 (N) · 自动昼夜 (Shift + N)"><svg viewBox="0 0 24 24" class="day"><circle fill="#ffbc34" cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M20 20l-1.6-1.6m0-12.8L20 4M4 20l1.6-1.6"/></svg><svg class="dark" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12z" fill="#8f7acb"/><path d="M17 2v6M14 5h6"/></svg></button>
+<button class="round" id="sound" aria-label="切换声音" aria-pressed="false" title="切换声音 (V)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="#7dd9eb"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="off" d="M3 21L21 3" stroke="#d9432c" stroke-width="3"/></svg></button>
+<button class="round" id="radioBtn" aria-label="海螺电台" aria-pressed="false" title="海螺电台 (R)"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse fill="#fd8184" cx="5.7" cy="17.6" rx="3.3" ry="2.8"/><ellipse fill="#fd8184" cx="17.7" cy="14.6" rx="3.3" ry="2.8"/></svg></button>
 <a class="round" id="toPort" href="../" aria-label="返回选景" title="返回选景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4 2 12l7.5 8M3 12h14M15 4h5a1.6 1.6 0 0 1 1.6 1.6v12.8A1.6 1.6 0 0 1 20 20h-5"/></svg></a>
 
 <button class="round" id="camera" aria-label="保存风景照" title="保存风景照 (P)"><svg viewBox="0 0 24 24"><path d="M2 8q0-2 2-2h4l1-2h6l1 2h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2z" fill="#ffa37e"/><circle cx="12" cy="13" r="4" fill="#ddfeff"/></svg></button>
@@ -596,10 +715,33 @@ main>header,main>footer{left:max(env(safe-area-inset-left),var(--margin));right:
  <button id="studioPair" aria-pressed="false">比身高</button><button id="studioPose" aria-pressed="false">参考姿势</button><button id="studioClay" aria-pressed="false">素模</button>
  </footer>
 </dialog>
+<dialog id="radioBox" aria-labelledby="stationName">
+ <div class="top"><h2 id="stationName">海螺电台</h2><button class="round" data-close aria-label="收起电台">×</button></div>
+ <div class="stationGrid">
+  <section id="voiceDeck">
+   <div class="stationTitle"><h3>国语原声</h3><button class="stationChip" id="voiceSwitch" aria-pressed="true">对白已开</button></div>
+   <p id="voiceInfo">和三位邻居聊天时，自动播放对应的国语原声。</p>
+   <label for="voiceCue">选一句听听</label>
+   <select id="voiceCue"></select>
+   <div class="stationLine"><button class="pill" id="voicePlay">试听</button><output id="voiceStatus" role="status">18 段对白</output></div>
+  </section>
+  <section id="musicDeck">
+   <div class="stationTitle"><h3>漫游歌单</h3><span>网易云音乐</span></div>
+   <a id="playlistLink" href="https://music.163.com/m/playlist?id=4936252290&amp;creatorId=1299933719" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i><span><b>海绵宝宝纯音乐</b><small>浮雲_fuyuna</small></span><strong aria-hidden="true">↗</strong></a>
+   <p>点唱片去网易云听歌。想在游戏里循环播放，可以选取设备上的音频。</p>
+   <div class="stationLine"><input type="file" id="musicFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" multiple hidden><button id="musicLoad" class="pill">选择本机音乐</button><span>不上传</span></div>
+  </section>
+ </div>
+ <div id="queueBar" hidden>
+  <div id="songDetails"><b id="songTitle"></b><small id="songInfo" role="status"></small></div>
+  <div class="queueActions"><button id="songPrev" aria-label="上一首">‹</button><button id="songPlay">播放</button><button id="songNext" aria-label="下一首">›</button><button id="songClear">清空</button></div>
+ </div>
+ <audio id="player" preload="none" hidden></audio>
+</dialog>
 
 <section id="dialogue" hidden>
  <div id="chapter"><i id="progress"></i><span>神秘邀请函</span></div>
- <aside><button class="pill" id="listen" hidden>开声音</button><button class="pill" id="cameraTalk">拍照</button><button class="pill" id="closeTalk">结束 ×</button></aside>
+ <aside><span role="status" id="voiceHint"></span><button class="pill" id="replayVoice" hidden>重听</button><button class="pill" id="listen">开声音</button><button class="pill" id="cameraTalk">拍照</button><button class="pill" id="closeTalk">结束 ×</button></aside>
  <div id="speech" aria-live="polite"><strong id="speaker"></strong><p id="line"></p><div id="responses"></div></div>
 </section>
 <div id="toast" role="status"></div>
@@ -638,8 +780,8 @@ main>header,main>footer{left:max(env(safe-area-inset-left),var(--margin));right:
 <div id="townInfo" hidden><img id="mapFace" alt=""><label><select id="mapChoose" aria-label="选择居民"></select><span id="mapStatus"></span></label><button class="pill" type="button" id="mapFollow">去跟随 ↗</button></div>
 <div id="tourNote"><div class="mapKeys"><strong>街区漫游</strong><span>红点是你的位置，点地标或街景出发</span></div><div id="excursions"></div></div></dialog>
 <dialog id="help"><div class="top"><h2>漫游指南</h2><button class="round" aria-label="关闭指南" data-close>×</button></div>
-<ul><li>移动 / 加速<b>WASD + Shift 或推满摇杆</b></li><li>跳跃<b>空格或右侧上箭头</b></li><li>自由环视<b>点击空白处或按 L，移动鼠标</b></li><li>释放鼠标 / 触屏环视<b>Esc / 拖动画面</b></li><li>互动<b>准星对准后按左键，或按 E</b></li><li>跟随居民 / 切换速度 / 换人<b>C 选角色 / T / J</b></li><li>请居民吃饭<b>跟随时按 Y 选餐</b></li><li>搭船 / 回到船外<b>跟随司机时按 K</b></li><li>停止跟随<b>Esc 或移动</b></li><li>室内通行<b>直接穿过门洞，沿旋梯前进</b></li><li>选房间 / 室内复位或切换取景<b>B / G</b></li><li>地图 / 切换景点<b>M / 数字 1 至 9</b></li><li>查看居民的经历<b>地图 → 居民动态 → 足迹</b></li><li><label><input id="autoCycle" type="checkbox">自动昼夜</label><b>6 分钟一天 · Shift + N</b></li><li>昼夜 / 拍照<b>N / P</b></li><li>全屏 / 隐藏界面 / 出门<b>F / H / 释放鼠标后按 Esc</b></li></ul>
-<div class="foot">试试掀开圆石屋，再去蟹堡王按铃点餐。点一下水母，看它往哪儿游。<br><button id="reset">回到海螺街</button></div></dialog>
+<ul><li>移动 / 加速<b>WASD + Shift 或推满摇杆</b></li><li>跳跃<b>空格或右侧上箭头</b></li><li>自由环视<b>点击空白处或按 L，移动鼠标</b></li><li>释放鼠标 / 触屏环视<b>Esc / 拖动画面</b></li><li>互动<b>准星对准后按左键，或按 E</b></li><li>跟随居民 / 切换速度 / 换人<b>C 选角色 / T / J</b></li><li>请居民吃饭<b>跟随时按 Y 选餐</b></li><li>搭船 / 回到船外<b>跟随司机时按 K</b></li><li>停止跟随<b>Esc 或移动</b></li><li>室内通行<b>直接穿过门洞，沿旋梯前进</b></li><li>选房间 / 室内复位或切换取景<b>B / G</b></li><li>地图 / 切换景点<b>M / 数字 1 至 9</b></li><li>查看居民的经历<b>地图 → 居民动态 → 足迹</b></li><li><label><input id="autoCycle" type="checkbox">自动昼夜</label><b>6 分钟一天 · Shift + N</b></li><li>昼夜 / 国语 / 电台 / 拍照<b>N / V / R / P</b></li><li>全屏 / 隐藏界面 / 出门<b>F / H / 释放鼠标后按 Esc</b></li></ul>
+<div class="foot">试试掀开圆石屋，再去蟹堡王按铃点餐。点一下水母，看它往哪儿游。<br><button id="turnPhone" hidden>跟随系统方向</button><button id="reset">回到海螺街</button></div></dialog>
 <section id="cover" aria-label="海底航线">
 <div id="portCard">
  <div class="life" aria-hidden="true"></div>
@@ -654,8 +796,155 @@ main>header,main>footer{left:max(env(safe-area-inset-left),var(--margin));right:
 </section>
 
 <script>
-const assets={"world":{"url":"../town-12211e15f769.js","bytes":2425824},"people":{"url":"../people-cb5927cd91a2.json","bytes":6464056},"compact":{"url":"../reef-compact-e94d2e488dc6.json","bytes":1913357},"standard":{"url":"../reef-standard-9d8dbecbcd4b.json","bytes":8163462}},destinations=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];
+const assets={"world":{"size":1159633,"files":[{"url":"../packs/town-b3f59f1109a0871a.json","bytes":262202,"digest":"b3f59f1109a0871aedbe95483e4df6be7ccb42ed8faa160ce68ffcbe1ba93990"},{"url":"../packs/town-aa9d28cc9ba51529.json","bytes":262202,"digest":"aa9d28cc9ba51529f600baff4ee86500bc4cb8624c6fca8223f3d029c647c552"},{"url":"../packs/town-ae3cf4d757008481.json","bytes":262202,"digest":"ae3cf4d757008481d746f2b9b565dff4bc5d7c7f88fe1fcbf7ae3667a374370e"},{"url":"../packs/town-b99fbc8bcf6b6922.json","bytes":262202,"digest":"b99fbc8bcf6b692234febd70b4018ea24b34e7d7f58f6bce8ef4d17fee260ff6"},{"url":"../packs/town-92bd9f514de97b75.json","bytes":262202,"digest":"92bd9f514de97b75f10aefc21a9d10764bdedd080057c02918e65dfe5d8a4af5"},{"url":"../packs/town-0db6ce97e7c0c979.json","bytes":235518,"digest":"0db6ce97e7c0c979380b7821029138db398aa3ecbd794fd41a4c6a2a272e4405"}]},"people":{"size":4848265,"files":[{"url":"../packs/people-84f3df3ffca53561.json","bytes":262202,"digest":"84f3df3ffca5356188782b552b49141959ed583e58a7f77e129312ab95dac8e4"},{"url":"../packs/people-3f579932be24f25c.json","bytes":262202,"digest":"3f579932be24f25c3d35758bcd3a6d3b651de50625fc0e7ba1cdb8c3b690497a"},{"url":"../packs/people-ad7411c5aba361d6.json","bytes":262202,"digest":"ad7411c5aba361d6b13ba569dc00fc96ce3dbfcd162153ec3ae4a5801405e499"},{"url":"../packs/people-1769af3774ec38f6.json","bytes":262202,"digest":"1769af3774ec38f6d8e37a14f24a297c0e090e94fad3bb4e1c653157fefb86c3"},{"url":"../packs/people-29b83d2a03469f54.json","bytes":262202,"digest":"29b83d2a03469f542865f1125798f49428f32dc5b2f08d182db2e7819a0af29f"},{"url":"../packs/people-61e41c7027df3bb1.json","bytes":262202,"digest":"61e41c7027df3bb1a7db62cafa45e6d27b1026e42655b85ff8a79cbdb0f1305b"},{"url":"../packs/people-e3459b321bbdfbc4.json","bytes":262202,"digest":"e3459b321bbdfbc4fc17a2abaf97fcf55801eef1cb390bb9c3e03f449780ceb9"},{"url":"../packs/people-d114b985b142d89f.json","bytes":262202,"digest":"d114b985b142d89f3ed82d3f7d7c0475108e91e637288a83bd131b6878e9ea3c"},{"url":"../packs/people-01c040110bfd955b.json","bytes":262202,"digest":"01c040110bfd955b75cb88e6d3205da9ee068a2d0bb1b2bc5cccd0a878ad988f"},{"url":"../packs/people-07a053adddea5c56.json","bytes":262202,"digest":"07a053adddea5c56e5a34a5991b21adc65cf9aa0203b2f02cc640889debdddd2"},{"url":"../packs/people-4a0dc6aeb94e1475.json","bytes":262202,"digest":"4a0dc6aeb94e1475db5ff59c909ff632f92d5c4b75c78b166875fe2a7387ff2e"},{"url":"../packs/people-cb66d7ada9b5f8b4.json","bytes":262202,"digest":"cb66d7ada9b5f8b421ac64a22d69fbbfdae7fa54d31922e146fc61aff3be2356"},{"url":"../packs/people-d72c23f301592964.json","bytes":262202,"digest":"d72c23f301592964b7da0f867c21fbfefe404666067b20f96f97e5aeb3194b1f"},{"url":"../packs/people-b6085038dc340b39.json","bytes":262202,"digest":"b6085038dc340b3950bfa8fb976086d7eba64bbad7c51ce07ead3aa9943b5ffa"},{"url":"../packs/people-cd63e727e488f8d6.json","bytes":262202,"digest":"cd63e727e488f8d6334fbde2871ee83dfefd3ec1f44b9916de120161f2faa274"},{"url":"../packs/people-fcc893e32b5893cd.json","bytes":262202,"digest":"fcc893e32b5893cdaa58a3b9572d185b7c8402fb60cf6d345fba6ca4d4d5229e"},{"url":"../packs/people-189105a1896bb0e5.json","bytes":262202,"digest":"189105a1896bb0e53e61953dc87719247c6765f43101045889c2594d012d822c"},{"url":"../packs/people-b9509489634c4546.json","bytes":262202,"digest":"b9509489634c45461d9a472ee4f04e1a8f261fe87f081254d73a0c8c8240c4c0"},{"url":"../packs/people-d534a2b735691d47.json","bytes":262202,"digest":"d534a2b735691d47e42ca12a5ff541e59f7b5be5f1a4b1eb1b20a06a1e5b503c"},{"url":"../packs/people-d77ee841294284a9.json","bytes":262202,"digest":"d77ee841294284a9470f385bb4b85029d9e78c70ae7c9f96fea2cb62ecaababa"},{"url":"../packs/people-eeeb63015d9a3f8b.json","bytes":262202,"digest":"eeeb63015d9a3f8bb6dfb12003e834b739a2732e2f15c664e571b6b129b1a2a5"},{"url":"../packs/people-484e7219f07cf87c.json","bytes":262202,"digest":"484e7219f07cf87ca779542fad11bc92a717b05c025045ad4208ce4d0d223bca"},{"url":"../packs/people-8d6dedae674c3df6.json","bytes":262202,"digest":"8d6dedae674c3df63788f068ed304151b2454b68153e86be8c2637323033fc14"},{"url":"../packs/people-e919f2b67c5984e3.json","bytes":262202,"digest":"e919f2b67c5984e360e198b848c2d3cbf08df5b0a055f751ba4127bca9cfd109"},{"url":"../packs/people-3f1b09bf7fb373b1.json","bytes":172955,"digest":"3f1b09bf7fb373b190c52ff07ec644ca31e60cadb4d581feeabdcd97b78805aa"}]},"smallPeople":{"size":4229685,"files":[{"url":"../packs/people-84f3df3ffca53561.json","bytes":262202,"digest":"84f3df3ffca5356188782b552b49141959ed583e58a7f77e129312ab95dac8e4"},{"url":"../packs/people-3f579932be24f25c.json","bytes":262202,"digest":"3f579932be24f25c3d35758bcd3a6d3b651de50625fc0e7ba1cdb8c3b690497a"},{"url":"../packs/people-ad7411c5aba361d6.json","bytes":262202,"digest":"ad7411c5aba361d6b13ba569dc00fc96ce3dbfcd162153ec3ae4a5801405e499"},{"url":"../packs/people-1769af3774ec38f6.json","bytes":262202,"digest":"1769af3774ec38f6d8e37a14f24a297c0e090e94fad3bb4e1c653157fefb86c3"},{"url":"../packs/people-29b83d2a03469f54.json","bytes":262202,"digest":"29b83d2a03469f542865f1125798f49428f32dc5b2f08d182db2e7819a0af29f"},{"url":"../packs/people-61e41c7027df3bb1.json","bytes":262202,"digest":"61e41c7027df3bb1a7db62cafa45e6d27b1026e42655b85ff8a79cbdb0f1305b"},{"url":"../packs/people-e3459b321bbdfbc4.json","bytes":262202,"digest":"e3459b321bbdfbc4fc17a2abaf97fcf55801eef1cb390bb9c3e03f449780ceb9"},{"url":"../packs/people-d114b985b142d89f.json","bytes":262202,"digest":"d114b985b142d89f3ed82d3f7d7c0475108e91e637288a83bd131b6878e9ea3c"},{"url":"../packs/people-01c040110bfd955b.json","bytes":262202,"digest":"01c040110bfd955b75cb88e6d3205da9ee068a2d0bb1b2bc5cccd0a878ad988f"},{"url":"../packs/people-07a053adddea5c56.json","bytes":262202,"digest":"07a053adddea5c56e5a34a5991b21adc65cf9aa0203b2f02cc640889debdddd2"},{"url":"../packs/people-4a0dc6aeb94e1475.json","bytes":262202,"digest":"4a0dc6aeb94e1475db5ff59c909ff632f92d5c4b75c78b166875fe2a7387ff2e"},{"url":"../packs/people-cb66d7ada9b5f8b4.json","bytes":262202,"digest":"cb66d7ada9b5f8b421ac64a22d69fbbfdae7fa54d31922e146fc61aff3be2356"},{"url":"../packs/people-d72c23f301592964.json","bytes":262202,"digest":"d72c23f301592964b7da0f867c21fbfefe404666067b20f96f97e5aeb3194b1f"},{"url":"../packs/people-b6085038dc340b39.json","bytes":262202,"digest":"b6085038dc340b3950bfa8fb976086d7eba64bbad7c51ce07ead3aa9943b5ffa"},{"url":"../packs/people-cd63e727e488f8d6.json","bytes":262202,"digest":"cd63e727e488f8d6334fbde2871ee83dfefd3ec1f44b9916de120161f2faa274"},{"url":"../packs/people-b06067ddd47c714b.json","bytes":262202,"digest":"b06067ddd47c714b2b31014c87dc3bf091cee44b8ebc69340293d68c1c8f09ac"},{"url":"../packs/people-1674a53f44265828.json","bytes":262202,"digest":"1674a53f4426582846a3a7f19a84c95514cf6efed45ddb53fa8062d71b24328a"},{"url":"../packs/people-c4514b31a2ddfec3.json","bytes":262202,"digest":"c4514b31a2ddfec304c51123ffae910e1025a8a044cffe684f26491eeb51c78e"},{"url":"../packs/people-b5b1f00e6563363c.json","bytes":262202,"digest":"b5b1f00e6563363ce03728a5227439225c9de9bb2ac317c66d3cb007798e80e9"},{"url":"../packs/people-4e1a701ae69aa01c.json","bytes":262202,"digest":"4e1a701ae69aa01ce61c13d008e934cb1b16d80a200c9589f1330642527bdc18"},{"url":"../packs/people-28e63691f3a484a6.json","bytes":262202,"digest":"28e63691f3a484a62057c291ecd3b5d9dc63b3773f4af0f87953d95fb2adc02b"},{"url":"../packs/people-40f010e357cd3d00.json","bytes":134611,"digest":"40f010e357cd3d00ed7e2bdfb466d46144ccfd738a87b3db594dfaac158b1fd3"}]},"clips":{"where":{"url":"../voices/where-b51bc3cc9f12e31a.json","bytes":20908,"digest":"b51bc3cc9f12e31a6d167f708baf02ce4d65cf89f40b97077aad5f48c904ebf6"},"cool":{"url":"../voices/cool-5684ac9d46ee9235.json","bytes":56108,"digest":"5684ac9d46ee92351acb40e0f336757a5ef94f25feafa728fad7fd31f43c9390"},"great":{"url":"../voices/great-6b2236e19f6fee7f.json","bytes":18348,"digest":"6b2236e19f6fee7f3a204719831bd15e818a391b2667f95651e181ab8b1d8ba5"},"found":{"url":"../voices/found-9c1dba066c61cb17.json","bytes":12587,"digest":"9c1dba066c61cb17a22f4e14a11ca7354d9719c117b810bee5aaff53236df34e"},"party":{"url":"../voices/party-3247229d0398ebe5.json","bytes":33068,"digest":"3247229d0398ebe51163820bad35fcf43a8de6b9df4319706ba764e1043d3c3c"},"first":{"url":"../voices/first-c435ec9dda0af843.json","bytes":25708,"digest":"c435ec9dda0af843dd7c4e7262d8b0335341d0edf9f85956145a32b0293c6881"},"yes":{"url":"../voices/yes-fd23505360ae882b.json","bytes":19628,"digest":"fd23505360ae882b06cd27be50bf141743baf3c0b9ee77826c1c46cbb7dc42df"},"watch":{"url":"../voices/watch-e61e315624121970.json","bytes":14828,"digest":"e61e315624121970d770bb3520da7daad4e3ddc2232a24383ab726c249442bae"},"oops":{"url":"../voices/oops-3fc9fab77e5a2bc6.json","bytes":22508,"digest":"3fc9fab77e5a2bc672d3aee2a221883bec1181abc2fe2d60183db95db9b7ee1c"},"perfect":{"url":"../voices/perfect-2e61b518b8233852.json","bytes":20268,"digest":"2e61b518b8233852e1ce159da671847e5f84f24d7f8f29de25f16cd0550d47a8"},"praise":{"url":"../voices/praise-c23fca024d54a4bc.json","bytes":32428,"digest":"c23fca024d54a4bccb34dc8ec1164f492c5e6dbb035adfadae61f59a7449cfc8"},"time":{"url":"../voices/time-fc87c726ffc2719f.json","bytes":27628,"digest":"fc87c726ffc2719fb929574289e7e2fe0d35ed04be0bf87e0712f3fdf8b0c3f0"},"stare":{"url":"../voices/stare-a71461cd1c963a7d.json","bytes":24748,"digest":"a71461cd1c963a7d74d30d644dc960b54cce0a9439ddad33a7fa8d914e908b3a"},"deal":{"url":"../voices/deal-3ebe958b39591eb0.json","bytes":45228,"digest":"3ebe958b39591eb08ca69a4ed0790995ece3eb603b3b9a5a57165564f2812595"},"idea":{"url":"../voices/idea-758624ef2c959dd7.json","bytes":25388,"digest":"758624ef2c959dd7d3c29e05d2b35923164812780fc848820b0630a8a8f096cb"},"question":{"url":"../voices/question-b1e8521789383b77.json","bytes":15148,"digest":"b1e8521789383b776a5faa5b798eca3a56456bdcc550bc280a16ae93620f31ab"},"wrong":{"url":"../voices/wrong-7f4b409c03dd3381.json","bytes":15788,"digest":"7f4b409c03dd3381d34399c9a2f8fbf9cf57993e93578254270a11d5e7428744"},"honor":{"url":"../voices/honor-0d56876306ff6708.json","bytes":52908,"digest":"0d56876306ff6708e3664c8d62383f02d8d82f1b04432001a3104f620e30363e"}},"compact":{"size":1434914,"files":[{"url":"../packs/reef-compact-1e1ccf9efefc491e.json","bytes":262202,"digest":"1e1ccf9efefc491e9512cad3f88abe6f11f2b894341dd960e53001a92a8387bf"},{"url":"../packs/reef-compact-a61c926465449d17.json","bytes":262202,"digest":"a61c926465449d1728e52223e5768061b22d7056cd33535a95d08712deac157a"},{"url":"../packs/reef-compact-b385394428764bf0.json","bytes":262202,"digest":"b385394428764bf06e77e9bb8f3424e4e859ac3cd3bd01a2f92efff9fee77a83"},{"url":"../packs/reef-compact-2e6598892221d664.json","bytes":262202,"digest":"2e6598892221d6646646b31ef83a68252a0557652db16c87135a1b93b5738dd6"},{"url":"../packs/reef-compact-8eb8f7ccc0cd8eda.json","bytes":262202,"digest":"8eb8f7ccc0cd8edaa994a351b5c96aaeb5ecd36bb39b7eefa4b7a8471bbd31ea"},{"url":"../packs/reef-compact-aa2b0ae06600b9ba.json","bytes":262202,"digest":"aa2b0ae06600b9ba32df00ad8faa890c18a37a16fd54caf3b299885015f55253"},{"url":"../packs/reef-compact-03b454a7564aeba0.json","bytes":262202,"digest":"03b454a7564aeba01c45af7d8db52bf55d3c42c09a5c32f87c9615868f50c819"},{"url":"../packs/reef-compact-4494cecdccc0ee35.json","bytes":78263,"digest":"4494cecdccc0ee35695704b7fd00e45293e4f67ddaf863fb99177947156daa2b"}]},"standard":{"size":6122279,"files":[{"url":"../packs/reef-standard-6ee277fdbcb39817.json","bytes":262202,"digest":"6ee277fdbcb398177afb525ebbdede648fac302ffa367ec7860c33bf45b6adf0"},{"url":"../packs/reef-standard-4cab9fca2c297ab5.json","bytes":262202,"digest":"4cab9fca2c297ab52f4f69a71b31dbd6e83c5f0b80a449bb51da6402bbbd4e03"},{"url":"../packs/reef-standard-411ff4ca5bfabf34.json","bytes":262202,"digest":"411ff4ca5bfabf345bd1328b206407dbcb1d4dddbce578c0a244378212c0a552"},{"url":"../packs/reef-standard-a122a7ef9419aec7.json","bytes":262202,"digest":"a122a7ef9419aec73e3b015f6eb08ef574e2fb83835b51e71959bc7807f57660"},{"url":"../packs/reef-standard-945cb1cc23340ca8.json","bytes":262202,"digest":"945cb1cc23340ca84cefb1e8f320e8927879545c004f7d1a1a2b96eda16e342e"},{"url":"../packs/reef-standard-d4c474a0b45e3185.json","bytes":262202,"digest":"d4c474a0b45e318527bd29571442284b6068d956e91fbb654c10e0f84ace802f"},{"url":"../packs/reef-standard-e4a154911a9359db.json","bytes":262202,"digest":"e4a154911a9359db50fe5964be0bb5e66a6e42b217629cd9076d90f25c73e8b3"},{"url":"../packs/reef-standard-edaa4c442f16c773.json","bytes":262202,"digest":"edaa4c442f16c7734cd4001a8d81ce32ff4678dc67544b1fdca2de4b88a1b26b"},{"url":"../packs/reef-standard-4c3ad4defa1b5882.json","bytes":262202,"digest":"4c3ad4defa1b588249f993406523867351eaa5be0bc97c2675b9dcc7ab9cbb96"},{"url":"../packs/reef-standard-f0632ea3310381b1.json","bytes":262202,"digest":"f0632ea3310381b140d51fc76857a107a04078a69aff817f73ebbf4381ec8fb4"},{"url":"../packs/reef-standard-234b9de6d638d1d0.json","bytes":262202,"digest":"234b9de6d638d1d0893de4fa0be330137a95e7dc6c9f97dbee9432743522b5a2"},{"url":"../packs/reef-standard-065f1119522b6a34.json","bytes":262202,"digest":"065f1119522b6a34f093e68970eb30688967a742061e3117e09ac944f1a8d8f1"},{"url":"../packs/reef-standard-b6eb066f9615fc40.json","bytes":262202,"digest":"b6eb066f9615fc40df27e391ffc19d462cb05d9c080a7df11606213d09819af8"},{"url":"../packs/reef-standard-a895311158dffab4.json","bytes":262202,"digest":"a895311158dffab42ff005a8ed287d5942b36a3607aa2208a503b102bbaddcbf"},{"url":"../packs/reef-standard-2190e8e2e3c826b3.json","bytes":262202,"digest":"2190e8e2e3c826b315683b64235563350a5cea7b425d0521e09e0fe751df1574"},{"url":"../packs/reef-standard-5ba5df04d1cc6248.json","bytes":262202,"digest":"5ba5df04d1cc6248a9a9586f2c1fa3c05568b278288ab28fa6eaf67c8d8e5525"},{"url":"../packs/reef-standard-288fc6a02ef3bd04.json","bytes":262202,"digest":"288fc6a02ef3bd044ff34ee530ffcb3319869574f59fb39c9ca55d2279089de2"},{"url":"../packs/reef-standard-fc2be4b62988a6a1.json","bytes":262202,"digest":"fc2be4b62988a6a10cd8147c71c0b3fec978ba7358bc4849850f07a159ee0403"},{"url":"../packs/reef-standard-b1a60255856ddfbf.json","bytes":262202,"digest":"b1a60255856ddfbf52e69a96a112c176168adb832c178bc998dab46061c28252"},{"url":"../packs/reef-standard-db86c5e6485bf7fc.json","bytes":262202,"digest":"db86c5e6485bf7fcadd97600768d673ce1c9d924c1a4252c891dc53a8f01b95b"},{"url":"../packs/reef-standard-c68d40702fbe082e.json","bytes":262202,"digest":"c68d40702fbe082ec182aabe2293066e2d935a2975949ad82406d196d8fc0ca5"},{"url":"../packs/reef-standard-27e29df5e14bf715.json","bytes":262202,"digest":"27e29df5e14bf715faeb24b15106921f66a0a7d687e97feab0eca95c59fa910d"},{"url":"../packs/reef-standard-17178f656b9f9bd7.json","bytes":262202,"digest":"17178f656b9f9bd7dcd4fbdfeccc96799208402892c92d857bcc0bcc5d50a424"},{"url":"../packs/reef-standard-aefd7771b563e9f5.json","bytes":262202,"digest":"aefd7771b563e9f58cfc907b342113cc602759dc9ff56ae57e53dd7d7fec1565"},{"url":"../packs/reef-standard-a636b6b554d1f259.json","bytes":262202,"digest":"a636b6b554d1f259f0f7923ef8440dd5f1954052a397065757958f8c24576c3c"},{"url":"../packs/reef-standard-f4bed5d3b440d408.json","bytes":262202,"digest":"f4bed5d3b440d408f5e9c1e09d2ad8c6c76b89bea3bacd61c04c491cb4e09115"},{"url":"../packs/reef-standard-03b1e2d091f76e7b.json","bytes":262202,"digest":"03b1e2d091f76e7b33d794f390a8f4613ad09899d82f9dee24fd9167b985ee3a"},{"url":"../packs/reef-standard-78e3725021101d76.json","bytes":262202,"digest":"78e3725021101d7676c48362dadcf1bb5cb8c1b6ae33e84c0f977e0694aaf2c8"},{"url":"../packs/reef-standard-decf3d6eb7f16662.json","bytes":262202,"digest":"decf3d6eb7f1666270993f38491787bc0136237f4fef2f5c81e0a8c0b1ddd68c"},{"url":"../packs/reef-standard-7b7b3ab9e43fe349.json","bytes":262202,"digest":"7b7b3ab9e43fe3491d482393c141b142066b63515b887c6be2f44186ff1aa7b1"},{"url":"../packs/reef-standard-be464942d77e2149.json","bytes":262202,"digest":"be464942d77e214943f8d708276aa79d91f5b877915cca404e4b6c421f57a87d"},{"url":"../packs/reef-standard-873b30c39955fdbe.json","bytes":36624,"digest":"873b30c39955fdbea756a406061489fe7f655ffc924b48436348c1dfea1d977a"}]}},destinations=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];
+// Keep the game's coordinate space landscape even on devices with the rotation
+// lock on. The browser maps touches into the same-origin frame, including two
+// simultaneous sticks, popovers, file pickers and the WebGL projection.
+;(()=>{
+ const host=window===window.top
+ if(!host||!window.WebGL2RenderingContext)return
+ const landing=document.getElementById('port')
+ const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<630
+ if(!landing&&!isPhone())return
+ let panel,frame,wait,entry,loading,locked=false,landscape=true
+ const full=()=>document.fullscreenElement||document.webkitFullscreenElement
+ function unlock(){
+  if(!locked)return
+  try{screen.orientation.unlock()}catch{}
+  locked=false
+ }
+ async function maximize(){
+  if(!panel)return
+  const page=document.documentElement
+  try{
+   if(!full()){
+    if(page.requestFullscreen)await page.requestFullscreen({navigationUI:'hide'})
+    else if(page.webkitRequestFullscreen)page.webkitRequestFullscreen()
+   }
+   if(panel&&landscape&&screen.orientation?.lock){
+    await screen.orientation.lock('landscape')
+    locked=true
+    if(!panel||!landscape)unlock()
+   }
+  }catch{} // Some browsers allow fullscreen but do not implement orientation.lock.
+ }
+ function minimize(){
+  unlock()
+  try{if(full())(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{})}catch{}
+ }
+ function fitFrame(){
+  if(!frame)return
+  const w=panel.clientWidth,h=panel.clientHeight
+  const turned=landscape&&w<h
+  frame.style.width=(turned?h:w)+'px'
+  frame.style.height=(turned?w:h)+'px'
+  frame.style.transform='translate(-50%,-50%)'+(turned?' rotate(90deg)':'')
+  panel.dataset.turned=String(turned)
+  const doc=frame.contentDocument
+  if(doc?.documentElement){
+   const pad=getComputedStyle(panel)
+   const edges=['Top','Right','Bottom','Left']
+   edges.forEach((side,i)=>{
+    const edge=edges[(i+(turned?1:0))%4]
+    doc.documentElement.style.setProperty('--sea-'+side.toLowerCase(),pad['padding'+edge])
+   })
+  }
+ }
+ const origTitle=document.title
+ function close(){
+  if(!panel)return
+  minimize()
+  clearTimeout(wait)
+  panel.remove()
+  frame=panel=loading=null
+  document.title=origTitle
+  document.documentElement.classList.remove('sea-wide')
+  if(landing){landing.inert=false;document.getElementById('enter').focus({preventScroll:true})}
+ }
+ function back(){
+  if(landing)history.back()
+  else{
+   minimize()
+   const target=new URL('../',entry)
+   target.search=entry.search
+   location.replace(target.href)
+  }
+ }
+ function updateRetry(){
+  entry.searchParams.set('mode','compact')
+  history.replaceState(history.state,'',entry.href)
+ }
+ function mount(url,gesture){
+  if(panel)return
+  entry=new URL(url,location.href)
+  landscape=true
+  document.documentElement.classList.add('sea-wide')
+  document.title='比奇堡 · 海底漫游'
+  if(landing)landing.inert=true
+  panel=document.createElement('div')
+  panel.id='seaHandset'
+  panel.style.cssText='position:fixed;inset:0;z-index:10000;background:#063c61;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:none;color:#fff6b1;display:grid;place-items:center'
+  loading=document.createElement('div')
+  loading.style.cssText='text-align:center;font:700 16px/2 system-ui'
+  loading.innerHTML='<div role="status">请横握手机，正在前往比奇堡…</div><button type="button" style="color:white;padding:12px">← 返回选景</button>'
+  loading.querySelector('button').onclick=back
+  panel.append(loading)
+  document.body.append(panel)
+  if(gesture)maximize()
+  frame=document.createElement('iframe')
+  frame.title='比奇堡 · 横屏漫游'
+  frame.id='seaViewport'
+  frame.allow='fullscreen'
+  frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
+  const target=new URL(entry)
+  target.searchParams.set('screen','inside')
+  frame.src=target.href
+  wait=setTimeout(()=>{if(loading)loading.firstElementChild.textContent='连接有些慢，可以返回选景再试。'},16000)
+  panel.append(frame)
+  fitFrame()
+ }
+ window.seaHandset={
+  ready(child){
+   if(!frame||frame.contentWindow!==child)return
+   clearTimeout(wait)
+   loading.hidden=true
+   frame.style.opacity='1'
+   frame.style.pointerEvents='auto'
+   fitFrame()
+  },
+  back,updateRetry,
+  get enabled(){return !!panel},
+  get landscape(){return landscape},
+  get canFull(){return Boolean(document.fullscreenEnabled||document.webkitFullscreenEnabled)},
+  fullscreen(){if(full())minimize();else maximize()},
+  rotate(){
+   landscape=!landscape
+   if(landscape)maximize()
+   else minimize()
+   fitFrame()
+  }
+ }
+ addEventListener('resize',fitFrame)
+ window.visualViewport?.addEventListener('resize',fitFrame)
+ document.addEventListener('fullscreenchange',()=>{if(!full())unlock();fitFrame()})
+ addEventListener('pageshow',fitFrame)
+ if(!landing){mount(location.href,false);return}
+ document.getElementById('enter').addEventListener('click',e=>{
+  if(!isPhone()||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
+  const target=e.currentTarget.href
+  e.preventDefault()
+  history.pushState({handset:true},'',target)
+  mount(target,true)
+ })
+ addEventListener('popstate',e=>{if(e.state?.handset)mount(location.href,false);else close()})
+})()
+;
+var CoastInflate=(()=>{var V=Object.defineProperty;var yr=Object.getOwnPropertyDescriptor;var wr=Object.getOwnPropertyNames;var mr=Object.prototype.hasOwnProperty;var xr=(r,n)=>{for(var t in n)V(r,t,{get:n[t],enumerable:!0})},zr=(r,n,t,a)=>{if(n&&typeof n=="object"||typeof n=="function")for(let e of wr(n))!mr.call(r,e)&&e!==t&&V(r,e,{get:()=>n[e],enumerable:!(a=yr(n,e))||a.enumerable});return r};var Ar=r=>zr(V({},"__esModule",{value:!0}),r);var Lr={};xr(Lr,{decode:()=>ur});var h=Uint8Array,S=Uint16Array,Mr=Int32Array,er=new h([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ir=new h([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Sr=new h([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ar=function(r,n){for(var t=new S(31),a=0;a<31;++a)t[a]=n+=1<<r[a-1];for(var e=new Mr(t[30]),a=1;a<30;++a)for(var c=t[a];c<t[a+1];++c)e[c]=c-t[a]<<5|a;return{b:t,r:e}},or=ar(er,2),sr=or.b,Ur=or.r;sr[28]=258,Ur[258]=28;var fr=ar(ir,0),Fr=fr.b,$r=fr.r,j=new S(32768);for(o=0;o<32768;++o)g=(o&43690)>>1|(o&21845)<<1,g=(g&52428)>>2|(g&13107)<<2,g=(g&61680)>>4|(g&3855)<<4,j[o]=((g&65280)>>8|(g&255)<<8)>>1;var g,o,I=(function(r,n,t){for(var a=r.length,e=0,c=new S(n);e<a;++e)r[e]&&++c[r[e]-1];var y=new S(n);for(e=1;e<n;++e)y[e]=y[e-1]+c[e-1]<<1;var p;if(t){p=new S(1<<n);var z=15-n;for(e=0;e<a;++e)if(r[e])for(var U=e<<4|r[e],w=n-r[e],i=y[r[e]-1]++<<w,s=i|(1<<w)-1;i<=s;++i)p[j[i]>>z]=U}else for(p=new S(a),e=0;e<a;++e)r[e]&&(p[e]=j[y[r[e]-1]++]>>15-r[e]);return p}),B=new h(288);for(o=0;o<144;++o)B[o]=8;var o;for(o=144;o<256;++o)B[o]=9;var o;for(o=256;o<280;++o)B[o]=7;var o;for(o=280;o<288;++o)B[o]=8;var o,hr=new h(32);for(o=0;o<32;++o)hr[o]=5;var o;var Dr=I(B,9,1);var Tr=I(hr,5,1),W=function(r){for(var n=r[0],t=1;t<r.length;++t)r[t]>n&&(n=r[t]);return n},u=function(r,n,t){var a=n/8|0;return(r[a]|r[a+1]<<8)>>(n&7)&t},Y=function(r,n){var t=n/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(n&7)},Cr=function(r){return(r+7)/8|0},Ir=function(r,n,t){return(n==null||n<0)&&(n=0),(t==null||t>r.length)&&(t=r.length),new h(r.subarray(n,t))};var Br=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],l=function(r,n,t){var a=new Error(n||Br[r]);if(a.code=r,Error.captureStackTrace&&Error.captureStackTrace(a,l),!t)throw a;return a},Zr=function(r,n,t,a){var e=r.length,c=a?a.length:0;if(!e||n.f&&!n.l)return t||new h(0);var y=!t,p=y||n.i!=2,z=n.i;y&&(t=new h(e*3));var U=function(rr){var nr=t.length;if(rr>nr){var tr=new h(Math.max(nr*2,rr));tr.set(t),t=tr}},w=n.f||0,i=n.p||0,s=n.b||0,x=n.l,Z=n.d,F=n.m,D=n.n,G=e*8;do{if(!x){w=u(r,i,1);var O=u(r,i+1,3);if(i+=3,O)if(O==1)x=Dr,Z=Tr,F=9,D=5;else if(O==2){var P=u(r,i,31)+257,J=u(r,i+10,15)+4,K=P+u(r,i+5,31)+1;i+=14;for(var T=new h(K),$=new h(19),f=0;f<J;++f)$[Sr[f]]=u(r,i+f*3,7);i+=J*3;for(var Q=W($),lr=(1<<Q)-1,vr=I($,Q,1),f=0;f<K;){var X=vr[u(r,i,lr)];i+=X&15;var v=X>>4;if(v<16)T[f++]=v;else{var A=0,E=0;for(v==16?(E=3+u(r,i,3),i+=2,A=T[f-1]):v==17?(E=3+u(r,i,7),i+=3):v==18&&(E=11+u(r,i,127),i+=7);E--;)T[f++]=A}}var k=T.subarray(0,P),m=T.subarray(P);F=W(k),D=W(m),x=I(k,F,1),Z=I(m,D,1)}else l(1);else{var v=Cr(i)+4,q=r[v-4]|r[v-3]<<8,L=v+q;if(L>e){z&&l(0);break}p&&U(s+q),t.set(r.subarray(v,L),s),n.b=s+=q,n.p=i=L*8,n.f=w;continue}if(i>G){z&&l(0);break}}p&&U(s+131072);for(var cr=(1<<F)-1,pr=(1<<D)-1,H=i;;H=i){var A=x[Y(r,i)&cr],M=A>>4;if(i+=A&15,i>G){z&&l(0);break}if(A||l(2),M<256)t[s++]=M;else if(M==256){H=i,x=null;break}else{var d=M-254;if(M>264){var f=M-257,C=er[f];d=u(r,i,(1<<C)-1)+sr[f],i+=C}var N=Z[Y(r,i)&pr],R=N>>4;N||l(3),i+=N&15;var m=Fr[R];if(R>3){var C=ir[R];m+=Y(r,i)&(1<<C)-1,i+=C}if(i>G){z&&l(0);break}p&&U(s+131072);var b=s+d;if(s<m){var _=c-m,gr=Math.min(m,b);for(_+s<0&&l(3);s<gr;++s)t[s]=a[_+s]}for(;s<b;++s)t[s]=t[s-m]}}n.l=x,n.p=H,n.b=s,n.f=w,x&&(w=1,n.m=F,n.d=Z,n.n=D)}while(!w);return s!=t.length&&y?Ir(t,0,s):t.subarray(0,s)};var Er=new h(0);var Gr=function(r,n){return((r[0]&15)!=8||r[0]>>4>7||(r[0]<<8|r[1])%31)&&l(6,"invalid zlib data"),(r[1]>>5&1)==+!n&&l(6,"invalid zlib data: "+(r[1]&32?"need":"unexpected")+" dictionary"),(r[1]>>3&4)+2};function ur(r,n){return Zr(r.subarray(Gr(r,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}var Or=typeof TextDecoder<"u"&&new TextDecoder,qr=0;try{Or.decode(Er,{stream:!0}),qr=1}catch{}return Ar(Lr);})();
+;
 (()=>{
+ if(window.seaHandset?.enabled)return
+ const deck=window.frameElement?.id==='seaViewport'?parent.seaHandset:null
+ deck?.ready(window)
  const pick=id=>document.getElementById(id)
  const params=new URLSearchParams(location.search)
  const dest=destinations.find(d=>d.id===params.get('place'))||destinations[0]
@@ -666,9 +955,15 @@ const assets={"world":{"url":"../town-12211e15f769.js","bytes":2425824},"people"
  const back='../?place='+dest.id+(mode==='standard'||mode==='compact'?'&mode='+mode:'')
  pick('returnView').href=pick('toPort').href=back
  pick('compactRetry').href='?place='+dest.id+'&mode=compact'
+ if(deck)pick('compactRetry').onclick=e=>{
+  e.preventDefault()
+  deck.updateRetry()
+  location.replace(pick('compactRetry').href+'&screen=inside')
+ }
  // Avoid stacking full WebGL sessions when repeatedly changing starting points.
  for(const anchor of [pick('returnView'),pick('toPort')])anchor.addEventListener('click',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+  if(deck){e.preventDefault();deck.back();return}
   if(document.referrer&&history.length>1){
    const from=new URL(document.referrer)
    if(from.origin===location.origin&&from.pathname===new URL(anchor.href).pathname){
@@ -696,14 +991,14 @@ const assets={"world":{"url":"../town-12211e15f769.js","bytes":2425824},"people"
   pick('failMenu').hidden=unsupported
   title.textContent=lost?'3D 画面已暂停':unsupported?'当前设备无法开启 3D':'这次没能抵达'+dest.title
   note.textContent=unsupported?'可以返回选景，直接滑动浏览六处实景。想自由行走，请换用支持 WebGL 2 的浏览器。':
-   lost?'显卡连接已中断。可以用轻量画质重新进入，或回到街景继续看。':'请检查网络后重试。也可返回街景，翻看沿途风光。'
+   lost?'显卡连接已中断。可以用轻量画质重新进入，或回到街景继续看。':'网络不稳定，可重试轻量版。浏览器会尽量复用已下载的场景。'
   pick('returnView').focus({preventScroll:true})
  }
  function paint(n){
   bar.value=n
   splash.querySelector('output').textContent=n+'%'
  }
- const trip=window.__trip={dest,compact,failed:false,started:false,fail,ready(){
+ const trip=window.__trip={dest,compact,deck,clips:assets.clips,failed:false,started:false,fail,ready(){
   clearTimeout(timeout)
   paint(100);title.textContent='已抵达'+dest.title
   trip.started=true
@@ -727,13 +1022,68 @@ const assets={"world":{"url":"../town-12211e15f769.js","bytes":2425824},"people"
  pick('loadKicker').textContent='比奇堡　/　'+(compact?'轻量画质':'高清画质')
  title.textContent='正在前往'+dest.title
  const surface=compact?assets.compact:assets.standard
- const bytes=surface.bytes+assets.people.bytes
- let loaded=0
- function update(delta){
-  loaded+=delta;heartbeat()
-  paint(Math.floor(loaded/bytes*86))
-  note.textContent='居民和街景　'+(loaded/1000000).toFixed(1)+' / '+(bytes/1000000).toFixed(1)+' MB'
+ const packs=[assets.world,compact?assets.smallPeople:assets.people,surface]
+ const rawSize=packs.reduce((sum,group)=>sum+group.size,0)
+ const jobs=[]
+ let steps=0,fromCache=0,retries=0,next=0
+ const report=()=>{
+  paint(Math.floor(steps/jobs.length*86))
+  note.textContent='场景资源　'+steps+' / '+jobs.length+(fromCache?'　已复用 '+fromCache+' 份':'')+(retries?'　重试中':'')
  }
+ const pathname=location.pathname.replace(/\/walk\/(?:index\.html)?$/,'/')
+ const cacheName='lllidan-coast-1-'+pathname
+ // Optional persistent, same-origin caching. The game must also work in private
+ // mode and storage-restricted browsers without registering a service worker.
+ const cache=(async()=>{try{return await window.caches?.open(cacheName)}catch{return null}})()
+ async function readChecked(file,res){
+  if(!res?.ok)throw Error('Unavailable file')
+  const bytes=await res.arrayBuffer()
+  if(bytes.byteLength!==file.bytes)throw Error('Short file')
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  const hex=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')
+  if(hex!==file.digest)throw Error('Damaged file')
+  return bytes
+ }
+ async function getFile(file,isPart=false){
+  const store=await cache
+  const src=new URL(file.url,location.href)
+  if(src.origin!==location.origin)throw Error('Nonlocal file')
+  if(store){
+   try{
+    const match=await store.match(src.href)
+    if(match){
+     const data=await readChecked(file,match)
+     if(isPart)fromCache++
+     return data
+    }
+   }catch{} // A bad cache entry is replaced by the verified download below.
+  }
+  for(let trial=0;;trial++){
+   if(controller.signal.aborted)throw Error('Cancelled')
+   const ctrl=new AbortController()
+   const cancel=()=>ctrl.abort()
+   controller.signal.addEventListener('abort',cancel,{once:true})
+   const timer=setTimeout(cancel,isPart?54000:14000)
+   if(trial&&isPart){retries++;report()}
+   try{
+    const res=await fetch(src,{signal:ctrl.signal,cache:trial?'reload':'default',redirect:'error'})
+    const data=await readChecked(file,res)
+    if(store)try{await store.put(src.href,new Response(data))}catch{}
+    return data
+   }catch(err){
+    if(controller.signal.aborted||trial>=(isPart?2:1))throw err
+    await new Promise(r=>setTimeout(r,400*(trial+1)))
+   }finally{
+    if(trial&&isPart)retries--
+    clearTimeout(timer)
+    controller.signal.removeEventListener('abort',cancel)
+    if(isPart&&!trip.failed)heartbeat()
+   }
+  }
+ }
+ // Dialogue travels through the same verified packet format. Reconstruct
+ // the supplied recording in memory only when the listener requests it.
+ trip.getFile=async file=>unpack(new Uint8Array(await getFile(file)))
  function unpack(bytes){
   const pack=JSON.parse(new TextDecoder().decode(bytes))
   if(pack.format!=='coast-v1'||!(pack.size>0&&pack.size<=bytes.byteLength))throw Error('Bad asset header')
@@ -746,39 +1096,44 @@ const assets={"world":{"url":"../town-12211e15f769.js","bytes":2425824},"people"
   if(offset!==pack.size)throw Error('Bad asset size')
   return dest.buffer
  }
- async function grab(file){
-  const res=await fetch(file.url,{signal:controller.signal})
-  if(!res.ok)throw Error('Asset HTTP '+res.status)
-  if(!res.body?.getReader){
-   const buf=await res.arrayBuffer()
-   if(buf.byteLength!==file.bytes)throw Error('Incomplete asset')
-   update(buf.byteLength);return unpack(buf)
-  }
-  const r=res.body.getReader()
-  const buf=new Uint8Array(file.bytes)
+ function plan(pack){
+  const out=new Uint8Array(pack.size)
   let offset=0
-  while(true){
-   const {done,value}=await r.read()
-   if(done)break
-   buf.set(value,offset);offset+=value.length
-   update(value.length)
+  for(const file of pack.files){
+   const start=offset
+   offset+=Math.min(196608,pack.size-offset)
+   jobs.push(async()=>{
+    const wire=await getFile(file,true)
+    if(controller.signal.aborted)return
+    const part=unpack(new Uint8Array(wire))
+    if(part.byteLength!==Math.min(196608,pack.size-start))throw Error('Bad block')
+    out.set(new Uint8Array(part),start)
+    steps++;heartbeat();report()
+   })
   }
-  if(offset!==file.bytes)throw Error('Interrupted asset')
-  return unpack(buf)
+  if(offset!==pack.size)throw Error('Missing data')
+  return out.buffer
  }
- const pre=document.createElement('link')
- pre.rel='preload';pre.as='script';pre.href=assets.world.url;document.head.append(pre)
- update(0)
- Promise.all([grab(assets.people),grab(surface)]).then(([cast,paintData])=>{
+ async function worker(){
+  while(next<jobs.length&&!trip.failed)await jobs[next++]()
+ }
+ const [source,cast,paintData]=packs.map(plan)
+ heartbeat();report()
+ const parallel=navigator.connection?.saveData?3:5
+ Promise.all(Array.from({length:parallel},worker)).then(()=>{
   if(trip.failed)return
   trip.cast=cast;trip.paint=paintData
+  trip.stats={steps,fromCache,rawSize}
   title.textContent='正在铺开'+dest.title
   note.textContent=matchMedia('(pointer:coarse)').matches?'左手推摇杆，右手拖动看四周。':'用 WASD 移动，点击空白处环视。'
   paint(92);heartbeat()
   const script=document.createElement('script')
-  script.src=assets.world.url
-  script.onerror=()=>fail('network')
-  script.onload=()=>{if(!trip.failed&&!trip.started)paint(98)}
+  // All parts (including this executable) have been checked against their
+  // build-time SHA-256 values before assembly. No remote code is used.
+  const src=URL.createObjectURL(new Blob([CoastInflate.decode(new Uint8Array(source))],{type:'text/javascript'}))
+  script.src=src
+  script.onerror=()=>{URL.revokeObjectURL(src);fail('network')}
+  script.onload=()=>{URL.revokeObjectURL(src);if(!trip.failed&&!trip.started)paint(98)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!trip.failed)document.body.append(script)}))
  }).catch(fail)
 })()

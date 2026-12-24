@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#072e4d">
+  <base href="/bikini-bottom/">
   <title>比奇堡 · 海底漫游 | lllidan</title>
   <meta name="description" content="从海螺街出发，去蟹堡王吃午饭，到水母田散步。六处街景任选起点，在电脑或手机上自由探索 3D 比奇堡。">
   <link rel="canonical" href="https://lllidan.cc/bikini-bottom/">
@@ -47,14 +48,15 @@
   <div class="heading"><h2 id="how">漫游指南</h2><button class="close" aria-label="关闭指南">×</button></div>
   <p>左右滑动或点下方的街景，选好出发点，再点「进入 3D 漫游」。</p>
   <dl>
-   <dt>手机</dt><dd>左手推摇杆，推到底加速。右手拖动画面环视，点向上箭头跳跃。</dd>
+   <dt>手机</dt><dd>横握手机，左手推摇杆，右手拖动画面。摇杆推满加速，点向上箭头跳跃。</dd>
    <dt>电脑</dt><dd>用 WASD 移动，Shift 加速，空格跳跃。点空白处环视，按 Esc 释放鼠标。</dd>
+   <dt>声音</dt><dd>点「居民」找邻居聊天，听国语原声。点音符可试听或打开网易云歌单。</dd>
    <dt>探索</dt><dd>靠近居民或大门，点提示或按 E 互动。点地图换地点，太阳切昼夜，相机保存照片。</dd>
   </dl>
   <fieldset><legend>3D 画质</legend>
    <div id="options"><label><input type="radio" name="quality" value="auto" checked><span>自动</span></label><label><input type="radio" name="quality" value="compact"><span>轻量</span></label><label><input type="radio" name="quality" value="standard"><span>高清</span></label></div>
   </fieldset>
-  <p class="small">手机建议选轻量。首次进入的文件大小约为 11 MB（轻量）或 17 MB（高清），支持压缩时流量更小。没有 WebGL 2 也能看街景。</p>
+  <p class="small">移动网络建议选轻量。场景会分段下载，信号不好时可重试。没有 WebGL 2 也能看街景。</p>
   <button class="done">选好了</button>
   <p class="credit">lllidan · 非官方同人作品</p>
  </form>
@@ -62,5 +64,147 @@
 <noscript><style>#tips,.turn,#dock{display:none!important}</style><nav class="still" aria-label="浏览实景图片"><a href="views/street.webp">海螺街</a><a href="views/pineapple.webp">菠萝屋</a><a href="views/diner.webp">蟹堡王</a><a href="views/fields.webp">水母田</a><a href="views/tree.webp">珊迪树屋</a><a href="views/night.webp">海螺街夜景</a></nav></noscript>
 <script>const places=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];</script>
 <script src="arrival.js"></script>
+<script>// Keep the game's coordinate space landscape even on devices with the rotation
+// lock on. The browser maps touches into the same-origin frame, including two
+// simultaneous sticks, popovers, file pickers and the WebGL projection.
+;(()=>{
+ const host=window===window.top
+ if(!host||!window.WebGL2RenderingContext)return
+ const landing=document.getElementById('port')
+ const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<630
+ if(!landing&&!isPhone())return
+ let panel,frame,wait,entry,loading,locked=false,landscape=true
+ const full=()=>document.fullscreenElement||document.webkitFullscreenElement
+ function unlock(){
+  if(!locked)return
+  try{screen.orientation.unlock()}catch{}
+  locked=false
+ }
+ async function maximize(){
+  if(!panel)return
+  const page=document.documentElement
+  try{
+   if(!full()){
+    if(page.requestFullscreen)await page.requestFullscreen({navigationUI:'hide'})
+    else if(page.webkitRequestFullscreen)page.webkitRequestFullscreen()
+   }
+   if(panel&&landscape&&screen.orientation?.lock){
+    await screen.orientation.lock('landscape')
+    locked=true
+    if(!panel||!landscape)unlock()
+   }
+  }catch{} // Some browsers allow fullscreen but do not implement orientation.lock.
+ }
+ function minimize(){
+  unlock()
+  try{if(full())(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{})}catch{}
+ }
+ function fitFrame(){
+  if(!frame)return
+  const w=panel.clientWidth,h=panel.clientHeight
+  const turned=landscape&&w<h
+  frame.style.width=(turned?h:w)+'px'
+  frame.style.height=(turned?w:h)+'px'
+  frame.style.transform='translate(-50%,-50%)'+(turned?' rotate(90deg)':'')
+  panel.dataset.turned=String(turned)
+  const doc=frame.contentDocument
+  if(doc?.documentElement){
+   const pad=getComputedStyle(panel)
+   const edges=['Top','Right','Bottom','Left']
+   edges.forEach((side,i)=>{
+    const edge=edges[(i+(turned?1:0))%4]
+    doc.documentElement.style.setProperty('--sea-'+side.toLowerCase(),pad['padding'+edge])
+   })
+  }
+ }
+ const origTitle=document.title
+ function close(){
+  if(!panel)return
+  minimize()
+  clearTimeout(wait)
+  panel.remove()
+  frame=panel=loading=null
+  document.title=origTitle
+  document.documentElement.classList.remove('sea-wide')
+  if(landing){landing.inert=false;document.getElementById('enter').focus({preventScroll:true})}
+ }
+ function back(){
+  if(landing)history.back()
+  else{
+   minimize()
+   const target=new URL('../',entry)
+   target.search=entry.search
+   location.replace(target.href)
+  }
+ }
+ function updateRetry(){
+  entry.searchParams.set('mode','compact')
+  history.replaceState(history.state,'',entry.href)
+ }
+ function mount(url,gesture){
+  if(panel)return
+  entry=new URL(url,location.href)
+  landscape=true
+  document.documentElement.classList.add('sea-wide')
+  document.title='比奇堡 · 海底漫游'
+  if(landing)landing.inert=true
+  panel=document.createElement('div')
+  panel.id='seaHandset'
+  panel.style.cssText='position:fixed;inset:0;z-index:10000;background:#063c61;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:none;color:#fff6b1;display:grid;place-items:center'
+  loading=document.createElement('div')
+  loading.style.cssText='text-align:center;font:700 16px/2 system-ui'
+  loading.innerHTML='<div role="status">请横握手机，正在前往比奇堡…</div><button type="button" style="color:white;padding:12px">← 返回选景</button>'
+  loading.querySelector('button').onclick=back
+  panel.append(loading)
+  document.body.append(panel)
+  if(gesture)maximize()
+  frame=document.createElement('iframe')
+  frame.title='比奇堡 · 横屏漫游'
+  frame.id='seaViewport'
+  frame.allow='fullscreen'
+  frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
+  const target=new URL(entry)
+  target.searchParams.set('screen','inside')
+  frame.src=target.href
+  wait=setTimeout(()=>{if(loading)loading.firstElementChild.textContent='连接有些慢，可以返回选景再试。'},16000)
+  panel.append(frame)
+  fitFrame()
+ }
+ window.seaHandset={
+  ready(child){
+   if(!frame||frame.contentWindow!==child)return
+   clearTimeout(wait)
+   loading.hidden=true
+   frame.style.opacity='1'
+   frame.style.pointerEvents='auto'
+   fitFrame()
+  },
+  back,updateRetry,
+  get enabled(){return !!panel},
+  get landscape(){return landscape},
+  get canFull(){return Boolean(document.fullscreenEnabled||document.webkitFullscreenEnabled)},
+  fullscreen(){if(full())minimize();else maximize()},
+  rotate(){
+   landscape=!landscape
+   if(landscape)maximize()
+   else minimize()
+   fitFrame()
+  }
+ }
+ addEventListener('resize',fitFrame)
+ window.visualViewport?.addEventListener('resize',fitFrame)
+ document.addEventListener('fullscreenchange',()=>{if(!full())unlock();fitFrame()})
+ addEventListener('pageshow',fitFrame)
+ if(!landing){mount(location.href,false);return}
+ document.getElementById('enter').addEventListener('click',e=>{
+  if(!isPhone()||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
+  const target=e.currentTarget.href
+  e.preventDefault()
+  history.pushState({handset:true},'',target)
+  mount(target,true)
+ })
+ addEventListener('popstate',e=>{if(e.state?.handset)mount(location.href,false);else close()})
+})()
+</script>
 </body>
 </html>
