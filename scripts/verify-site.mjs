@@ -146,11 +146,22 @@ try {
   })
   await coast.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }))
   await coast.goto(origin + '/')
-  const entrance = coast.getByRole('link', { name: '漫游比奇堡' })
+  const entrance = coast.getByRole('link', { name: '进入比奇堡' })
   assert.equal(await entrance.evaluate(a => a.getBoundingClientRect().bottom <= innerHeight), true)
   await entrance.tap()
   await coast.locator('#line button').first().waitFor()
   assert.equal(await coast.locator('#line button').count(), 6)
+  assert.equal(await coast.locator('#manage').textContent(), '模拟经营')
+  assert.equal(await coast.locator('#enter').textContent(), '自由漫游')
+  assert.equal(await coast.locator('#manage').getAttribute('href'), './manage/')
+  await coast.locator('#manage').tap()
+  await coast.getByRole('heading', { name: '当前设备无法开启 3D' }).waitFor()
+  const management = await coast.evaluate(() => shifts)
+  assert.deepEqual(Object.keys(management.dialogues).sort(), ['core', 'exam', 'farm', 'leash', 'moon'])
+  assert.equal(await coast.evaluate(() => window.coastScore.status().active), false)
+  await coast.locator('#loading [data-web="back"]').tap()
+  await coast.locator('#line button').first().waitFor()
+  assert.deepEqual(bundles, [])
   await coast.locator('#previewScore').tap()
   await coast.locator('#playlistPanel[open]').waitFor()
   const listUrl = await coast.locator('#playlistLink').getAttribute('href')
@@ -188,6 +199,11 @@ try {
   for (const key of ['compact', 'standard', 'world', 'people', 'smallPeople']) {
     assert.ok(coastAssets[key].files.length > 1)
     manifest.push(...coastAssets[key].files)
+  }
+  for (const key of ['people', 'smallPeople']) assert.deepEqual(management[key], coastAssets[key])
+  for (const group of [management.restaurant, management.lane, management.house, management.town, ...Object.values(management.dialogues)]) {
+    assert.ok(group.size > 0 && group.files.length > 1)
+    manifest.push(...group.files)
   }
   // Both device profiles reuse the same mesh files. Check every published
   // part once, including audio that is never requested on the fallback page.

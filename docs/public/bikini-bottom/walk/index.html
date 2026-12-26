@@ -499,6 +499,48 @@ body.talking main{display:none}
  #metroDock{padding:6px 12px 10px}#metroHint{font-size:12px}#metroName{font-size:14px}
  #metroGo{height:36px;padding:0 10px;font-size:14px}#metroKey{padding:2px 7px;font-size:12px}
 }
+/* Leave the dining plates and the little sand television and the upstairs paper unobscured. */
+@media (orientation:landscape) and (min-aspect-ratio:7/5){
+ :is(.breakfastView,.readingView) #act{left:auto;right:max(18px,env(safe-area-inset-right));bottom:calc(21dvh + env(safe-area-inset-bottom));transform:none}
+ :is(.breakfastView,.readingView) #act:hover{transform:translateY(-2px)}
+}
+@media (orientation:landscape) and (min-aspect-ratio:7/5) and (min-height:551px){
+ .breakfastView #toast{top:max(calc(122px + env(safe-area-inset-top)),19dvh);left:max(20px,env(safe-area-inset-left));max-width:min(24vw,318px);transform:none;padding:9px 14px;border-radius:15px;text-align:left;line-height:1.45}
+}
+@media (orientation:landscape) and (min-aspect-ratio:7/5) and (max-height:550px){
+ :is(.breakfastView,.readingView) #act{top:39dvh;bottom:auto;right:max(10px,env(safe-area-inset-right));height:38px;font-size:13px;padding:0 9px}
+ :is(.breakfastView,.readingView) #toast{top:max(100px,32dvh);left:max(12px,env(safe-area-inset-left));transform:none;max-width:27vw;padding:6px 9px;line-height:1.38;font-size:12px;border-radius:12px;text-align:left}
+}
+@media (orientation:landscape) and (min-aspect-ratio:7/5){
+ .readingView #wayfinder{display:none}
+ .readingView #toast{left:max(10px,env(safe-area-inset-left));top:24dvh;max-width:19vw;transform:none;padding:7px 9px;border-radius:12px;text-align:left}
+}
+@media (orientation:landscape) and (min-aspect-ratio:7/5) and (max-height:410px){
+ .readingView #toast{padding:6px 8px;max-width:20vw;line-height:1.3}
+ .readingView #frameHint{left:53px;bottom:calc(max(91px,35dvh - 14px) + env(safe-area-inset-bottom))}
+ .readingView #act{right:max(6px,env(safe-area-inset-right));font-size:12px;padding:0 8px}
+}
+/* Keep both practice cards and all 22 white-key labels accessible. */
+@media (orientation:landscape) and (max-height:550px){
+ .pianoView header{top:max(8px,env(safe-area-inset-top))}
+ .pianoView #shortcut{position:static;gap:6px}
+ .pianoView #shortcut button{height:36px;padding:0 10px}
+ .pianoView #home{transform:scale(.86) rotate(-5deg);transform-origin:top left}
+ .pianoView #wayfinder{display:none}
+ .pianoView #act{bottom:max(17dvh,calc(66px + env(safe-area-inset-bottom)));height:34px;font-size:13px}
+ .pianoView #frameHint{left:0;bottom:95px;min-width:42px;height:42px;padding:0}
+ .pianoView #frameHint span,.pianoView #frameHint kbd{display:none}
+ .pianoView #jumpBtn{width:43px;height:43px;bottom:82px}
+ .pianoView #toast{top:max(52px,16dvh);max-width:min(32vw,52dvh);line-height:1.27;padding:5px 7px;font-size:12px;border-radius:12px}
+}
+@media (orientation:landscape) and (max-width:560px){
+ .pianoView #mapBtn span{display:none}
+ .pianoView #mapBtn{width:38px;padding:0}
+ .pianoView #home b{font-size:24px}
+ .pianoView #actions,.pianoView #shortcut{gap:4px}
+ .pianoView #shortcut button{padding:0 7px}
+ .pianoView #exit{bottom:0}
+}
 #toPort{display:inline-flex;justify-content:center;align-items:center;background:var(--cream);border:var(--border);color:var(--navy);box-shadow:0 4px var(--navy)}
 #toPort svg{width:51%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3}
 #toPort:focus-visible{outline:3px solid white;outline-offset:4px}
@@ -875,7 +917,7 @@ main>footer{bottom:max(var(--sea-bottom,0px),env(safe-area-inset-bottom),17px)}
 </section>
 
 <script>
-const assets={"world":{"size":1159010,"files":[{"url":"../packs/town-0fe8b69242e84888.json","bytes":262202,"digest":"0fe8b69242e8488828ab1150375b6f5d4fd237c77f2db6e66c679c11e43772c4"},{"url":"../packs/town-c28f5a29fc189068.json","bytes":262202,"digest":"c28f5a29fc189068e8c3c8cfc93b6591bbf41ca61442c1a57b9009ea997b1fb8"},{"url":"../packs/town-0fb6e231391bf212.json","bytes":262202,"digest":"0fb6e231391bf212a9a5d3f1f4134c994b8a74eacad4745f7865092240f6fe27"},{"url":"../packs/town-576ac8925fd19207.json","bytes":262202,"digest":"576ac8925fd1920711ef110b97da20bca641da6c7baa06832dda7814eedd7ebf"},{"url":"../packs/town-608a4c9e583319b2.json","bytes":262202,"digest":"608a4c9e583319b243f6ecc90a7881fa0c481b311330ac1dbe22ce2d4b1fb877"},{"url":"../packs/town-f1ad5dd9ff120168.json","bytes":234686,"digest":"f1ad5dd9ff120168b75d9b71cd9d9c0313f8f90e6a33e9c416de0c3b978383f0"}]},"people":{"size":4848265,"files":[{"url":"../packs/people-84f3df3ffca53561.json","bytes":262202,"digest":"84f3df3ffca5356188782b552b49141959ed583e58a7f77e129312ab95dac8e4"},{"url":"../packs/people-3f579932be24f25c.json","bytes":262202,"digest":"3f579932be24f25c3d35758bcd3a6d3b651de50625fc0e7ba1cdb8c3b690497a"},{"url":"../packs/people-ad7411c5aba361d6.json","bytes":262202,"digest":"ad7411c5aba361d6b13ba569dc00fc96ce3dbfcd162153ec3ae4a5801405e499"},{"url":"../packs/people-1769af3774ec38f6.json","bytes":262202,"digest":"1769af3774ec38f6d8e37a14f24a297c0e090e94fad3bb4e1c653157fefb86c3"},{"url":"../packs/people-29b83d2a03469f54.json","bytes":262202,"digest":"29b83d2a03469f542865f1125798f49428f32dc5b2f08d182db2e7819a0af29f"},{"url":"../packs/people-61e41c7027df3bb1.json","bytes":262202,"digest":"61e41c7027df3bb1a7db62cafa45e6d27b1026e42655b85ff8a79cbdb0f1305b"},{"url":"../packs/people-e3459b321bbdfbc4.json","bytes":262202,"digest":"e3459b321bbdfbc4fc17a2abaf97fcf55801eef1cb390bb9c3e03f449780ceb9"},{"url":"../packs/people-d114b985b142d89f.json","bytes":262202,"digest":"d114b985b142d89f3ed82d3f7d7c0475108e91e637288a83bd131b6878e9ea3c"},{"url":"../packs/people-01c040110bfd955b.json","bytes":262202,"digest":"01c040110bfd955b75cb88e6d3205da9ee068a2d0bb1b2bc5cccd0a878ad988f"},{"url":"../packs/people-07a053adddea5c56.json","bytes":262202,"digest":"07a053adddea5c56e5a34a5991b21adc65cf9aa0203b2f02cc640889debdddd2"},{"url":"../packs/people-4a0dc6aeb94e1475.json","bytes":262202,"digest":"4a0dc6aeb94e1475db5ff59c909ff632f92d5c4b75c78b166875fe2a7387ff2e"},{"url":"../packs/people-cb66d7ada9b5f8b4.json","bytes":262202,"digest":"cb66d7ada9b5f8b421ac64a22d69fbbfdae7fa54d31922e146fc61aff3be2356"},{"url":"../packs/people-d72c23f301592964.json","bytes":262202,"digest":"d72c23f301592964b7da0f867c21fbfefe404666067b20f96f97e5aeb3194b1f"},{"url":"../packs/people-b6085038dc340b39.json","bytes":262202,"digest":"b6085038dc340b3950bfa8fb976086d7eba64bbad7c51ce07ead3aa9943b5ffa"},{"url":"../packs/people-cd63e727e488f8d6.json","bytes":262202,"digest":"cd63e727e488f8d6334fbde2871ee83dfefd3ec1f44b9916de120161f2faa274"},{"url":"../packs/people-fcc893e32b5893cd.json","bytes":262202,"digest":"fcc893e32b5893cdaa58a3b9572d185b7c8402fb60cf6d345fba6ca4d4d5229e"},{"url":"../packs/people-189105a1896bb0e5.json","bytes":262202,"digest":"189105a1896bb0e53e61953dc87719247c6765f43101045889c2594d012d822c"},{"url":"../packs/people-b9509489634c4546.json","bytes":262202,"digest":"b9509489634c45461d9a472ee4f04e1a8f261fe87f081254d73a0c8c8240c4c0"},{"url":"../packs/people-d534a2b735691d47.json","bytes":262202,"digest":"d534a2b735691d47e42ca12a5ff541e59f7b5be5f1a4b1eb1b20a06a1e5b503c"},{"url":"../packs/people-d77ee841294284a9.json","bytes":262202,"digest":"d77ee841294284a9470f385bb4b85029d9e78c70ae7c9f96fea2cb62ecaababa"},{"url":"../packs/people-eeeb63015d9a3f8b.json","bytes":262202,"digest":"eeeb63015d9a3f8bb6dfb12003e834b739a2732e2f15c664e571b6b129b1a2a5"},{"url":"../packs/people-484e7219f07cf87c.json","bytes":262202,"digest":"484e7219f07cf87ca779542fad11bc92a717b05c025045ad4208ce4d0d223bca"},{"url":"../packs/people-8d6dedae674c3df6.json","bytes":262202,"digest":"8d6dedae674c3df63788f068ed304151b2454b68153e86be8c2637323033fc14"},{"url":"../packs/people-e919f2b67c5984e3.json","bytes":262202,"digest":"e919f2b67c5984e360e198b848c2d3cbf08df5b0a055f751ba4127bca9cfd109"},{"url":"../packs/people-3f1b09bf7fb373b1.json","bytes":172955,"digest":"3f1b09bf7fb373b190c52ff07ec644ca31e60cadb4d581feeabdcd97b78805aa"}]},"smallPeople":{"size":4229685,"files":[{"url":"../packs/people-84f3df3ffca53561.json","bytes":262202,"digest":"84f3df3ffca5356188782b552b49141959ed583e58a7f77e129312ab95dac8e4"},{"url":"../packs/people-3f579932be24f25c.json","bytes":262202,"digest":"3f579932be24f25c3d35758bcd3a6d3b651de50625fc0e7ba1cdb8c3b690497a"},{"url":"../packs/people-ad7411c5aba361d6.json","bytes":262202,"digest":"ad7411c5aba361d6b13ba569dc00fc96ce3dbfcd162153ec3ae4a5801405e499"},{"url":"../packs/people-1769af3774ec38f6.json","bytes":262202,"digest":"1769af3774ec38f6d8e37a14f24a297c0e090e94fad3bb4e1c653157fefb86c3"},{"url":"../packs/people-29b83d2a03469f54.json","bytes":262202,"digest":"29b83d2a03469f542865f1125798f49428f32dc5b2f08d182db2e7819a0af29f"},{"url":"../packs/people-61e41c7027df3bb1.json","bytes":262202,"digest":"61e41c7027df3bb1a7db62cafa45e6d27b1026e42655b85ff8a79cbdb0f1305b"},{"url":"../packs/people-e3459b321bbdfbc4.json","bytes":262202,"digest":"e3459b321bbdfbc4fc17a2abaf97fcf55801eef1cb390bb9c3e03f449780ceb9"},{"url":"../packs/people-d114b985b142d89f.json","bytes":262202,"digest":"d114b985b142d89f3ed82d3f7d7c0475108e91e637288a83bd131b6878e9ea3c"},{"url":"../packs/people-01c040110bfd955b.json","bytes":262202,"digest":"01c040110bfd955b75cb88e6d3205da9ee068a2d0bb1b2bc5cccd0a878ad988f"},{"url":"../packs/people-07a053adddea5c56.json","bytes":262202,"digest":"07a053adddea5c56e5a34a5991b21adc65cf9aa0203b2f02cc640889debdddd2"},{"url":"../packs/people-4a0dc6aeb94e1475.json","bytes":262202,"digest":"4a0dc6aeb94e1475db5ff59c909ff632f92d5c4b75c78b166875fe2a7387ff2e"},{"url":"../packs/people-cb66d7ada9b5f8b4.json","bytes":262202,"digest":"cb66d7ada9b5f8b421ac64a22d69fbbfdae7fa54d31922e146fc61aff3be2356"},{"url":"../packs/people-d72c23f301592964.json","bytes":262202,"digest":"d72c23f301592964b7da0f867c21fbfefe404666067b20f96f97e5aeb3194b1f"},{"url":"../packs/people-b6085038dc340b39.json","bytes":262202,"digest":"b6085038dc340b3950bfa8fb976086d7eba64bbad7c51ce07ead3aa9943b5ffa"},{"url":"../packs/people-cd63e727e488f8d6.json","bytes":262202,"digest":"cd63e727e488f8d6334fbde2871ee83dfefd3ec1f44b9916de120161f2faa274"},{"url":"../packs/people-b06067ddd47c714b.json","bytes":262202,"digest":"b06067ddd47c714b2b31014c87dc3bf091cee44b8ebc69340293d68c1c8f09ac"},{"url":"../packs/people-1674a53f44265828.json","bytes":262202,"digest":"1674a53f4426582846a3a7f19a84c95514cf6efed45ddb53fa8062d71b24328a"},{"url":"../packs/people-c4514b31a2ddfec3.json","bytes":262202,"digest":"c4514b31a2ddfec304c51123ffae910e1025a8a044cffe684f26491eeb51c78e"},{"url":"../packs/people-b5b1f00e6563363c.json","bytes":262202,"digest":"b5b1f00e6563363ce03728a5227439225c9de9bb2ac317c66d3cb007798e80e9"},{"url":"../packs/people-4e1a701ae69aa01c.json","bytes":262202,"digest":"4e1a701ae69aa01ce61c13d008e934cb1b16d80a200c9589f1330642527bdc18"},{"url":"../packs/people-28e63691f3a484a6.json","bytes":262202,"digest":"28e63691f3a484a62057c291ecd3b5d9dc63b3773f4af0f87953d95fb2adc02b"},{"url":"../packs/people-40f010e357cd3d00.json","bytes":134611,"digest":"40f010e357cd3d00ed7e2bdfb466d46144ccfd738a87b3db594dfaac158b1fd3"}]},"clips":{"where":{"url":"../voices/where-b51bc3cc9f12e31a.json","bytes":20908,"digest":"b51bc3cc9f12e31a6d167f708baf02ce4d65cf89f40b97077aad5f48c904ebf6"},"cool":{"url":"../voices/cool-5684ac9d46ee9235.json","bytes":56108,"digest":"5684ac9d46ee92351acb40e0f336757a5ef94f25feafa728fad7fd31f43c9390"},"great":{"url":"../voices/great-6b2236e19f6fee7f.json","bytes":18348,"digest":"6b2236e19f6fee7f3a204719831bd15e818a391b2667f95651e181ab8b1d8ba5"},"found":{"url":"../voices/found-9c1dba066c61cb17.json","bytes":12587,"digest":"9c1dba066c61cb17a22f4e14a11ca7354d9719c117b810bee5aaff53236df34e"},"party":{"url":"../voices/party-3247229d0398ebe5.json","bytes":33068,"digest":"3247229d0398ebe51163820bad35fcf43a8de6b9df4319706ba764e1043d3c3c"},"first":{"url":"../voices/first-c435ec9dda0af843.json","bytes":25708,"digest":"c435ec9dda0af843dd7c4e7262d8b0335341d0edf9f85956145a32b0293c6881"},"yes":{"url":"../voices/yes-fd23505360ae882b.json","bytes":19628,"digest":"fd23505360ae882b06cd27be50bf141743baf3c0b9ee77826c1c46cbb7dc42df"},"watch":{"url":"../voices/watch-e61e315624121970.json","bytes":14828,"digest":"e61e315624121970d770bb3520da7daad4e3ddc2232a24383ab726c249442bae"},"oops":{"url":"../voices/oops-3fc9fab77e5a2bc6.json","bytes":22508,"digest":"3fc9fab77e5a2bc672d3aee2a221883bec1181abc2fe2d60183db95db9b7ee1c"},"perfect":{"url":"../voices/perfect-2e61b518b8233852.json","bytes":20268,"digest":"2e61b518b8233852e1ce159da671847e5f84f24d7f8f29de25f16cd0550d47a8"},"praise":{"url":"../voices/praise-c23fca024d54a4bc.json","bytes":32428,"digest":"c23fca024d54a4bccb34dc8ec1164f492c5e6dbb035adfadae61f59a7449cfc8"},"time":{"url":"../voices/time-fc87c726ffc2719f.json","bytes":27628,"digest":"fc87c726ffc2719fb929574289e7e2fe0d35ed04be0bf87e0712f3fdf8b0c3f0"},"stare":{"url":"../voices/stare-a71461cd1c963a7d.json","bytes":24748,"digest":"a71461cd1c963a7d74d30d644dc960b54cce0a9439ddad33a7fa8d914e908b3a"},"deal":{"url":"../voices/deal-3ebe958b39591eb0.json","bytes":45228,"digest":"3ebe958b39591eb08ca69a4ed0790995ece3eb603b3b9a5a57165564f2812595"},"idea":{"url":"../voices/idea-758624ef2c959dd7.json","bytes":25388,"digest":"758624ef2c959dd7d3c29e05d2b35923164812780fc848820b0630a8a8f096cb"},"question":{"url":"../voices/question-b1e8521789383b77.json","bytes":15148,"digest":"b1e8521789383b776a5faa5b798eca3a56456bdcc550bc280a16ae93620f31ab"},"wrong":{"url":"../voices/wrong-7f4b409c03dd3381.json","bytes":15788,"digest":"7f4b409c03dd3381d34399c9a2f8fbf9cf57993e93578254270a11d5e7428744"},"honor":{"url":"../voices/honor-0d56876306ff6708.json","bytes":52908,"digest":"0d56876306ff6708e3664c8d62383f02d8d82f1b04432001a3104f620e30363e"}},"compact":{"size":1434914,"files":[{"url":"../packs/reef-compact-1e1ccf9efefc491e.json","bytes":262202,"digest":"1e1ccf9efefc491e9512cad3f88abe6f11f2b894341dd960e53001a92a8387bf"},{"url":"../packs/reef-compact-a61c926465449d17.json","bytes":262202,"digest":"a61c926465449d1728e52223e5768061b22d7056cd33535a95d08712deac157a"},{"url":"../packs/reef-compact-b385394428764bf0.json","bytes":262202,"digest":"b385394428764bf06e77e9bb8f3424e4e859ac3cd3bd01a2f92efff9fee77a83"},{"url":"../packs/reef-compact-2e6598892221d664.json","bytes":262202,"digest":"2e6598892221d6646646b31ef83a68252a0557652db16c87135a1b93b5738dd6"},{"url":"../packs/reef-compact-8eb8f7ccc0cd8eda.json","bytes":262202,"digest":"8eb8f7ccc0cd8edaa994a351b5c96aaeb5ecd36bb39b7eefa4b7a8471bbd31ea"},{"url":"../packs/reef-compact-aa2b0ae06600b9ba.json","bytes":262202,"digest":"aa2b0ae06600b9ba32df00ad8faa890c18a37a16fd54caf3b299885015f55253"},{"url":"../packs/reef-compact-03b454a7564aeba0.json","bytes":262202,"digest":"03b454a7564aeba01c45af7d8db52bf55d3c42c09a5c32f87c9615868f50c819"},{"url":"../packs/reef-compact-4494cecdccc0ee35.json","bytes":78263,"digest":"4494cecdccc0ee35695704b7fd00e45293e4f67ddaf863fb99177947156daa2b"}]},"standard":{"size":6122279,"files":[{"url":"../packs/reef-standard-6ee277fdbcb39817.json","bytes":262202,"digest":"6ee277fdbcb398177afb525ebbdede648fac302ffa367ec7860c33bf45b6adf0"},{"url":"../packs/reef-standard-4cab9fca2c297ab5.json","bytes":262202,"digest":"4cab9fca2c297ab52f4f69a71b31dbd6e83c5f0b80a449bb51da6402bbbd4e03"},{"url":"../packs/reef-standard-411ff4ca5bfabf34.json","bytes":262202,"digest":"411ff4ca5bfabf345bd1328b206407dbcb1d4dddbce578c0a244378212c0a552"},{"url":"../packs/reef-standard-a122a7ef9419aec7.json","bytes":262202,"digest":"a122a7ef9419aec73e3b015f6eb08ef574e2fb83835b51e71959bc7807f57660"},{"url":"../packs/reef-standard-945cb1cc23340ca8.json","bytes":262202,"digest":"945cb1cc23340ca84cefb1e8f320e8927879545c004f7d1a1a2b96eda16e342e"},{"url":"../packs/reef-standard-d4c474a0b45e3185.json","bytes":262202,"digest":"d4c474a0b45e318527bd29571442284b6068d956e91fbb654c10e0f84ace802f"},{"url":"../packs/reef-standard-e4a154911a9359db.json","bytes":262202,"digest":"e4a154911a9359db50fe5964be0bb5e66a6e42b217629cd9076d90f25c73e8b3"},{"url":"../packs/reef-standard-edaa4c442f16c773.json","bytes":262202,"digest":"edaa4c442f16c7734cd4001a8d81ce32ff4678dc67544b1fdca2de4b88a1b26b"},{"url":"../packs/reef-standard-4c3ad4defa1b5882.json","bytes":262202,"digest":"4c3ad4defa1b588249f993406523867351eaa5be0bc97c2675b9dcc7ab9cbb96"},{"url":"../packs/reef-standard-f0632ea3310381b1.json","bytes":262202,"digest":"f0632ea3310381b140d51fc76857a107a04078a69aff817f73ebbf4381ec8fb4"},{"url":"../packs/reef-standard-234b9de6d638d1d0.json","bytes":262202,"digest":"234b9de6d638d1d0893de4fa0be330137a95e7dc6c9f97dbee9432743522b5a2"},{"url":"../packs/reef-standard-065f1119522b6a34.json","bytes":262202,"digest":"065f1119522b6a34f093e68970eb30688967a742061e3117e09ac944f1a8d8f1"},{"url":"../packs/reef-standard-b6eb066f9615fc40.json","bytes":262202,"digest":"b6eb066f9615fc40df27e391ffc19d462cb05d9c080a7df11606213d09819af8"},{"url":"../packs/reef-standard-a895311158dffab4.json","bytes":262202,"digest":"a895311158dffab42ff005a8ed287d5942b36a3607aa2208a503b102bbaddcbf"},{"url":"../packs/reef-standard-2190e8e2e3c826b3.json","bytes":262202,"digest":"2190e8e2e3c826b315683b64235563350a5cea7b425d0521e09e0fe751df1574"},{"url":"../packs/reef-standard-5ba5df04d1cc6248.json","bytes":262202,"digest":"5ba5df04d1cc6248a9a9586f2c1fa3c05568b278288ab28fa6eaf67c8d8e5525"},{"url":"../packs/reef-standard-288fc6a02ef3bd04.json","bytes":262202,"digest":"288fc6a02ef3bd044ff34ee530ffcb3319869574f59fb39c9ca55d2279089de2"},{"url":"../packs/reef-standard-fc2be4b62988a6a1.json","bytes":262202,"digest":"fc2be4b62988a6a10cd8147c71c0b3fec978ba7358bc4849850f07a159ee0403"},{"url":"../packs/reef-standard-b1a60255856ddfbf.json","bytes":262202,"digest":"b1a60255856ddfbf52e69a96a112c176168adb832c178bc998dab46061c28252"},{"url":"../packs/reef-standard-db86c5e6485bf7fc.json","bytes":262202,"digest":"db86c5e6485bf7fcadd97600768d673ce1c9d924c1a4252c891dc53a8f01b95b"},{"url":"../packs/reef-standard-c68d40702fbe082e.json","bytes":262202,"digest":"c68d40702fbe082ec182aabe2293066e2d935a2975949ad82406d196d8fc0ca5"},{"url":"../packs/reef-standard-27e29df5e14bf715.json","bytes":262202,"digest":"27e29df5e14bf715faeb24b15106921f66a0a7d687e97feab0eca95c59fa910d"},{"url":"../packs/reef-standard-17178f656b9f9bd7.json","bytes":262202,"digest":"17178f656b9f9bd7dcd4fbdfeccc96799208402892c92d857bcc0bcc5d50a424"},{"url":"../packs/reef-standard-aefd7771b563e9f5.json","bytes":262202,"digest":"aefd7771b563e9f58cfc907b342113cc602759dc9ff56ae57e53dd7d7fec1565"},{"url":"../packs/reef-standard-a636b6b554d1f259.json","bytes":262202,"digest":"a636b6b554d1f259f0f7923ef8440dd5f1954052a397065757958f8c24576c3c"},{"url":"../packs/reef-standard-f4bed5d3b440d408.json","bytes":262202,"digest":"f4bed5d3b440d408f5e9c1e09d2ad8c6c76b89bea3bacd61c04c491cb4e09115"},{"url":"../packs/reef-standard-03b1e2d091f76e7b.json","bytes":262202,"digest":"03b1e2d091f76e7b33d794f390a8f4613ad09899d82f9dee24fd9167b985ee3a"},{"url":"../packs/reef-standard-78e3725021101d76.json","bytes":262202,"digest":"78e3725021101d7676c48362dadcf1bb5cb8c1b6ae33e84c0f977e0694aaf2c8"},{"url":"../packs/reef-standard-decf3d6eb7f16662.json","bytes":262202,"digest":"decf3d6eb7f1666270993f38491787bc0136237f4fef2f5c81e0a8c0b1ddd68c"},{"url":"../packs/reef-standard-7b7b3ab9e43fe349.json","bytes":262202,"digest":"7b7b3ab9e43fe3491d482393c141b142066b63515b887c6be2f44186ff1aa7b1"},{"url":"../packs/reef-standard-be464942d77e2149.json","bytes":262202,"digest":"be464942d77e214943f8d708276aa79d91f5b877915cca404e4b6c421f57a87d"},{"url":"../packs/reef-standard-873b30c39955fdbe.json","bytes":36624,"digest":"873b30c39955fdbea756a406061489fe7f655ffc924b48436348c1dfea1d977a"}]}},destinations=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];
+const assets={"world":{"size":1531669,"files":[{"url":"../packs/town-d9acf9f7f999df99.json","bytes":262202,"digest":"d9acf9f7f999df9915be0b254009f5e8d74935d47b9f6e932692cb83cc79f330"},{"url":"../packs/town-a0db41a22474ce86.json","bytes":262202,"digest":"a0db41a22474ce863d6f3bcaa536d8a9b84c4c0e1c413bd9afa8e140ca65fa84"},{"url":"../packs/town-5c7947d2cec06685.json","bytes":262202,"digest":"5c7947d2cec06685fe7b5e27802bc7f42300ec5d098ca011cd35d41e12cd463f"},{"url":"../packs/town-9f2e132be6f27bee.json","bytes":262202,"digest":"9f2e132be6f27beee7de3da7b8715ff22cd90eb8c623eb753f44d1a1d23adf76"},{"url":"../packs/town-c2e88013971a858c.json","bytes":262202,"digest":"c2e88013971a858c30d714882068e34abaf2e907f9e6ca543a30bdb74bb4ec7f"},{"url":"../packs/town-1143b68e1c7e71a2.json","bytes":262202,"digest":"1143b68e1c7e71a297b94ff6deb6c40ae42a84e018e1c8c456a2d84010e197b3"},{"url":"../packs/town-0a5a9d3cef839fa4.json","bytes":262202,"digest":"0a5a9d3cef839fa449b4fe9abb2dcc510382dd1d3059f951f036ed6b671b81a3"},{"url":"../packs/town-67c931c240639f4a.json","bytes":207278,"digest":"67c931c240639f4af09228f2e38ae6fd7dbaa0dcb98411f619c3cc66c12c0f33"}]},"people":{"size":4420456,"files":[{"url":"../packs/people-d52e862ce97c49b2.json","bytes":262202,"digest":"d52e862ce97c49b2f0ae0a5297666235d544d7291794db2174142d7e23956a90"},{"url":"../packs/people-4f9e4d743386f76d.json","bytes":262202,"digest":"4f9e4d743386f76de84190fc88ba5f3b00a9bfd1bc4ba8fb6e74752b96d13ef1"},{"url":"../packs/people-c6a03548d2436f38.json","bytes":262202,"digest":"c6a03548d2436f38c74ab947506f38b41c35f49562a7b05c67142875d80b05d6"},{"url":"../packs/people-0c744a013469a3e4.json","bytes":262202,"digest":"0c744a013469a3e4a7b1eccd24f6dee204002be4fadb877a4983ee54a4c301c7"},{"url":"../packs/people-bb20bcb10080c875.json","bytes":262202,"digest":"bb20bcb10080c87544112dee789dfa890f6551e75aec0bc5f34b1033fa77034a"},{"url":"../packs/people-47fb96bd07aff43a.json","bytes":262202,"digest":"47fb96bd07aff43abc15679362d9324c50f9320c864b6271cfa5e021f5285132"},{"url":"../packs/people-f4e1ddbd3e199144.json","bytes":262202,"digest":"f4e1ddbd3e199144000e8244a14c21997ac4e8aa009786fe8f96cb365da236ea"},{"url":"../packs/people-c3b837b5412ca789.json","bytes":262202,"digest":"c3b837b5412ca789366845de35582e1cca29ba3cfa4c98798e5b0dc234a585b9"},{"url":"../packs/people-9de56f4dbfc4172e.json","bytes":262202,"digest":"9de56f4dbfc4172e5f61ed3f519fd521823d64b7ab7dce8c1b0544a3304e1ea6"},{"url":"../packs/people-c807af800c684e88.json","bytes":262202,"digest":"c807af800c684e8842568e177b8d2e0a93c14e44e949ff113e0f7a5ab1250810"},{"url":"../packs/people-91fade9c9a65e42b.json","bytes":262202,"digest":"91fade9c9a65e42b619a887a22aa029f3d8ecfb6a3028bd8bf72029e6045bd5b"},{"url":"../packs/people-c4aab4f3d85bafae.json","bytes":262202,"digest":"c4aab4f3d85bafae485422a021f01d6db176f0af468a5285ffcfe55fa0617cf8"},{"url":"../packs/people-e80521b6375f49cc.json","bytes":262202,"digest":"e80521b6375f49cc86d2d7fbd0e9e3743796b778480dfcbdcc26df521e155928"},{"url":"../packs/people-c7d256dbbae08c62.json","bytes":262202,"digest":"c7d256dbbae08c62f7d93127f79f3f58a1a5331716eb8fc3a68a34be66bd5648"},{"url":"../packs/people-b6209a0c7055932d.json","bytes":262202,"digest":"b6209a0c7055932d745c3e39203d1ee653123400d83f3ac938bec92683d7c4c2"},{"url":"../packs/people-fc4ea44beac9e941.json","bytes":262202,"digest":"fc4ea44beac9e941e6309519bef29dd4477efc37c88b8930ae03568d0cdb65e8"},{"url":"../packs/people-aa5c532bca5ba7d3.json","bytes":262202,"digest":"aa5c532bca5ba7d3b735d4165c16921a5257f8e8e98a3d4e796d53b26f903223"},{"url":"../packs/people-46c10330bbe60bc6.json","bytes":262202,"digest":"46c10330bbe60bc6ea8fa869705f225685366f18e8414d1bf0145a319b72385e"},{"url":"../packs/people-8f262cf36a64f9cb.json","bytes":262202,"digest":"8f262cf36a64f9cbdab1f563d914e63fe571c55e0512f727f19dbd44594dba1e"},{"url":"../packs/people-b00666c81844140b.json","bytes":262202,"digest":"b00666c81844140b77dbcdc3b4e7bbbac72840dca6559dce93dc1d93c4bf3723"},{"url":"../packs/people-560c2154f095fb01.json","bytes":262202,"digest":"560c2154f095fb0136c0dfab70740bbebaedd0929b37de03bfe25be820cda35e"},{"url":"../packs/people-1285e65d6726daad.json","bytes":262202,"digest":"1285e65d6726daaddfc60a528e3b8f81a710b91f5f42f115ca6d302a302888c3"},{"url":"../packs/people-2225468c7c441abc.json","bytes":126827,"digest":"2225468c7c441abc2403dba9efc76812c22460e20a88bf97e3b8bf1938817f87"}]},"smallPeople":{"size":3916687,"files":[{"url":"../packs/people-d52e862ce97c49b2.json","bytes":262202,"digest":"d52e862ce97c49b2f0ae0a5297666235d544d7291794db2174142d7e23956a90"},{"url":"../packs/people-4f9e4d743386f76d.json","bytes":262202,"digest":"4f9e4d743386f76de84190fc88ba5f3b00a9bfd1bc4ba8fb6e74752b96d13ef1"},{"url":"../packs/people-c6a03548d2436f38.json","bytes":262202,"digest":"c6a03548d2436f38c74ab947506f38b41c35f49562a7b05c67142875d80b05d6"},{"url":"../packs/people-0c744a013469a3e4.json","bytes":262202,"digest":"0c744a013469a3e4a7b1eccd24f6dee204002be4fadb877a4983ee54a4c301c7"},{"url":"../packs/people-bb20bcb10080c875.json","bytes":262202,"digest":"bb20bcb10080c87544112dee789dfa890f6551e75aec0bc5f34b1033fa77034a"},{"url":"../packs/people-47fb96bd07aff43a.json","bytes":262202,"digest":"47fb96bd07aff43abc15679362d9324c50f9320c864b6271cfa5e021f5285132"},{"url":"../packs/people-f4e1ddbd3e199144.json","bytes":262202,"digest":"f4e1ddbd3e199144000e8244a14c21997ac4e8aa009786fe8f96cb365da236ea"},{"url":"../packs/people-c3b837b5412ca789.json","bytes":262202,"digest":"c3b837b5412ca789366845de35582e1cca29ba3cfa4c98798e5b0dc234a585b9"},{"url":"../packs/people-9de56f4dbfc4172e.json","bytes":262202,"digest":"9de56f4dbfc4172e5f61ed3f519fd521823d64b7ab7dce8c1b0544a3304e1ea6"},{"url":"../packs/people-c807af800c684e88.json","bytes":262202,"digest":"c807af800c684e8842568e177b8d2e0a93c14e44e949ff113e0f7a5ab1250810"},{"url":"../packs/people-91fade9c9a65e42b.json","bytes":262202,"digest":"91fade9c9a65e42b619a887a22aa029f3d8ecfb6a3028bd8bf72029e6045bd5b"},{"url":"../packs/people-c4aab4f3d85bafae.json","bytes":262202,"digest":"c4aab4f3d85bafae485422a021f01d6db176f0af468a5285ffcfe55fa0617cf8"},{"url":"../packs/people-e80521b6375f49cc.json","bytes":262202,"digest":"e80521b6375f49cc86d2d7fbd0e9e3743796b778480dfcbdcc26df521e155928"},{"url":"../packs/people-c7d256dbbae08c62.json","bytes":262202,"digest":"c7d256dbbae08c62f7d93127f79f3f58a1a5331716eb8fc3a68a34be66bd5648"},{"url":"../packs/people-178f20b4023fce02.json","bytes":262202,"digest":"178f20b4023fce022a4d4541fd0ff01692756fb7bfb2bd743acfa6e1b4c6c0f3"},{"url":"../packs/people-8027e445907851dc.json","bytes":262202,"digest":"8027e445907851dcc2bca1ae3422612c29d1e76961dfe0c55c6cea0b208573e1"},{"url":"../packs/people-51db13848b2a82db.json","bytes":262202,"digest":"51db13848b2a82db4338c27e9931e7db026080ae738b725b13d602b57fa42449"},{"url":"../packs/people-035890c70ff0a072.json","bytes":262202,"digest":"035890c70ff0a0720b9efd2363fe9176b026f8f26bfc2a103032bde44998977d"},{"url":"../packs/people-0bde8abef52271ae.json","bytes":262202,"digest":"0bde8abef52271ae7fcce522c657e2e4dcfdd5108b9bae9ed4671249fa52ec86"},{"url":"../packs/people-15ccdae3464303e9.json","bytes":241574,"digest":"15ccdae3464303e9712fbdd18886f09896c03970ed2d4a24e87d61546fb96852"}]},"clips":{"where":{"url":"../voices/where-b51bc3cc9f12e31a.json","bytes":20908,"digest":"b51bc3cc9f12e31a6d167f708baf02ce4d65cf89f40b97077aad5f48c904ebf6"},"cool":{"url":"../voices/cool-5684ac9d46ee9235.json","bytes":56108,"digest":"5684ac9d46ee92351acb40e0f336757a5ef94f25feafa728fad7fd31f43c9390"},"great":{"url":"../voices/great-6b2236e19f6fee7f.json","bytes":18348,"digest":"6b2236e19f6fee7f3a204719831bd15e818a391b2667f95651e181ab8b1d8ba5"},"found":{"url":"../voices/found-9c1dba066c61cb17.json","bytes":12587,"digest":"9c1dba066c61cb17a22f4e14a11ca7354d9719c117b810bee5aaff53236df34e"},"party":{"url":"../voices/party-3247229d0398ebe5.json","bytes":33068,"digest":"3247229d0398ebe51163820bad35fcf43a8de6b9df4319706ba764e1043d3c3c"},"first":{"url":"../voices/first-c435ec9dda0af843.json","bytes":25708,"digest":"c435ec9dda0af843dd7c4e7262d8b0335341d0edf9f85956145a32b0293c6881"},"yes":{"url":"../voices/yes-fd23505360ae882b.json","bytes":19628,"digest":"fd23505360ae882b06cd27be50bf141743baf3c0b9ee77826c1c46cbb7dc42df"},"watch":{"url":"../voices/watch-e61e315624121970.json","bytes":14828,"digest":"e61e315624121970d770bb3520da7daad4e3ddc2232a24383ab726c249442bae"},"oops":{"url":"../voices/oops-3fc9fab77e5a2bc6.json","bytes":22508,"digest":"3fc9fab77e5a2bc672d3aee2a221883bec1181abc2fe2d60183db95db9b7ee1c"},"perfect":{"url":"../voices/perfect-2e61b518b8233852.json","bytes":20268,"digest":"2e61b518b8233852e1ce159da671847e5f84f24d7f8f29de25f16cd0550d47a8"},"praise":{"url":"../voices/praise-c23fca024d54a4bc.json","bytes":32428,"digest":"c23fca024d54a4bccb34dc8ec1164f492c5e6dbb035adfadae61f59a7449cfc8"},"time":{"url":"../voices/time-fc87c726ffc2719f.json","bytes":27628,"digest":"fc87c726ffc2719fb929574289e7e2fe0d35ed04be0bf87e0712f3fdf8b0c3f0"},"stare":{"url":"../voices/stare-a71461cd1c963a7d.json","bytes":24748,"digest":"a71461cd1c963a7d74d30d644dc960b54cce0a9439ddad33a7fa8d914e908b3a"},"deal":{"url":"../voices/deal-3ebe958b39591eb0.json","bytes":45228,"digest":"3ebe958b39591eb08ca69a4ed0790995ece3eb603b3b9a5a57165564f2812595"},"idea":{"url":"../voices/idea-758624ef2c959dd7.json","bytes":25388,"digest":"758624ef2c959dd7d3c29e05d2b35923164812780fc848820b0630a8a8f096cb"},"question":{"url":"../voices/question-b1e8521789383b77.json","bytes":15148,"digest":"b1e8521789383b776a5faa5b798eca3a56456bdcc550bc280a16ae93620f31ab"},"wrong":{"url":"../voices/wrong-7f4b409c03dd3381.json","bytes":15788,"digest":"7f4b409c03dd3381d34399c9a2f8fbf9cf57993e93578254270a11d5e7428744"},"honor":{"url":"../voices/honor-0d56876306ff6708.json","bytes":52908,"digest":"0d56876306ff6708e3664c8d62383f02d8d82f1b04432001a3104f620e30363e"}},"compact":{"size":1434914,"files":[{"url":"../packs/reef-compact-1e1ccf9efefc491e.json","bytes":262202,"digest":"1e1ccf9efefc491e9512cad3f88abe6f11f2b894341dd960e53001a92a8387bf"},{"url":"../packs/reef-compact-a61c926465449d17.json","bytes":262202,"digest":"a61c926465449d1728e52223e5768061b22d7056cd33535a95d08712deac157a"},{"url":"../packs/reef-compact-b385394428764bf0.json","bytes":262202,"digest":"b385394428764bf06e77e9bb8f3424e4e859ac3cd3bd01a2f92efff9fee77a83"},{"url":"../packs/reef-compact-2e6598892221d664.json","bytes":262202,"digest":"2e6598892221d6646646b31ef83a68252a0557652db16c87135a1b93b5738dd6"},{"url":"../packs/reef-compact-8eb8f7ccc0cd8eda.json","bytes":262202,"digest":"8eb8f7ccc0cd8edaa994a351b5c96aaeb5ecd36bb39b7eefa4b7a8471bbd31ea"},{"url":"../packs/reef-compact-aa2b0ae06600b9ba.json","bytes":262202,"digest":"aa2b0ae06600b9ba32df00ad8faa890c18a37a16fd54caf3b299885015f55253"},{"url":"../packs/reef-compact-03b454a7564aeba0.json","bytes":262202,"digest":"03b454a7564aeba01c45af7d8db52bf55d3c42c09a5c32f87c9615868f50c819"},{"url":"../packs/reef-compact-4494cecdccc0ee35.json","bytes":78263,"digest":"4494cecdccc0ee35695704b7fd00e45293e4f67ddaf863fb99177947156daa2b"}]},"standard":{"size":6122279,"files":[{"url":"../packs/reef-standard-6ee277fdbcb39817.json","bytes":262202,"digest":"6ee277fdbcb398177afb525ebbdede648fac302ffa367ec7860c33bf45b6adf0"},{"url":"../packs/reef-standard-4cab9fca2c297ab5.json","bytes":262202,"digest":"4cab9fca2c297ab52f4f69a71b31dbd6e83c5f0b80a449bb51da6402bbbd4e03"},{"url":"../packs/reef-standard-411ff4ca5bfabf34.json","bytes":262202,"digest":"411ff4ca5bfabf345bd1328b206407dbcb1d4dddbce578c0a244378212c0a552"},{"url":"../packs/reef-standard-a122a7ef9419aec7.json","bytes":262202,"digest":"a122a7ef9419aec73e3b015f6eb08ef574e2fb83835b51e71959bc7807f57660"},{"url":"../packs/reef-standard-945cb1cc23340ca8.json","bytes":262202,"digest":"945cb1cc23340ca84cefb1e8f320e8927879545c004f7d1a1a2b96eda16e342e"},{"url":"../packs/reef-standard-d4c474a0b45e3185.json","bytes":262202,"digest":"d4c474a0b45e318527bd29571442284b6068d956e91fbb654c10e0f84ace802f"},{"url":"../packs/reef-standard-e4a154911a9359db.json","bytes":262202,"digest":"e4a154911a9359db50fe5964be0bb5e66a6e42b217629cd9076d90f25c73e8b3"},{"url":"../packs/reef-standard-edaa4c442f16c773.json","bytes":262202,"digest":"edaa4c442f16c7734cd4001a8d81ce32ff4678dc67544b1fdca2de4b88a1b26b"},{"url":"../packs/reef-standard-4c3ad4defa1b5882.json","bytes":262202,"digest":"4c3ad4defa1b588249f993406523867351eaa5be0bc97c2675b9dcc7ab9cbb96"},{"url":"../packs/reef-standard-f0632ea3310381b1.json","bytes":262202,"digest":"f0632ea3310381b140d51fc76857a107a04078a69aff817f73ebbf4381ec8fb4"},{"url":"../packs/reef-standard-234b9de6d638d1d0.json","bytes":262202,"digest":"234b9de6d638d1d0893de4fa0be330137a95e7dc6c9f97dbee9432743522b5a2"},{"url":"../packs/reef-standard-065f1119522b6a34.json","bytes":262202,"digest":"065f1119522b6a34f093e68970eb30688967a742061e3117e09ac944f1a8d8f1"},{"url":"../packs/reef-standard-b6eb066f9615fc40.json","bytes":262202,"digest":"b6eb066f9615fc40df27e391ffc19d462cb05d9c080a7df11606213d09819af8"},{"url":"../packs/reef-standard-a895311158dffab4.json","bytes":262202,"digest":"a895311158dffab42ff005a8ed287d5942b36a3607aa2208a503b102bbaddcbf"},{"url":"../packs/reef-standard-2190e8e2e3c826b3.json","bytes":262202,"digest":"2190e8e2e3c826b315683b64235563350a5cea7b425d0521e09e0fe751df1574"},{"url":"../packs/reef-standard-5ba5df04d1cc6248.json","bytes":262202,"digest":"5ba5df04d1cc6248a9a9586f2c1fa3c05568b278288ab28fa6eaf67c8d8e5525"},{"url":"../packs/reef-standard-288fc6a02ef3bd04.json","bytes":262202,"digest":"288fc6a02ef3bd044ff34ee530ffcb3319869574f59fb39c9ca55d2279089de2"},{"url":"../packs/reef-standard-fc2be4b62988a6a1.json","bytes":262202,"digest":"fc2be4b62988a6a10cd8147c71c0b3fec978ba7358bc4849850f07a159ee0403"},{"url":"../packs/reef-standard-b1a60255856ddfbf.json","bytes":262202,"digest":"b1a60255856ddfbf52e69a96a112c176168adb832c178bc998dab46061c28252"},{"url":"../packs/reef-standard-db86c5e6485bf7fc.json","bytes":262202,"digest":"db86c5e6485bf7fcadd97600768d673ce1c9d924c1a4252c891dc53a8f01b95b"},{"url":"../packs/reef-standard-c68d40702fbe082e.json","bytes":262202,"digest":"c68d40702fbe082ec182aabe2293066e2d935a2975949ad82406d196d8fc0ca5"},{"url":"../packs/reef-standard-27e29df5e14bf715.json","bytes":262202,"digest":"27e29df5e14bf715faeb24b15106921f66a0a7d687e97feab0eca95c59fa910d"},{"url":"../packs/reef-standard-17178f656b9f9bd7.json","bytes":262202,"digest":"17178f656b9f9bd7dcd4fbdfeccc96799208402892c92d857bcc0bcc5d50a424"},{"url":"../packs/reef-standard-aefd7771b563e9f5.json","bytes":262202,"digest":"aefd7771b563e9f58cfc907b342113cc602759dc9ff56ae57e53dd7d7fec1565"},{"url":"../packs/reef-standard-a636b6b554d1f259.json","bytes":262202,"digest":"a636b6b554d1f259f0f7923ef8440dd5f1954052a397065757958f8c24576c3c"},{"url":"../packs/reef-standard-f4bed5d3b440d408.json","bytes":262202,"digest":"f4bed5d3b440d408f5e9c1e09d2ad8c6c76b89bea3bacd61c04c491cb4e09115"},{"url":"../packs/reef-standard-03b1e2d091f76e7b.json","bytes":262202,"digest":"03b1e2d091f76e7b33d794f390a8f4613ad09899d82f9dee24fd9167b985ee3a"},{"url":"../packs/reef-standard-78e3725021101d76.json","bytes":262202,"digest":"78e3725021101d7676c48362dadcf1bb5cb8c1b6ae33e84c0f977e0694aaf2c8"},{"url":"../packs/reef-standard-decf3d6eb7f16662.json","bytes":262202,"digest":"decf3d6eb7f1666270993f38491787bc0136237f4fef2f5c81e0a8c0b1ddd68c"},{"url":"../packs/reef-standard-7b7b3ab9e43fe349.json","bytes":262202,"digest":"7b7b3ab9e43fe3491d482393c141b142066b63515b887c6be2f44186ff1aa7b1"},{"url":"../packs/reef-standard-be464942d77e2149.json","bytes":262202,"digest":"be464942d77e214943f8d708276aa79d91f5b877915cca404e4b6c421f57a87d"},{"url":"../packs/reef-standard-873b30c39955fdbe.json","bytes":36624,"digest":"873b30c39955fdbea756a406061489fe7f655ffc924b48436348c1dfea1d977a"}]}},destinations=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];
 const coastPlaylist={"rate":44100,"pad":5292,"tracks":[{"name":"Sponge Bob Squarepants (Credits Titles)","artist":"The Toonosaurs","frames":1975680,"parts":[["644b53f98607f00a3ccbc4fe7e1f8fae772cb8820b879cf6b5ce4d215ad13e26",211680],["667be720fd8dc12b19d18045ffd0674548443d36640e45fe598c911f26cc9690",529200],["af979eb8951dfb755fde72bd400461c63aea903a8fdd86be54aaeab90629cf17",529200],["9966c3e7df86f41b0dc75098bb5497fd194d03aaac982e93a3c0de360c8dbf36",529200],["31b5fcb5a615aa3dbc1586312efd60abcca2961f784db1831e4d924124cd733f",176400]]},{"name":"Dancing the Hula","artist":"Nina Keali'wahamana & The Hiram Olsen Group","frames":4365900,"parts":[["6aa9aaeb4ee4554d225959e98c297f7c76c04cc94f5b7c540b7ea707715a93cc",529200],["25582f57e5248f4bd40b0eeaf9dd6493d7a10f44846277f748a24a07a446b788",529200],["07931e06399be37ed89c5d4798057602aa126b0186097c748872e3b08cbdd82c",529200],["1a4130099d02911ff1f9461acf919142bb5c8b823dae8be0a4da6c457e6cf4e6",529200],["7f078206638bf218b466c319b3c7f62179b698a4af7194caf1362f32707a56a0",529200],["33b63e7db10d8699a6a0a47204e4dac3a74592e93e262470c6f278167cb8f41a",529200],["372105669279a83db2302080ba8d0d81e2db15a48de5fd2dfec8f60779d051c3",529200],["931234bd8e9780ac5ff11f88a26a9039d53bcb407bde37a4462ee23882377cac",529200],["0ba776a1715fc33c456330c69268769145cbcb9f8be7abce6754a687c7ecac11",132300]]},{"name":"Hilo March","artist":"Various Artists","frames":4955516,"parts":[["cd16abccaa9862d58545fb146c2002e0370adbc94ab08f283fe3f7669a419368",529200],["a20a5a28cc0a9e370e7577148ee55e3a8ffb258eb65daaf2fbeed5a71ab28b10",529200],["389035d765a914312a410feca85154537a22c188d9c9dc70c39f4e50e139bee6",529200],["0d19420036a84ca3b3c078fcc97e7d6ba56ddc807ac438235374604e4e1746e2",529200],["4a34166df88669a48fdcba47a1a6c3ac55df55fb5c6c8e4f24e3636e934ea916",529200],["c8d99fc8121ceb6e8c21c0c394e244b6443c6a916d156480cf7b163c04593d5e",529200],["4e831d1dabbb8665a58316d73cdce8f3dafcebc5092356e67d4dbadc6609b4b5",529200],["aca153998bc712d0a013fc95cc06655e77b13dcde30b1477a186c17f9ca23ad7",529200],["23fa8fb63069689fe8561207125aef3e7c208c263d4583b1b307701fd7707305",529200],["2e0df52c4a1efc97060a9818f98be7488e21d40ee5807527e3041c096d664c68",192716]]},{"name":"Dreamboat on the Shore","artist":"Hula Lula Band","frames":6291600,"parts":[["6dcfd11ff1beace8e43b0b52ad6abf5d1e6e135f66dabca797fcf1eb46953675",529200],["2f01f404cc12224fa837557569e5ef6f4834dcc181b0985f0e05402f2c8dfead",529200],["ad77935ce11c42fd116b9982409d23d321247850adb331afdd9492ce46a37f75",529200],["3ebee087be288117fa983550b24654c8a971880c51c4c6203e00798e6dcb35a4",529200],["db91f2ef4c7ad7afd5829ba72dabf8589b629661e09a1a0907eb7975adc16ef2",529200],["2c27e1c4ffda8fce29bed8ca1326b146a4a9d1b3876ce4fc21d2d3cd43983c95",529200],["6f45c89a50d3a83eb4499b657a560c5940bb1d79ee9e1cf1ad03bc28bf01a0b2",529200],["b0c43dd047db791c55e807f6d43e3d575d97c3d18d7d3c7bfd54de06a81ebc43",529200],["570fba4b1b07d268af80d1e7664323c9f1f1bc9ab1dce2ebb1f586445b8d45f8",529200],["bac8dff794abd3721c062fb090630a58a40aba5a20d259f6bb98a026aaf34751",529200],["f5e22c2a71a2dd7669fa78a5b6b6f64b9b1eb4d8ef4f1f34264ee9bc0c416ba2",529200],["bd007c3d621f3b06bb47cc194cbf51f41c76d6c446f17ed2f914e57b707a92cf",470400]]},{"name":"Kohala March","artist":"Hula Hawaiians","frames":5877648,"parts":[["eb7f809d00bc9d7aeb3f44a6f81255d1cad1c445fc420204e9593ce2f829f81a",529200],["6787501fba91ed9a826afb0439a84aee9a8b7e151c9de0032510f4a394a9bf72",529200],["149d2229c59d17333365415c6b3c54c5d7b3f553dabf0dcc66f1594d34bbb4e0",529200],["9ce2b3374e10687ff7170fe510d44fa1457256e5ab2d285b7f87c099c32b8ca7",529200],["935179cfea8a98993812691567f71c9520b2ab085cb8b8b794ba0a2d5be8f0a2",529200],["3ce1ad8b88b204c59d5c5f2180d54a6bc52647bce9eab4121ca284d2022efcbd",529200],["a4035635eb6dd061c4c2177a3b57dfc27f233f97c5d98cec09fa21cb63a2725e",529200],["a04c13d4c453873f2f781f73d16f2136a2d52e826ff1275af962e326a1a0e12a",529200],["76cb9990c81563e2ddafe0b0d0eacf1d403ff6483348d7eee17d912a99f82467",529200],["d51cc5c2e12e8f982e863e264e7abaa214f7118b5753768aaa8d1b3e5738586c",529200],["dce54bfa0dd4f4cb6a60619cbc469f0d2011a897256883d1351aaa40d75ca46e",529200],["c6f38850d29a21ee812937148a447c1a89c4c04695ef03461175ec0019d78cf0",56448]]},{"name":"Moloka'i Nui","artist":"Nina Keali'wahamana & The Hiram Olsen Group","frames":4321800,"parts":[["7801055ce89ca8696441dfadcf7a4b4ed9216c07a4a281d60c69d61cef8d514b",529200],["48fe962164914c41646bd24c39fb4ac6d18ab026fd3ed8c43195ce90a9863170",529200],["42031fb3249bb4a5a8182c58e5bc5cdb3d77dc9dd1041a6e302936ed1ede337a",529200],["1bd421dcdaa08b5d29f86ca7a00fd1a8d74e835e675e32a265aacfd5becb872c",529200],["f55cb4590f586f9e475ea4645d77db58ebb1541102ccac6d6942065e9bb4341d",529200],["3d3583812fd6bfa9e12a6c4511af25d9b589ea6e7ec5e76f317e46107ecba58d",529200],["61ba47e7db7e92fba19403880f1b3d5ebba27be1a2fa6e09dbb73c1f09657145",529200],["292c6a1b4e5e3785fb7339622399847752a19f82ecf31ab4d84cc25c7e8851b6",529200],["140577f2dc48331f59f0f2d11e2b4dc0444cc17a13d176c0d0dfd9714fb20755",88200]]},{"name":"Honolulu Hail","artist":"Hula Lula Band","frames":6873720,"parts":[["6323d730250328371c65c0788ad136e2915c8d461e1ee88e11e8143201f0141c",529200],["6a5f7c9ff0fbc43daf8a945858261bd3bf301a2e4c3e2edb5515f0a3808b5c36",529200],["cd4bfe94d4c99ed1d4f20982a467072f6e08a426ed35fd055583de181130193e",529200],["70935e224b6080a1a25554f4a5f4be8405c327b57f284cbc3c40cd27c3a653f0",529200],["7cff8cfe81c18a3a0c8c977c33077b15a28697cbcade0ab4b2a39bea76a73d40",529200],["998f04be1b8c301ed661e79307846debdec1abca82560c7c9c0eeb64ec730168",529200],["cd4b28934119b921078d85d5414f9536f0e7069c421e75edb1accc1fc42f27ab",529200],["6998d5f63b3c7f35e22bf81f452ba6d76568eda894fe5872c92f4dfe5bf2b3b4",529200],["226e37822f06cc29ef9739ecb4e5e32e4710a5698a30ee8d4108206adfab2a5e",529200],["1fa48e4aeffb75310a21c8a0928978be2ce54cf45f163d4b57e1e96d41557d1a",529200],["8e2027bb070fdcd9c589f67e303843559487b7e21d4c6378e67ac69033722fe7",529200],["dfcef24111402ed1bdd45e9fa99b8f6aec0ae22a781c1b11d051be2c0a8571e9",529200],["38cf1a7ce43530ab5249b7d90371a93f33c26d1c6cfc1e7581421146df640227",523320]]},{"name":"Real Western Steel","artist":"Bobby Black","frames":5504085,"parts":[["f075ce5bc75e4457813beda462c2740d3c6cb77f7a326bf52f167a869c30c9f7",529200],["50484af6577e7ef7aea8415cacaeaef63fea145ecc3b7294a4f3e8afb001bf46",529200],["45e6423e341bfc3791b0a00906bad381f67f9cc599d3f01d76e70a681938b633",529200],["fbfca17d4562b654499b444d969a08cf9075f0361074196495b68691615e2bcc",529200],["867f91abe1a33f880a239bcbc030d21ab2c7f395c556819e045a1f30bae8ea03",529200],["8ffde75e639d184d963b043d861a13e304d44e0dada7128a2f63c9509ccfffc4",529200],["2d50352b3740c506cb9ab9a23d4436b82119a8f9e90a7c91e368d9ec5e2c1bc0",529200],["0b34307578c8d09b796a88d9225b7e816c847c2d269e0827ca78fc4fcfd17d90",529200],["c520c64d0ec6393bd734561fa5474af6369c30b363b55aaa9fd0ee1431286bdf",529200],["23b1b208c74bb57ccd5906833711976a2f8731ba207d7e516ed2dd18f75a2ba5",529200],["36e9402403dc520d6a15ff38ff35a4c40af36dd0e530a626454201ab160e9962",212085]]},{"name":"Hilo Steps","artist":"Hula Lula Band","frames":5424300,"parts":[["1faeb6db0546241b33616532627cbec3d5332048e98c766d967e8b0fb4a2bfcd",529200],["49a6f0950dfbe2c2a2d1122d101d78f919a3bfa86413552d48d0afb253a52e94",529200],["62d88a84b98271f9643802c6b8e006a4cb5c6f28ce10df28ed5e976c3b949838",529200],["543eb80c909a57e8e0616088f1bae07f1dc65e8ed0339f7717ecb1938a238159",529200],["8c619f95cb1854e08c79f8dbf221e3f013c84bee4c4d981af8d86cd85cc73c05",529200],["2591b458995ea6ba15de369170d0b336d2c926b32500ce64cedb79ea08663eca",529200],["1ec899e4f36f90b499b7ea95c5de29883c3c9c461b6d5f5c246578929e9a2a08",529200],["d79f83a4189584f152bd10d13f86b2bf220463ee691175c26601b898ad07888b",529200],["59cd8e946a058056900f94fd79ee072017e49f18cc912f23a8b1dc85c61c0723",529200],["2e82b313194cff84166596329f7b702c6fe5783b43f19b5e08f2df29d9989c4e",529200],["a628dfaea23f39bd180a4a08cbfec254184cdbf785620d8aab5af518118f2a44",132300]]},{"name":"South Seas Serenade","artist":"101 Strings Orchestra","frames":6119904,"parts":[["577c7dfdf378676520548c0cd0430999164fd6583b285978ad209cd34f91b19a",529200],["e0734fb95d3383f647a81dacaff32ea922bab1f99b34ed85ab9f5b9dbef96141",529200],["ea7915102b2a707d4105c9dc6639441984702d52db6393d9ac2e8f9cc4eda9f6",529200],["b2ff4f3a4944b0aa1d2834daeab54c6802b12001e49e3af35466dcebbeff0f53",529200],["29aa7bb86a416d72cf1a790b409562b05e1b23b261b3caa66d691fbf89a0fee3",529200],["efd14a663e064634240c4e03e9b92271a62319c2cf41260ecdb582449901984f",529200],["8ec2b4536b737250a1a3e082687bece2da5996a58dcac9484fcf5e25b3131e15",529200],["0ed8d8a7aeb29405777dba956b7f8eed2bace3a97918ddbee17afbade1f00acb",529200],["021eeda30bbffa6fb36275dff959680f252128f3f4ca6e98ccd413dc394e61f8",529200],["c01070a55817f65ba7ec05836fc760e087365c6ffb5d403ce87d99e8bc4ed3b6",529200],["06742d24fa745ef9cdae4b867b67eec50375586bb2af67c21d79818c0adf1e48",529200],["3410fd61ba1f8392d74d380dd40242d3ecdb103309c62f200a78e97d6828e996",298704]]},{"name":"Keel Row / John Peel","artist":"Steve Kendall & the Glencastle Sound","frames":4459980,"parts":[["17f45aa4887eb0c40bb3291c772d6bf0b0d524f07b2ccf3fda0015470ba81ea9",529200],["60e154ad448e2ca6328549c9c38105c994bbd2cbdc424996abfac1f652f12e60",529200],["8e1a377d7e0773c3f36090ce393fc2687c66c963a8698c0d3f4ca16198323bce",529200],["165be2ba45f65e6e56e5369b2a5af5948801fac86874aebbbae37c86e35883b3",529200],["2c0517c45560118df5cea3d3fb6b081cba66d7c2e5b0feda58ea4373c22442b8",529200],["9ebe9e890d00821e43a58d072349c529b16efce33394038b8b032b7c8bd8f4d3",529200],["84168ea26c50575cbbd819a2afa5c6db0885a1ad0f9d946f235e671fe4ac62d8",529200],["6fe16bc4809c2cafb34d34c9fa34ee2c91c02715fdf1267c6e326fe5066583cd",529200],["e6c5aaa11399243c2c89eda662e8c4a34fa0363abc89b45cb614f670f2a60f85",226380]]},{"name":"Sponge Bob Schwammkopf (Die krosse Krabbe)","artist":"The Toonosaurs","frames":1264788,"parts":[["6a4ee6aadbe1ca896857a2be9d26e2476f4620895368ccb30c1b95b3489554a2",529200],["9e37102ace0e6852f46ddfc9889646f8df8733975dbe8a74d400ea086a852ae9",529200],["b46d4b4037897a58a5079015307ef6853d15e51c3cd57f556b6ff16a0bcdfa1b",206388]]},{"name":"Spongebob Remix “Krusty Krab” (Remix)","artist":"Eugene The Dream","frames":5301551,"parts":[["0d4d2e2448dc6f6f039cdf45188584d83a801b60179612fc3ea2904e866c4843",529200],["f89345b7624fd515c0ebc191054341d35daf017842d43a4863408b97a0d4f518",529200],["49ec1e78d13f6873d1837ea6974d75435020eb7381f924235bd9db0507437d45",529200],["6697bf2eb23f36acbf7fd05a56bba67f41335e55a6f2f7c23af2a4db09fb8297",529200],["2edd1d1e00be0d0edd8786759b373914c0988a6e615cf495572f66685384451c",529200],["c7906d1f6f5cfe0a734abef94b789bbe5b685d472940f1bf45b0167a51b7b039",529200],["3f0758b714cc904156e2f88506379ee5f32de4f4c38faf127ff94f1de1a60bba",529200],["395fe123177559f5b2c8a6d2faf5bd4c0033c6aaad6d27535ec3417c0dc60233",529200],["9d671ae7c357de978b5990ae79f53440050f710c0a714fdd95b47a7d9e34fbd9",529200],["f5d7f33d806ae5c4775de07f7dcaa0a17dba65f89089710677abec8a5080bd67",538751]]},{"name":"無比失落の章魚哥","artist":"Onion-葱仔","frames":8639631,"parts":[["bec357823aa8cf0a8e5988a0242416819e3f804d5d4e1362bf6800c02343a84c",529200],["c9c517e8708f7015f60ea877982862cb2c9c50ed3104d7653c2984fe8668d94c",529200],["6b596867393097b27803580530887a44fe2529c91159cc8e4827ab87e9562de4",529200],["a9025e03aea46aac7f5071e07a733c8a6a987f424bc62c12f9d032a58fab280d",529200],["d15840e87b2c8f467ee1782fc94258c2473188421273a57ce790395eff74f0a4",529200],["9ebb26dd0d17323eb2cf0a414a9ac6be6630ea1fd190628f290e0ab3c08c76a1",529200],["0f95acebc844e1080d6a52164fa09bb6a6e42d665f01658bc46227618da343fa",529200],["a72f39f18b5613100df8cb5b41290b3086af76c028e25e2a5f0ad99b2ecb3bc4",529200],["b3f0d4552c45be074d60a333194cb4c3958b2dea5b34a8bf0b30ec64b233788a",529200],["86f89aafb0934add3e1266a696f0f119c4889738e6a369d7beb3b4dba7b842fe",529200],["5a91c8a25e1adbc11743c105bd5dbcfa716258af68c55fb653952ba75254a38f",529200],["5c614681455086044476db7c6b25fb199002fb521f8cd46e673a3c69faae4b1d",529200],["ec0668e4e0cc0730554feee0bdbfe40c99c65d5d87e77d14cf7ec4afc68eb6ec",529200],["f73ad1f278fc43711f857ae6fbac87577a5e69cf0684f1f2d2670944dedef49d",529200],["63d2409045ee6746295931734135b26bfe3b0b86a25fcf977a529f00ce870b83",529200],["8bb9fa2068cb6e6384469ec2b058e3dac2aa8bdd350e07c3bb80dfec5bc91b89",529200],["15f5d63e5ee32e1c06e8bdadb4356a26b9ddace8e33132f9834719a8d50813cf",172431]]}]};
 // A short buffer window keeps the mobile footprint independent of album length.
 // The selection page already contains the opening of track one. Direct links
@@ -1461,9 +1503,9 @@ function createCoastAlbum(catalog,opening,changed){
  const host=window===window.top
  if(!host||!window.WebGL2RenderingContext)return
  const landing=document.getElementById('port')
- const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<630
+ const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<=1060
  if(!landing&&!isPhone())return
- let mobile=false
+ let mobile=false,managing=false
  let panel,frame,wait,entry,loading,locked=false,landscape=true
  const full=()=>document.fullscreenElement||document.webkitFullscreenElement
  function unlock(){
@@ -1492,15 +1534,20 @@ function createCoastAlbum(catalog,opening,changed){
  }
  function fitFrame(){
   if(!frame)return
-  const w=panel.clientWidth,h=panel.clientHeight
+  const pad=getComputedStyle(panel)
+  // Nested restaurant scenes share a single safe rectangle, including dialogs.
+  const inset=side=>managing?parseFloat(pad['padding'+side])||0:0
+  const l=inset('Left'),r=inset('Right'),t=inset('Top'),b=inset('Bottom')
+  const w=panel.clientWidth-l-r,h=panel.clientHeight-t-b
+  frame.style.left=((panel.clientWidth+l-r)/2)+'px'
+  frame.style.top=((panel.clientHeight+t-b)/2)+'px'
   const turned=mobile&&landscape&&w<h
   frame.style.width=(turned?h:w)+'px'
   frame.style.height=(turned?w:h)+'px'
   frame.style.transform='translate(-50%,-50%)'+(turned?' rotate(90deg)':'')
   panel.dataset.turned=String(turned)
   const doc=frame.contentDocument
-  if(doc?.documentElement){
-   const pad=getComputedStyle(panel)
+  if(!managing&&doc?.documentElement){
    const edges=['Top','Right','Bottom','Left']
    edges.forEach((side,i)=>{
     const edge=edges[(i+(turned?1:0))%4]
@@ -1511,6 +1558,7 @@ function createCoastAlbum(catalog,opening,changed){
  const origTitle=document.title
  function close(){
   if(!panel)return
+  if(managing)frame?.contentWindow?.shiftWeb?.release?.()
   window.coastScore?.leave()
   minimize()
   clearTimeout(wait)
@@ -1518,7 +1566,7 @@ function createCoastAlbum(catalog,opening,changed){
   frame=panel=loading=null
   document.title=origTitle
   document.documentElement.classList.remove('sea-wide')
-  if(landing){landing.inert=false;document.getElementById('enter').focus({preventScroll:true})}
+  if(landing){landing.inert=false;document.getElementById(managing?'manage':'enter').focus({preventScroll:true})}
  }
  function back(){
   if(landing)history.back()
@@ -1526,6 +1574,7 @@ function createCoastAlbum(catalog,opening,changed){
    minimize()
    const target=new URL('../',entry)
    target.search=entry.search
+   target.searchParams.delete('screen')
    location.replace(target.href)
   }
  }
@@ -1536,11 +1585,12 @@ function createCoastAlbum(catalog,opening,changed){
  function mount(url,gesture){
   if(panel)return
   entry=new URL(url,location.href)
+  managing=entry.pathname.endsWith('/manage/')||entry.pathname.endsWith('/manage/index.html')
   mobile=isPhone()
   landscape=mobile
   window.coastScore?.begin(gesture)
   document.documentElement.classList.add('sea-wide')
-  document.title='比奇堡 · 海底漫游'
+  document.title=managing?'比奇堡 · 蟹堡王模拟经营':'比奇堡 · 海底漫游'
   if(landing)landing.inert=true
   panel=document.createElement('div')
   panel.id='seaHandset'
@@ -1553,7 +1603,7 @@ function createCoastAlbum(catalog,opening,changed){
   document.body.append(panel)
   if(gesture&&mobile)maximize()
   frame=document.createElement('iframe')
-  frame.title=mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
+  frame.title=managing?'比奇堡 · 蟹堡王模拟经营':mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
   frame.id='seaViewport'
   frame.allow='fullscreen; autoplay'
   frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
@@ -1592,7 +1642,7 @@ function createCoastAlbum(catalog,opening,changed){
  document.addEventListener('fullscreenchange',()=>{if(!full())unlock();fitFrame()})
  addEventListener('pageshow',fitFrame)
  if(!landing){mount(location.href,false);return}
- document.getElementById('enter').addEventListener('click',e=>{
+ for(const anchor of landing.querySelectorAll('#manage,#enter'))anchor.addEventListener('click',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
   const target=e.currentTarget.href
   e.preventDefault()
@@ -1603,6 +1653,91 @@ function createCoastAlbum(catalog,opening,changed){
 })()
 ;
 var CoastInflate=(()=>{var V=Object.defineProperty;var yr=Object.getOwnPropertyDescriptor;var wr=Object.getOwnPropertyNames;var mr=Object.prototype.hasOwnProperty;var xr=(r,n)=>{for(var t in n)V(r,t,{get:n[t],enumerable:!0})},zr=(r,n,t,a)=>{if(n&&typeof n=="object"||typeof n=="function")for(let e of wr(n))!mr.call(r,e)&&e!==t&&V(r,e,{get:()=>n[e],enumerable:!(a=yr(n,e))||a.enumerable});return r};var Ar=r=>zr(V({},"__esModule",{value:!0}),r);var Lr={};xr(Lr,{decode:()=>ur});var h=Uint8Array,S=Uint16Array,Mr=Int32Array,er=new h([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ir=new h([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Sr=new h([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ar=function(r,n){for(var t=new S(31),a=0;a<31;++a)t[a]=n+=1<<r[a-1];for(var e=new Mr(t[30]),a=1;a<30;++a)for(var c=t[a];c<t[a+1];++c)e[c]=c-t[a]<<5|a;return{b:t,r:e}},or=ar(er,2),sr=or.b,Ur=or.r;sr[28]=258,Ur[258]=28;var fr=ar(ir,0),Fr=fr.b,$r=fr.r,j=new S(32768);for(o=0;o<32768;++o)g=(o&43690)>>1|(o&21845)<<1,g=(g&52428)>>2|(g&13107)<<2,g=(g&61680)>>4|(g&3855)<<4,j[o]=((g&65280)>>8|(g&255)<<8)>>1;var g,o,I=(function(r,n,t){for(var a=r.length,e=0,c=new S(n);e<a;++e)r[e]&&++c[r[e]-1];var y=new S(n);for(e=1;e<n;++e)y[e]=y[e-1]+c[e-1]<<1;var p;if(t){p=new S(1<<n);var z=15-n;for(e=0;e<a;++e)if(r[e])for(var U=e<<4|r[e],w=n-r[e],i=y[r[e]-1]++<<w,s=i|(1<<w)-1;i<=s;++i)p[j[i]>>z]=U}else for(p=new S(a),e=0;e<a;++e)r[e]&&(p[e]=j[y[r[e]-1]++]>>15-r[e]);return p}),B=new h(288);for(o=0;o<144;++o)B[o]=8;var o;for(o=144;o<256;++o)B[o]=9;var o;for(o=256;o<280;++o)B[o]=7;var o;for(o=280;o<288;++o)B[o]=8;var o,hr=new h(32);for(o=0;o<32;++o)hr[o]=5;var o;var Dr=I(B,9,1);var Tr=I(hr,5,1),W=function(r){for(var n=r[0],t=1;t<r.length;++t)r[t]>n&&(n=r[t]);return n},u=function(r,n,t){var a=n/8|0;return(r[a]|r[a+1]<<8)>>(n&7)&t},Y=function(r,n){var t=n/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(n&7)},Cr=function(r){return(r+7)/8|0},Ir=function(r,n,t){return(n==null||n<0)&&(n=0),(t==null||t>r.length)&&(t=r.length),new h(r.subarray(n,t))};var Br=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],l=function(r,n,t){var a=new Error(n||Br[r]);if(a.code=r,Error.captureStackTrace&&Error.captureStackTrace(a,l),!t)throw a;return a},Zr=function(r,n,t,a){var e=r.length,c=a?a.length:0;if(!e||n.f&&!n.l)return t||new h(0);var y=!t,p=y||n.i!=2,z=n.i;y&&(t=new h(e*3));var U=function(rr){var nr=t.length;if(rr>nr){var tr=new h(Math.max(nr*2,rr));tr.set(t),t=tr}},w=n.f||0,i=n.p||0,s=n.b||0,x=n.l,Z=n.d,F=n.m,D=n.n,G=e*8;do{if(!x){w=u(r,i,1);var O=u(r,i+1,3);if(i+=3,O)if(O==1)x=Dr,Z=Tr,F=9,D=5;else if(O==2){var P=u(r,i,31)+257,J=u(r,i+10,15)+4,K=P+u(r,i+5,31)+1;i+=14;for(var T=new h(K),$=new h(19),f=0;f<J;++f)$[Sr[f]]=u(r,i+f*3,7);i+=J*3;for(var Q=W($),lr=(1<<Q)-1,vr=I($,Q,1),f=0;f<K;){var X=vr[u(r,i,lr)];i+=X&15;var v=X>>4;if(v<16)T[f++]=v;else{var A=0,E=0;for(v==16?(E=3+u(r,i,3),i+=2,A=T[f-1]):v==17?(E=3+u(r,i,7),i+=3):v==18&&(E=11+u(r,i,127),i+=7);E--;)T[f++]=A}}var k=T.subarray(0,P),m=T.subarray(P);F=W(k),D=W(m),x=I(k,F,1),Z=I(m,D,1)}else l(1);else{var v=Cr(i)+4,q=r[v-4]|r[v-3]<<8,L=v+q;if(L>e){z&&l(0);break}p&&U(s+q),t.set(r.subarray(v,L),s),n.b=s+=q,n.p=i=L*8,n.f=w;continue}if(i>G){z&&l(0);break}}p&&U(s+131072);for(var cr=(1<<F)-1,pr=(1<<D)-1,H=i;;H=i){var A=x[Y(r,i)&cr],M=A>>4;if(i+=A&15,i>G){z&&l(0);break}if(A||l(2),M<256)t[s++]=M;else if(M==256){H=i,x=null;break}else{var d=M-254;if(M>264){var f=M-257,C=er[f];d=u(r,i,(1<<C)-1)+sr[f],i+=C}var N=Z[Y(r,i)&pr],R=N>>4;N||l(3),i+=N&15;var m=Fr[R];if(R>3){var C=ir[R];m+=Y(r,i)&(1<<C)-1,i+=C}if(i>G){z&&l(0);break}p&&U(s+131072);var b=s+d;if(s<m){var _=c-m,gr=Math.min(m,b);for(_+s<0&&l(3);s<gr;++s)t[s]=a[_+s]}for(;s<b;++s)t[s]=t[s-m]}}n.l=x,n.p=H,n.b=s,n.f=w,x&&(w=1,n.m=F,n.d=Z,n.n=D)}while(!w);return s!=t.length&&y?Ir(t,0,s):t.subarray(0,s)};var Er=new h(0);var Gr=function(r,n){return((r[0]&15)!=8||r[0]>>4>7||(r[0]<<8|r[1])%31)&&l(6,"invalid zlib data"),(r[1]>>5&1)==+!n&&l(6,"invalid zlib data: "+(r[1]&32?"need":"unexpected")+" dictionary"),(r[1]>>3&4)+2};function ur(r,n){return Zr(r.subarray(Gr(r,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}var Or=typeof TextDecoder<"u"&&new TextDecoder,qr=0;try{Or.decode(Er,{stream:!0}),qr=1}catch{}return Ar(Lr);})();
+;
+function openCoastPacks(controller,{onCache=()=>{},onRetry=()=>{},heartbeat=()=>{}}={}){
+ const pathname=location.pathname.replace(/\/(?:walk|manage)\/(?:index\.html)?$/,'/')
+ const cacheName='lllidan-coast-1-'+pathname
+ // Optional persistent, same-origin caching. The game must also work in private
+ // mode and storage-restricted browsers without registering a service worker.
+ const cache=(async()=>{try{return await window.caches?.open(cacheName)}catch{return null}})()
+ async function readChecked(file,res){
+  if(!res?.ok)throw Error('Unavailable file')
+  const bytes=await res.arrayBuffer()
+  if(bytes.byteLength!==file.bytes)throw Error('Short file')
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  const hex=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')
+  if(hex!==file.digest)throw Error('Damaged file')
+  return bytes
+ }
+ async function getFile(file,isPart=false){
+  const store=await cache
+  const src=new URL(file.url,location.href)
+  if(src.origin!==location.origin)throw Error('Nonlocal file')
+  if(store){
+   try{
+    const match=await store.match(src.href)
+    if(match){
+     const data=await readChecked(file,match)
+     if(isPart)onCache()
+     return data
+    }
+   }catch{} // A bad cache entry is replaced by the verified download below.
+  }
+  for(let trial=0;;trial++){
+   if(controller.signal.aborted)throw Error('Cancelled')
+   const ctrl=new AbortController()
+   const cancel=()=>ctrl.abort()
+   controller.signal.addEventListener('abort',cancel,{once:true})
+   const timer=setTimeout(cancel,isPart?54000:14000)
+   if(trial&&isPart)onRetry(1)
+   try{
+    const res=await fetch(src,{signal:ctrl.signal,cache:trial?'reload':'default',redirect:'error'})
+    const data=await readChecked(file,res)
+    if(store)try{await store.put(src.href,new Response(data))}catch{}
+    return data
+   }catch(err){
+    if(controller.signal.aborted||trial>=(isPart?2:1))throw err
+    await new Promise(r=>setTimeout(r,400*(trial+1)))
+   }finally{
+    if(trial&&isPart)onRetry(-1)
+    clearTimeout(timer)
+    controller.signal.removeEventListener('abort',cancel)
+    if(isPart&&!controller.signal.aborted)heartbeat()
+   }
+  }
+ }
+ function unpack(bytes){
+  const pack=JSON.parse(new TextDecoder().decode(bytes))
+  if(pack.format!=='coast-v1'||!(pack.size>0&&pack.size<=bytes.byteLength))throw Error('Bad asset header')
+  const dest=new Uint8Array(pack.size)
+  let offset=0
+  for(const entry of pack.chunks){
+   const part=atob(entry)
+   for(let i=0;i<part.length;i++)dest[offset++]=part.charCodeAt(i)
+  }
+  if(offset!==pack.size)throw Error('Bad asset size')
+  return dest.buffer
+ }
+ function plan(pack,jobs,progress){
+  const out=new Uint8Array(pack.size)
+  let offset=0
+  for(const file of pack.files){
+   const start=offset
+   offset+=Math.min(196608,pack.size-offset)
+   jobs.push(async()=>{
+    const wire=await getFile(file,true)
+    if(controller.signal.aborted)return
+    const part=unpack(new Uint8Array(wire))
+    if(part.byteLength!==Math.min(196608,pack.size-start))throw Error('Bad block')
+    out.set(new Uint8Array(part),start)
+    progress();heartbeat()
+   })
+  }
+  if(offset!==pack.size)throw Error('Missing data')
+  return out.buffer
+ }
+ return {getFile,unpack,plan}
+}
 ;
 (()=>{
  if(window.seaHandset?.enabled)return
@@ -1714,94 +1849,14 @@ var CoastInflate=(()=>{var V=Object.defineProperty;var yr=Object.getOwnPropertyD
   paint(Math.floor(steps/jobs.length*86))
   note.textContent='场景资源　'+steps+' / '+jobs.length+(fromCache?'　已复用 '+fromCache+' 份':'')+(retries?'　重试中':'')
  }
- const pathname=location.pathname.replace(/\/walk\/(?:index\.html)?$/,'/')
- const cacheName='lllidan-coast-1-'+pathname
- // Optional persistent, same-origin caching. The game must also work in private
- // mode and storage-restricted browsers without registering a service worker.
- const cache=(async()=>{try{return await window.caches?.open(cacheName)}catch{return null}})()
- async function readChecked(file,res){
-  if(!res?.ok)throw Error('Unavailable file')
-  const bytes=await res.arrayBuffer()
-  if(bytes.byteLength!==file.bytes)throw Error('Short file')
-  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
-  const hex=Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')
-  if(hex!==file.digest)throw Error('Damaged file')
-  return bytes
- }
- async function getFile(file,isPart=false){
-  const store=await cache
-  const src=new URL(file.url,location.href)
-  if(src.origin!==location.origin)throw Error('Nonlocal file')
-  if(store){
-   try{
-    const match=await store.match(src.href)
-    if(match){
-     const data=await readChecked(file,match)
-     if(isPart)fromCache++
-     return data
-    }
-   }catch{} // A bad cache entry is replaced by the verified download below.
-  }
-  for(let trial=0;;trial++){
-   if(controller.signal.aborted)throw Error('Cancelled')
-   const ctrl=new AbortController()
-   const cancel=()=>ctrl.abort()
-   controller.signal.addEventListener('abort',cancel,{once:true})
-   const timer=setTimeout(cancel,isPart?54000:14000)
-   if(trial&&isPart){retries++;report()}
-   try{
-    const res=await fetch(src,{signal:ctrl.signal,cache:trial?'reload':'default',redirect:'error'})
-    const data=await readChecked(file,res)
-    if(store)try{await store.put(src.href,new Response(data))}catch{}
-    return data
-   }catch(err){
-    if(controller.signal.aborted||trial>=(isPart?2:1))throw err
-    await new Promise(r=>setTimeout(r,400*(trial+1)))
-   }finally{
-    if(trial&&isPart)retries--
-    clearTimeout(timer)
-    controller.signal.removeEventListener('abort',cancel)
-    if(isPart&&!trip.failed)heartbeat()
-   }
-  }
- }
+ const {getFile,unpack,plan}=openCoastPacks(controller,{heartbeat,onCache:()=>fromCache++,onRetry:n=>{retries+=n;report()}})
  // Dialogue travels through the same verified packet format. Reconstruct
  // the supplied recording in memory only when the listener requests it.
  trip.getFile=async file=>unpack(new Uint8Array(await getFile(file)))
- function unpack(bytes){
-  const pack=JSON.parse(new TextDecoder().decode(bytes))
-  if(pack.format!=='coast-v1'||!(pack.size>0&&pack.size<=bytes.byteLength))throw Error('Bad asset header')
-  const dest=new Uint8Array(pack.size)
-  let offset=0
-  for(const entry of pack.chunks){
-   const part=atob(entry)
-   for(let i=0;i<part.length;i++)dest[offset++]=part.charCodeAt(i)
-  }
-  if(offset!==pack.size)throw Error('Bad asset size')
-  return dest.buffer
- }
- function plan(pack){
-  const out=new Uint8Array(pack.size)
-  let offset=0
-  for(const file of pack.files){
-   const start=offset
-   offset+=Math.min(196608,pack.size-offset)
-   jobs.push(async()=>{
-    const wire=await getFile(file,true)
-    if(controller.signal.aborted)return
-    const part=unpack(new Uint8Array(wire))
-    if(part.byteLength!==Math.min(196608,pack.size-start))throw Error('Bad block')
-    out.set(new Uint8Array(part),start)
-    steps++;heartbeat();report()
-   })
-  }
-  if(offset!==pack.size)throw Error('Missing data')
-  return out.buffer
- }
  async function worker(){
   while(next<jobs.length&&!trip.failed)await jobs[next++]()
  }
- const [source,cast,paintData]=packs.map(plan)
+ const [source,cast,paintData]=packs.map(p=>plan(p,jobs,()=>{steps++;report()}))
  heartbeat();report()
  const parallel=navigator.connection?.saveData?3:5
  Promise.all(Array.from({length:parallel},worker)).then(()=>{

@@ -52,8 +52,11 @@ h2{font-size:clamp(22px,3.6svh,36px);line-height:1.22;font-weight:900;letter-spa
 .count{padding:4px 0 0 5px;font:700 14px/1.3 system-ui;color:#ddf5ff;letter-spacing:.07em}
 .count b{color:var(--gold)}
 .caption p{font-weight:560;font-size:clamp(14px,1.65svh,17px);margin:6px 0 0 2px;line-height:1.6}
-#enter,.done{display:flex;align-items:center;justify-content:center;gap:17px;min-height:60px;padding:0 1.65em;border:3px solid #062842;border-radius:99px;background:var(--gold);color:#092f4e;font-weight:950;letter-spacing:.01em;font-size:clamp(17px,2.3svh,22px);box-shadow:0 4px #062842,inset 0 -5px #f9ac36,inset 0 3px #fff3a2;white-space:nowrap}
-#enter svg{stroke-width:3.2}
+#enter,#manage,.done{display:flex;align-items:center;justify-content:center;gap:17px;min-height:60px;padding:0 1.65em;border:3px solid #062842;border-radius:99px;background:var(--gold);color:#092f4e;font-weight:950;letter-spacing:.01em;font-size:clamp(17px,2.3svh,22px);box-shadow:0 4px #062842,inset 0 -5px #f9ac36,inset 0 3px #fff3a2;white-space:nowrap}
+.routes{display:flex;gap:12px;flex-shrink:0}
+.routes svg{width:1.25em;height:1.25em;stroke-width:2.2}
+#manage,#enter{gap:.5em;padding:0 1.26em}
+#enter{background:#85ecdc;box-shadow:0 4px #062842,inset 0 -5px #39bfb8,inset 0 3px #c7fff3}
 #line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1vw,14px)}
 #line button{position:relative;border:2px solid #d6fcff87;border-radius:14px;isolation:isolate;overflow:hidden;height:clamp(60px,9svh,100px);box-shadow:0 3px 0 #001b36;background:#123e54}
 #line img,#line button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -86,7 +89,7 @@ legend{font-weight:900}
 .small, .credit{font-size:.81rem;color:#436278}
 .done{min-height:48px;width:100%;font-size:18px}
 .credit{text-align:center;margin:14px 0 0}
-@media(hover:hover){.chip:hover,.turn button:hover{background:#fff3a8;transform:translateY(-2px)}#enter:hover,.done:hover{background:#ffe97a;transform:translateY(-2px)}#line button:hover{border-color:var(--gold);transform:translateY(-3px)}}
+@media(hover:hover){.chip:hover,.turn button:hover{background:#fff3a8;transform:translateY(-2px)}#enter:hover{background:#adfff1;transform:translateY(-2px)}#manage:hover,.done:hover{background:#ffe97a;transform:translateY(-2px)}#line button:hover{border-color:var(--gold);transform:translateY(-3px)}}
 @media(max-aspect-ratio:9/10){
  :root{--dock:clamp(126px,17svh,166px)}
  .ocean{bottom:calc(var(--dock) - 32px)}
@@ -107,12 +110,13 @@ legend{font-weight:900}
  .location{gap:5px}
  .caption p{font-size:14px}
  .location svg{width:24px}
- #enter{width:100%;min-height:53px;font-size:18px}
+ .routes{gap:8px}
+ #enter,#manage{flex:1;min-height:53px;font-size:clamp(16px,4.3vw,18px);padding:0 .5em;gap:.38em}
  #line{gap:7px}
  #line button{height:48px;border-radius:10px}
  #line button:after,#line span{display:none}
 }
-@media(max-width:740px) and (min-aspect-ratio:9/10){.summary{flex-direction:row;align-items:center}.caption p{display:none}#enter{width:auto}}
+@media(max-width:740px) and (min-aspect-ratio:9/10){.summary{flex-direction:row;align-items:center}.caption p{display:none}#enter,#manage{min-width:126px;flex:none}}
 @media(max-height:565px) and (orientation:landscape){
  :root{--dock:60px}
  #port{min-height:300px}
@@ -124,7 +128,7 @@ legend{font-weight:900}
  .caption p{display:none}
  #dock{width:min(740px,calc(100% - 108px));bottom:max(10px,env(safe-area-inset-bottom))}
  .summary{margin-bottom:11px}
- #enter{font-size:15px;min-height:40px;padding:0 1em;gap:8px;border-width:2px}
+ #enter,#manage{font-size:15px;min-height:42px;min-width:118px;padding:0 .9em;gap:8px;border-width:2px}
  #line button{height:44px;border-radius:9px}
  #line span{font-size:12px}
  #port:after{background:linear-gradient(to top,#062740 0,#062740d9 70px,transparent 127px)}
@@ -134,8 +138,22 @@ legend{font-weight:900}
 
 html.sea-wide,html.sea-wide body{overflow:hidden;overscroll-behavior:none;height:100%}
 html.sea-wide #port{display:none}
-@media(pointer:coarse) and (max-width:630px) and (orientation:portrait){
- #enter span:after{content:" · 横屏";margin-left:.15em}
+@media(max-width:650px) and (min-aspect-ratio:9/10){
+ #dock{width:calc(100% - max(32px,env(safe-area-inset-left)) - max(32px,env(safe-area-inset-right)))}
+ .summary{gap:6px}
+ .location h2{font-size:19px}
+ .count{display:none}
+}
+@media(max-width:485px) and (min-aspect-ratio:9/10){
+ #dock{width:92%}
+ #enter,#manage{min-width:95px;padding:0 9px;font-size:14px}
+ .routes svg,.location svg{display:none}
+ .location h2{font-size:16px}
+}
+@media(orientation:portrait) and (max-height:625px){
+ .caption p{display:none}
+ .summary{gap:9px;margin-bottom:12px}
+ #enter,#manage{min-height:46px}
 }
 
 #arrivalTools{display:flex;gap:8px;align-items:center}

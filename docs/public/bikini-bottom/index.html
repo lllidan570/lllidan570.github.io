@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#072e4d">
   <base href="/bikini-bottom/">
-  <title>比奇堡 · 海底漫游 | lllidan</title>
-  <meta name="description" content="从海螺街出发，去蟹堡王吃午饭，到水母田散步。六处街景任选起点，在电脑或手机上自由探索 3D 比奇堡。">
+  <title>比奇堡 · 模拟经营与自由漫游 | lllidan</title>
+  <meta name="description" content="从第一张餐桌开始经营蟹堡王，赚工资、装修店铺和新家。也能从六处街景出发，在电脑和手机上自由探索 3D 比奇堡。">
   <link rel="canonical" href="https://lllidan.cc/bikini-bottom/">
-  <meta property="og:title" content="比奇堡 · 海底漫游">
-  <meta property="og:description" content="选个落脚点，走进这座海底小城。">
+  <meta property="og:title" content="比奇堡 · 模拟经营与自由漫游">
+  <meta property="og:description" content="开张营业，或选个落脚点，走进这座海底小城。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lllidan.cc/bikini-bottom/">
   <meta property="og:image" content="https://lllidan.cc/bikini-bottom/views/street.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/logo.png">
-  <link rel="stylesheet" href="./arrival.css?v=4">
+  <link rel="stylesheet" href="./arrival.css?v=12">
 </head>
 <body>
 <main id="port" aria-label="比奇堡选景">
@@ -27,7 +27,7 @@
   <a class="chip" href="/" aria-label="返回 lllidan 博客首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7M4 12h16"/></svg>返回博客</a>
   <div id="arrivalTools">
   <button type="button" class="chip" id="previewScore" aria-label="漫游歌单" aria-haspopup="dialog" title="漫游歌单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.6" cy="17.7" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="14.7" rx="3.3" ry="2.8"/><path class="slash" d="M3 3l18 18"/></svg><span>歌单</span></button>
-  <button class="chip" id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M16.9 7.1 14 14l-6.9 2.9L10 10zM10 10l4 4"/></svg>漫游指南</button>
+  <button class="chip" id="tips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M16.9 7.1 14 14l-6.9 2.9L10 10zM10 10l4 4"/></svg>游玩指南</button>
   </div>
  </header>
  <h1 aria-label="比奇堡"><span aria-hidden="true"><b>比</b><b>奇</b><b>堡</b></span><small lang="en">BIKINI BOTTOM</small></h1>
@@ -41,7 +41,10 @@
     <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><h2 id="place">海螺街</h2><span class="count"><b id="current">01</b> / 06</span></div>
     <p id="intro">沿着贝壳铺的小路，去敲敲三位邻居的门。</p>
    </div>
-   <a id="enter" href="./walk/?place=street"><span>进入 3D 漫游</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   <div class="routes" role="group" aria-label="选择玩法">
+    <a id="manage" href="./manage/" aria-label="模拟经营，去蟹堡王开店"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15v-2A4.5 4.5 0 1 1 8 4.6a4.6 4.6 0 0 1 8 0A4.5 4.5 0 1 1 19 13v7H5zM5 16h14M10 12l-.5-3M14 12l.5-3"/></svg><span>模拟经营</span></a>
+    <a id="enter" href="./walk/?place=street"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/></svg><span>自由漫游</span></a>
+   </div>
   </div>
   <nav id="line" aria-label="六处街景"></nav>
  </section>
@@ -71,12 +74,14 @@
 <audio id="player" preload="none" hidden></audio>
 <dialog id="guide" aria-labelledby="how">
  <form method="dialog">
-  <div class="heading"><h2 id="how">漫游指南</h2><button class="close" aria-label="关闭指南">×</button></div>
-  <p>左右滑动或点下方的街景，选好出发点，再点「进入 3D 漫游」。</p>
+  <div class="heading"><h2 id="how">游玩指南</h2><button class="close" aria-label="关闭指南">×</button></div>
+  <p>点「模拟经营」接手蟹堡王。想逛街，左右滑动选好出发点，再点「自由漫游」。</p>
   <dl>
-   <dt>手机</dt><dd>横握手机，左手推摇杆，右手拖动画面。摇杆推满加速，点向上箭头跳跃。</dd>
+   <dt>开店</dt><dd>跟着指引接单、煎肉、上菜，再用收入修店、添家具。暂停菜单里可以导入或导出进度。</dd>
+   <dt>存档</dt><dd>经营进度和漫游朋友簿分别保存在当前浏览器。清除网站数据前，请先导出经营存档。</dd>
+   <dt>手机</dt><dd>两种玩法都可横握手机。营业时点提示操作，漫游时左手推摇杆，右手拖动环视，点向上箭头跳跃。</dd>
    <dt>电脑</dt><dd>用 WASD 移动，Shift 加速，空格跳跃。点空白处环视，按 Esc 释放鼠标。</dd>
-   <dt>声音</dt><dd>点进入后自动循环 14 首配乐。点音符选曲或暂停。点「居民」找邻居聊天，音乐会自动调低，让你听清国语对白。</dd>
+   <dt>声音</dt><dd>点进入后自动循环 14 首配乐。在本页或漫游电台选曲，经营时可在暂停菜单控制配乐。点「居民」找邻居聊天，音乐会自动调低，让你听清国语对白。</dd>
    <dt>探索</dt><dd>靠近居民或大门，点提示或按 E 互动。点地图换地点，太阳切昼夜，相机保存照片。</dd>
   </dl>
   <fieldset><legend>3D 画质</legend>
@@ -89,7 +94,7 @@
 </dialog>
 <noscript><style>#arrivalTools,.turn,#dock{display:none!important}</style><nav class="still" aria-label="浏览实景图片"><a href="views/street.webp">海螺街</a><a href="views/pineapple.webp">菠萝屋</a><a href="views/diner.webp">蟹堡王</a><a href="views/fields.webp">水母田</a><a href="views/tree.webp">珊迪树屋</a><a href="views/night.webp">海螺街夜景</a></nav></noscript>
 <script>const places=[{"id":"street","stop":0,"title":"海螺街","text":"沿着贝壳铺的小路，去敲敲三位邻居的门。"},{"id":"pineapple","stop":1,"title":"菠萝屋","text":"走近圆门，看看海绵宝宝家的客厅和螺旋楼梯。"},{"id":"diner","stop":2,"title":"蟹堡王","text":"到收银台前按一下铃，看看今天谁来吃午饭。"},{"id":"fields","stop":5,"title":"水母田","text":"穿过珊瑚，轻轻碰一下飘过来的粉红水母。"},{"id":"tree","stop":4,"title":"珊迪树屋","text":"走进透明穹顶，找一找大橡树下的秘密。"},{"id":"night","stop":0,"night":true,"title":"海螺街夜景","text":"等窗户亮起暖光，跟着晚归的居民去兜风。"}];</script>
-<script src="arrival.js?v=4"></script>
+<script src="arrival.js?v=12"></script>
 <script>const coastPlaylist={"rate":44100,"pad":5292,"tracks":[{"name":"Sponge Bob Squarepants (Credits Titles)","artist":"The Toonosaurs","frames":1975680,"parts":[["644b53f98607f00a3ccbc4fe7e1f8fae772cb8820b879cf6b5ce4d215ad13e26",211680],["667be720fd8dc12b19d18045ffd0674548443d36640e45fe598c911f26cc9690",529200],["af979eb8951dfb755fde72bd400461c63aea903a8fdd86be54aaeab90629cf17",529200],["9966c3e7df86f41b0dc75098bb5497fd194d03aaac982e93a3c0de360c8dbf36",529200],["31b5fcb5a615aa3dbc1586312efd60abcca2961f784db1831e4d924124cd733f",176400]]},{"name":"Dancing the Hula","artist":"Nina Keali'wahamana & The Hiram Olsen Group","frames":4365900,"parts":[["6aa9aaeb4ee4554d225959e98c297f7c76c04cc94f5b7c540b7ea707715a93cc",529200],["25582f57e5248f4bd40b0eeaf9dd6493d7a10f44846277f748a24a07a446b788",529200],["07931e06399be37ed89c5d4798057602aa126b0186097c748872e3b08cbdd82c",529200],["1a4130099d02911ff1f9461acf919142bb5c8b823dae8be0a4da6c457e6cf4e6",529200],["7f078206638bf218b466c319b3c7f62179b698a4af7194caf1362f32707a56a0",529200],["33b63e7db10d8699a6a0a47204e4dac3a74592e93e262470c6f278167cb8f41a",529200],["372105669279a83db2302080ba8d0d81e2db15a48de5fd2dfec8f60779d051c3",529200],["931234bd8e9780ac5ff11f88a26a9039d53bcb407bde37a4462ee23882377cac",529200],["0ba776a1715fc33c456330c69268769145cbcb9f8be7abce6754a687c7ecac11",132300]]},{"name":"Hilo March","artist":"Various Artists","frames":4955516,"parts":[["cd16abccaa9862d58545fb146c2002e0370adbc94ab08f283fe3f7669a419368",529200],["a20a5a28cc0a9e370e7577148ee55e3a8ffb258eb65daaf2fbeed5a71ab28b10",529200],["389035d765a914312a410feca85154537a22c188d9c9dc70c39f4e50e139bee6",529200],["0d19420036a84ca3b3c078fcc97e7d6ba56ddc807ac438235374604e4e1746e2",529200],["4a34166df88669a48fdcba47a1a6c3ac55df55fb5c6c8e4f24e3636e934ea916",529200],["c8d99fc8121ceb6e8c21c0c394e244b6443c6a916d156480cf7b163c04593d5e",529200],["4e831d1dabbb8665a58316d73cdce8f3dafcebc5092356e67d4dbadc6609b4b5",529200],["aca153998bc712d0a013fc95cc06655e77b13dcde30b1477a186c17f9ca23ad7",529200],["23fa8fb63069689fe8561207125aef3e7c208c263d4583b1b307701fd7707305",529200],["2e0df52c4a1efc97060a9818f98be7488e21d40ee5807527e3041c096d664c68",192716]]},{"name":"Dreamboat on the Shore","artist":"Hula Lula Band","frames":6291600,"parts":[["6dcfd11ff1beace8e43b0b52ad6abf5d1e6e135f66dabca797fcf1eb46953675",529200],["2f01f404cc12224fa837557569e5ef6f4834dcc181b0985f0e05402f2c8dfead",529200],["ad77935ce11c42fd116b9982409d23d321247850adb331afdd9492ce46a37f75",529200],["3ebee087be288117fa983550b24654c8a971880c51c4c6203e00798e6dcb35a4",529200],["db91f2ef4c7ad7afd5829ba72dabf8589b629661e09a1a0907eb7975adc16ef2",529200],["2c27e1c4ffda8fce29bed8ca1326b146a4a9d1b3876ce4fc21d2d3cd43983c95",529200],["6f45c89a50d3a83eb4499b657a560c5940bb1d79ee9e1cf1ad03bc28bf01a0b2",529200],["b0c43dd047db791c55e807f6d43e3d575d97c3d18d7d3c7bfd54de06a81ebc43",529200],["570fba4b1b07d268af80d1e7664323c9f1f1bc9ab1dce2ebb1f586445b8d45f8",529200],["bac8dff794abd3721c062fb090630a58a40aba5a20d259f6bb98a026aaf34751",529200],["f5e22c2a71a2dd7669fa78a5b6b6f64b9b1eb4d8ef4f1f34264ee9bc0c416ba2",529200],["bd007c3d621f3b06bb47cc194cbf51f41c76d6c446f17ed2f914e57b707a92cf",470400]]},{"name":"Kohala March","artist":"Hula Hawaiians","frames":5877648,"parts":[["eb7f809d00bc9d7aeb3f44a6f81255d1cad1c445fc420204e9593ce2f829f81a",529200],["6787501fba91ed9a826afb0439a84aee9a8b7e151c9de0032510f4a394a9bf72",529200],["149d2229c59d17333365415c6b3c54c5d7b3f553dabf0dcc66f1594d34bbb4e0",529200],["9ce2b3374e10687ff7170fe510d44fa1457256e5ab2d285b7f87c099c32b8ca7",529200],["935179cfea8a98993812691567f71c9520b2ab085cb8b8b794ba0a2d5be8f0a2",529200],["3ce1ad8b88b204c59d5c5f2180d54a6bc52647bce9eab4121ca284d2022efcbd",529200],["a4035635eb6dd061c4c2177a3b57dfc27f233f97c5d98cec09fa21cb63a2725e",529200],["a04c13d4c453873f2f781f73d16f2136a2d52e826ff1275af962e326a1a0e12a",529200],["76cb9990c81563e2ddafe0b0d0eacf1d403ff6483348d7eee17d912a99f82467",529200],["d51cc5c2e12e8f982e863e264e7abaa214f7118b5753768aaa8d1b3e5738586c",529200],["dce54bfa0dd4f4cb6a60619cbc469f0d2011a897256883d1351aaa40d75ca46e",529200],["c6f38850d29a21ee812937148a447c1a89c4c04695ef03461175ec0019d78cf0",56448]]},{"name":"Moloka'i Nui","artist":"Nina Keali'wahamana & The Hiram Olsen Group","frames":4321800,"parts":[["7801055ce89ca8696441dfadcf7a4b4ed9216c07a4a281d60c69d61cef8d514b",529200],["48fe962164914c41646bd24c39fb4ac6d18ab026fd3ed8c43195ce90a9863170",529200],["42031fb3249bb4a5a8182c58e5bc5cdb3d77dc9dd1041a6e302936ed1ede337a",529200],["1bd421dcdaa08b5d29f86ca7a00fd1a8d74e835e675e32a265aacfd5becb872c",529200],["f55cb4590f586f9e475ea4645d77db58ebb1541102ccac6d6942065e9bb4341d",529200],["3d3583812fd6bfa9e12a6c4511af25d9b589ea6e7ec5e76f317e46107ecba58d",529200],["61ba47e7db7e92fba19403880f1b3d5ebba27be1a2fa6e09dbb73c1f09657145",529200],["292c6a1b4e5e3785fb7339622399847752a19f82ecf31ab4d84cc25c7e8851b6",529200],["140577f2dc48331f59f0f2d11e2b4dc0444cc17a13d176c0d0dfd9714fb20755",88200]]},{"name":"Honolulu Hail","artist":"Hula Lula Band","frames":6873720,"parts":[["6323d730250328371c65c0788ad136e2915c8d461e1ee88e11e8143201f0141c",529200],["6a5f7c9ff0fbc43daf8a945858261bd3bf301a2e4c3e2edb5515f0a3808b5c36",529200],["cd4bfe94d4c99ed1d4f20982a467072f6e08a426ed35fd055583de181130193e",529200],["70935e224b6080a1a25554f4a5f4be8405c327b57f284cbc3c40cd27c3a653f0",529200],["7cff8cfe81c18a3a0c8c977c33077b15a28697cbcade0ab4b2a39bea76a73d40",529200],["998f04be1b8c301ed661e79307846debdec1abca82560c7c9c0eeb64ec730168",529200],["cd4b28934119b921078d85d5414f9536f0e7069c421e75edb1accc1fc42f27ab",529200],["6998d5f63b3c7f35e22bf81f452ba6d76568eda894fe5872c92f4dfe5bf2b3b4",529200],["226e37822f06cc29ef9739ecb4e5e32e4710a5698a30ee8d4108206adfab2a5e",529200],["1fa48e4aeffb75310a21c8a0928978be2ce54cf45f163d4b57e1e96d41557d1a",529200],["8e2027bb070fdcd9c589f67e303843559487b7e21d4c6378e67ac69033722fe7",529200],["dfcef24111402ed1bdd45e9fa99b8f6aec0ae22a781c1b11d051be2c0a8571e9",529200],["38cf1a7ce43530ab5249b7d90371a93f33c26d1c6cfc1e7581421146df640227",523320]]},{"name":"Real Western Steel","artist":"Bobby Black","frames":5504085,"parts":[["f075ce5bc75e4457813beda462c2740d3c6cb77f7a326bf52f167a869c30c9f7",529200],["50484af6577e7ef7aea8415cacaeaef63fea145ecc3b7294a4f3e8afb001bf46",529200],["45e6423e341bfc3791b0a00906bad381f67f9cc599d3f01d76e70a681938b633",529200],["fbfca17d4562b654499b444d969a08cf9075f0361074196495b68691615e2bcc",529200],["867f91abe1a33f880a239bcbc030d21ab2c7f395c556819e045a1f30bae8ea03",529200],["8ffde75e639d184d963b043d861a13e304d44e0dada7128a2f63c9509ccfffc4",529200],["2d50352b3740c506cb9ab9a23d4436b82119a8f9e90a7c91e368d9ec5e2c1bc0",529200],["0b34307578c8d09b796a88d9225b7e816c847c2d269e0827ca78fc4fcfd17d90",529200],["c520c64d0ec6393bd734561fa5474af6369c30b363b55aaa9fd0ee1431286bdf",529200],["23b1b208c74bb57ccd5906833711976a2f8731ba207d7e516ed2dd18f75a2ba5",529200],["36e9402403dc520d6a15ff38ff35a4c40af36dd0e530a626454201ab160e9962",212085]]},{"name":"Hilo Steps","artist":"Hula Lula Band","frames":5424300,"parts":[["1faeb6db0546241b33616532627cbec3d5332048e98c766d967e8b0fb4a2bfcd",529200],["49a6f0950dfbe2c2a2d1122d101d78f919a3bfa86413552d48d0afb253a52e94",529200],["62d88a84b98271f9643802c6b8e006a4cb5c6f28ce10df28ed5e976c3b949838",529200],["543eb80c909a57e8e0616088f1bae07f1dc65e8ed0339f7717ecb1938a238159",529200],["8c619f95cb1854e08c79f8dbf221e3f013c84bee4c4d981af8d86cd85cc73c05",529200],["2591b458995ea6ba15de369170d0b336d2c926b32500ce64cedb79ea08663eca",529200],["1ec899e4f36f90b499b7ea95c5de29883c3c9c461b6d5f5c246578929e9a2a08",529200],["d79f83a4189584f152bd10d13f86b2bf220463ee691175c26601b898ad07888b",529200],["59cd8e946a058056900f94fd79ee072017e49f18cc912f23a8b1dc85c61c0723",529200],["2e82b313194cff84166596329f7b702c6fe5783b43f19b5e08f2df29d9989c4e",529200],["a628dfaea23f39bd180a4a08cbfec254184cdbf785620d8aab5af518118f2a44",132300]]},{"name":"South Seas Serenade","artist":"101 Strings Orchestra","frames":6119904,"parts":[["577c7dfdf378676520548c0cd0430999164fd6583b285978ad209cd34f91b19a",529200],["e0734fb95d3383f647a81dacaff32ea922bab1f99b34ed85ab9f5b9dbef96141",529200],["ea7915102b2a707d4105c9dc6639441984702d52db6393d9ac2e8f9cc4eda9f6",529200],["b2ff4f3a4944b0aa1d2834daeab54c6802b12001e49e3af35466dcebbeff0f53",529200],["29aa7bb86a416d72cf1a790b409562b05e1b23b261b3caa66d691fbf89a0fee3",529200],["efd14a663e064634240c4e03e9b92271a62319c2cf41260ecdb582449901984f",529200],["8ec2b4536b737250a1a3e082687bece2da5996a58dcac9484fcf5e25b3131e15",529200],["0ed8d8a7aeb29405777dba956b7f8eed2bace3a97918ddbee17afbade1f00acb",529200],["021eeda30bbffa6fb36275dff959680f252128f3f4ca6e98ccd413dc394e61f8",529200],["c01070a55817f65ba7ec05836fc760e087365c6ffb5d403ce87d99e8bc4ed3b6",529200],["06742d24fa745ef9cdae4b867b67eec50375586bb2af67c21d79818c0adf1e48",529200],["3410fd61ba1f8392d74d380dd40242d3ecdb103309c62f200a78e97d6828e996",298704]]},{"name":"Keel Row / John Peel","artist":"Steve Kendall & the Glencastle Sound","frames":4459980,"parts":[["17f45aa4887eb0c40bb3291c772d6bf0b0d524f07b2ccf3fda0015470ba81ea9",529200],["60e154ad448e2ca6328549c9c38105c994bbd2cbdc424996abfac1f652f12e60",529200],["8e1a377d7e0773c3f36090ce393fc2687c66c963a8698c0d3f4ca16198323bce",529200],["165be2ba45f65e6e56e5369b2a5af5948801fac86874aebbbae37c86e35883b3",529200],["2c0517c45560118df5cea3d3fb6b081cba66d7c2e5b0feda58ea4373c22442b8",529200],["9ebe9e890d00821e43a58d072349c529b16efce33394038b8b032b7c8bd8f4d3",529200],["84168ea26c50575cbbd819a2afa5c6db0885a1ad0f9d946f235e671fe4ac62d8",529200],["6fe16bc4809c2cafb34d34c9fa34ee2c91c02715fdf1267c6e326fe5066583cd",529200],["e6c5aaa11399243c2c89eda662e8c4a34fa0363abc89b45cb614f670f2a60f85",226380]]},{"name":"Sponge Bob Schwammkopf (Die krosse Krabbe)","artist":"The Toonosaurs","frames":1264788,"parts":[["6a4ee6aadbe1ca896857a2be9d26e2476f4620895368ccb30c1b95b3489554a2",529200],["9e37102ace0e6852f46ddfc9889646f8df8733975dbe8a74d400ea086a852ae9",529200],["b46d4b4037897a58a5079015307ef6853d15e51c3cd57f556b6ff16a0bcdfa1b",206388]]},{"name":"Spongebob Remix “Krusty Krab” (Remix)","artist":"Eugene The Dream","frames":5301551,"parts":[["0d4d2e2448dc6f6f039cdf45188584d83a801b60179612fc3ea2904e866c4843",529200],["f89345b7624fd515c0ebc191054341d35daf017842d43a4863408b97a0d4f518",529200],["49ec1e78d13f6873d1837ea6974d75435020eb7381f924235bd9db0507437d45",529200],["6697bf2eb23f36acbf7fd05a56bba67f41335e55a6f2f7c23af2a4db09fb8297",529200],["2edd1d1e00be0d0edd8786759b373914c0988a6e615cf495572f66685384451c",529200],["c7906d1f6f5cfe0a734abef94b789bbe5b685d472940f1bf45b0167a51b7b039",529200],["3f0758b714cc904156e2f88506379ee5f32de4f4c38faf127ff94f1de1a60bba",529200],["395fe123177559f5b2c8a6d2faf5bd4c0033c6aaad6d27535ec3417c0dc60233",529200],["9d671ae7c357de978b5990ae79f53440050f710c0a714fdd95b47a7d9e34fbd9",529200],["f5d7f33d806ae5c4775de07f7dcaa0a17dba65f89089710677abec8a5080bd67",538751]]},{"name":"無比失落の章魚哥","artist":"Onion-葱仔","frames":8639631,"parts":[["bec357823aa8cf0a8e5988a0242416819e3f804d5d4e1362bf6800c02343a84c",529200],["c9c517e8708f7015f60ea877982862cb2c9c50ed3104d7653c2984fe8668d94c",529200],["6b596867393097b27803580530887a44fe2529c91159cc8e4827ab87e9562de4",529200],["a9025e03aea46aac7f5071e07a733c8a6a987f424bc62c12f9d032a58fab280d",529200],["d15840e87b2c8f467ee1782fc94258c2473188421273a57ce790395eff74f0a4",529200],["9ebb26dd0d17323eb2cf0a414a9ac6be6630ea1fd190628f290e0ab3c08c76a1",529200],["0f95acebc844e1080d6a52164fa09bb6a6e42d665f01658bc46227618da343fa",529200],["a72f39f18b5613100df8cb5b41290b3086af76c028e25e2a5f0ad99b2ecb3bc4",529200],["b3f0d4552c45be074d60a333194cb4c3958b2dea5b34a8bf0b30ec64b233788a",529200],["86f89aafb0934add3e1266a696f0f119c4889738e6a369d7beb3b4dba7b842fe",529200],["5a91c8a25e1adbc11743c105bd5dbcfa716258af68c55fb653952ba75254a38f",529200],["5c614681455086044476db7c6b25fb199002fb521f8cd46e673a3c69faae4b1d",529200],["ec0668e4e0cc0730554feee0bdbfe40c99c65d5d87e77d14cf7ec4afc68eb6ec",529200],["f73ad1f278fc43711f857ae6fbac87577a5e69cf0684f1f2d2670944dedef49d",529200],["63d2409045ee6746295931734135b26bfe3b0b86a25fcf977a529f00ce870b83",529200],["8bb9fa2068cb6e6384469ec2b058e3dac2aa8bdd350e07c3bb80dfec5bc91b89",529200],["15f5d63e5ee32e1c06e8bdadb4356a26b9ddace8e33132f9834719a8d50813cf",172431]]}]};
 // A short buffer window keeps the mobile footprint independent of album length.
 // The selection page already contains the opening of track one. Direct links
@@ -675,9 +680,9 @@ function createCoastAlbum(catalog,opening,changed){
  const host=window===window.top
  if(!host||!window.WebGL2RenderingContext)return
  const landing=document.getElementById('port')
- const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<630
+ const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(innerWidth,innerHeight)<=1060
  if(!landing&&!isPhone())return
- let mobile=false
+ let mobile=false,managing=false
  let panel,frame,wait,entry,loading,locked=false,landscape=true
  const full=()=>document.fullscreenElement||document.webkitFullscreenElement
  function unlock(){
@@ -706,15 +711,20 @@ function createCoastAlbum(catalog,opening,changed){
  }
  function fitFrame(){
   if(!frame)return
-  const w=panel.clientWidth,h=panel.clientHeight
+  const pad=getComputedStyle(panel)
+  // Nested restaurant scenes share a single safe rectangle, including dialogs.
+  const inset=side=>managing?parseFloat(pad['padding'+side])||0:0
+  const l=inset('Left'),r=inset('Right'),t=inset('Top'),b=inset('Bottom')
+  const w=panel.clientWidth-l-r,h=panel.clientHeight-t-b
+  frame.style.left=((panel.clientWidth+l-r)/2)+'px'
+  frame.style.top=((panel.clientHeight+t-b)/2)+'px'
   const turned=mobile&&landscape&&w<h
   frame.style.width=(turned?h:w)+'px'
   frame.style.height=(turned?w:h)+'px'
   frame.style.transform='translate(-50%,-50%)'+(turned?' rotate(90deg)':'')
   panel.dataset.turned=String(turned)
   const doc=frame.contentDocument
-  if(doc?.documentElement){
-   const pad=getComputedStyle(panel)
+  if(!managing&&doc?.documentElement){
    const edges=['Top','Right','Bottom','Left']
    edges.forEach((side,i)=>{
     const edge=edges[(i+(turned?1:0))%4]
@@ -725,6 +735,7 @@ function createCoastAlbum(catalog,opening,changed){
  const origTitle=document.title
  function close(){
   if(!panel)return
+  if(managing)frame?.contentWindow?.shiftWeb?.release?.()
   window.coastScore?.leave()
   minimize()
   clearTimeout(wait)
@@ -732,7 +743,7 @@ function createCoastAlbum(catalog,opening,changed){
   frame=panel=loading=null
   document.title=origTitle
   document.documentElement.classList.remove('sea-wide')
-  if(landing){landing.inert=false;document.getElementById('enter').focus({preventScroll:true})}
+  if(landing){landing.inert=false;document.getElementById(managing?'manage':'enter').focus({preventScroll:true})}
  }
  function back(){
   if(landing)history.back()
@@ -740,6 +751,7 @@ function createCoastAlbum(catalog,opening,changed){
    minimize()
    const target=new URL('../',entry)
    target.search=entry.search
+   target.searchParams.delete('screen')
    location.replace(target.href)
   }
  }
@@ -750,11 +762,12 @@ function createCoastAlbum(catalog,opening,changed){
  function mount(url,gesture){
   if(panel)return
   entry=new URL(url,location.href)
+  managing=entry.pathname.endsWith('/manage/')||entry.pathname.endsWith('/manage/index.html')
   mobile=isPhone()
   landscape=mobile
   window.coastScore?.begin(gesture)
   document.documentElement.classList.add('sea-wide')
-  document.title='比奇堡 · 海底漫游'
+  document.title=managing?'比奇堡 · 蟹堡王模拟经营':'比奇堡 · 海底漫游'
   if(landing)landing.inert=true
   panel=document.createElement('div')
   panel.id='seaHandset'
@@ -767,7 +780,7 @@ function createCoastAlbum(catalog,opening,changed){
   document.body.append(panel)
   if(gesture&&mobile)maximize()
   frame=document.createElement('iframe')
-  frame.title=mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
+  frame.title=managing?'比奇堡 · 蟹堡王模拟经营':mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
   frame.id='seaViewport'
   frame.allow='fullscreen; autoplay'
   frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
@@ -806,7 +819,7 @@ function createCoastAlbum(catalog,opening,changed){
  document.addEventListener('fullscreenchange',()=>{if(!full())unlock();fitFrame()})
  addEventListener('pageshow',fitFrame)
  if(!landing){mount(location.href,false);return}
- document.getElementById('enter').addEventListener('click',e=>{
+ for(const anchor of landing.querySelectorAll('#manage,#enter'))anchor.addEventListener('click',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
   const target=e.currentTarget.href
   e.preventDefault()
