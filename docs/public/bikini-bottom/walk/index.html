@@ -1566,7 +1566,7 @@ function createCoastAlbum(catalog,opening,changed){
   frame=panel=loading=null
   document.title=origTitle
   document.documentElement.classList.remove('sea-wide')
-  if(landing){landing.inert=false;document.getElementById(managing?'manage':'enter').focus({preventScroll:true})}
+  if(landing){landing.inert=false;document.getElementById('enter').focus({preventScroll:true})}
  }
  function back(){
   if(landing)history.back()
@@ -1585,12 +1585,12 @@ function createCoastAlbum(catalog,opening,changed){
  function mount(url,gesture){
   if(panel)return
   entry=new URL(url,location.href)
-  managing=entry.pathname.endsWith('/manage/')||entry.pathname.endsWith('/manage/index.html')
+  managing=!landing&&document.body.hasAttribute('data-scene')
   mobile=isPhone()
   landscape=mobile
   window.coastScore?.begin(gesture)
   document.documentElement.classList.add('sea-wide')
-  document.title=managing?'比奇堡 · 蟹堡王模拟经营':'比奇堡 · 海底漫游'
+  document.title=managing?origTitle:'比奇堡 · 海底漫游'
   if(landing)landing.inert=true
   panel=document.createElement('div')
   panel.id='seaHandset'
@@ -1603,7 +1603,7 @@ function createCoastAlbum(catalog,opening,changed){
   document.body.append(panel)
   if(gesture&&mobile)maximize()
   frame=document.createElement('iframe')
-  frame.title=managing?'比奇堡 · 蟹堡王模拟经营':mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
+  frame.title=managing?origTitle:mobile?'比奇堡 · 横屏漫游':'比奇堡 · 海底漫游'
   frame.id='seaViewport'
   frame.allow='fullscreen; autoplay'
   frame.style.cssText='position:absolute;display:block;top:50%;left:50%;border:none;transform-origin:center;opacity:0;pointer-events:none;background:#063c61'
@@ -1642,7 +1642,7 @@ function createCoastAlbum(catalog,opening,changed){
  document.addEventListener('fullscreenchange',()=>{if(!full())unlock();fitFrame()})
  addEventListener('pageshow',fitFrame)
  if(!landing){mount(location.href,false);return}
- for(const anchor of landing.querySelectorAll('#manage,#enter'))anchor.addEventListener('click',e=>{
+ document.getElementById('enter').addEventListener('click',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return
   const target=e.currentTarget.href
   e.preventDefault()
