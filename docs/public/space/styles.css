@@ -139,3 +139,15 @@ a:focus-visible { outline: 2px solid #dae2ff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .scene-video { transition: none; }
 }
+
+.studio-link {
+  background: linear-gradient(120deg, #383167ed, #272350de);
+  color: #e0ddff;
+  border: 1px solid #bcb1ffb3;
+}
+@media (min-width:721px) {
+  .space-actions a { padding-inline: .88rem; }
+}
+@media (max-width:720px) {
+  .space-actions .studio-link { grid-row: 3; grid-column: 1 / -1; }
+}

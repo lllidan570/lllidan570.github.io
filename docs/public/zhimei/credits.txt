@@ -1,0 +1,6 @@
+智媒助手  |  模型与资源说明
+示例采访及人物均为虚构，图像由 AI 生成。演示项目不代表真实报道。
+Whisper Tiny (OpenAI), quantized by Xenova  https://huggingface.co/Xenova/whisper-tiny  MIT, see models/whisper-tiny/LICENSE.txt
+BGE Small Chinese v1.5 (BAAI), quantized by Xenova  https://huggingface.co/Xenova/bge-small-zh-v1.5  MIT, see models/bge/LICENSE.txt
+Transformers.js 3.8.1 (Apache-2.0), ONNX Runtime Web (MIT), PDF.js 4.10.38 (Apache-2.0) — license texts in lib/.
+Lucide 0.468.0 and fflate 0.8.4 — see lucide-license.txt and fflate-license.txt.
