@@ -347,3 +347,32 @@ dialog button:disabled{opacity:.55;cursor:wait}
  .insight .bar{padding-inline:10px}
  .insight .bar h2{font-size:15px;gap:4px}
 }
+
+/* Keep recovery and re-transcription with the original recording. */
+.recognition{padding:6px var(--gap);background:#f7f8fe;color:#606988;border-bottom:1px solid var(--line);font-size:13px}
+.recognition.attention{background:#fff9ee;color:#855512}
+.recognition>.row{flex-wrap:wrap;gap:5px 10px}
+.recognition .row>span{display:inline-flex;align-items:center;gap:6px}
+.recognition .actions{gap:12px}
+.recognition .link{font-size:13px;min-height:36px;gap:5px}
+.recognition p{margin:0 0 8px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.recognition .time{padding:2px 3px;font-weight:600}
+dialog .transcript-preview{background:#f7f8fd;border:1px solid var(--line);border-radius:12px;max-height:44dvh;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;line-height:1.85}
+dialog .transcript-preview p{display:grid;grid-template-columns:auto 1fr;gap:13px;margin:5px 0 10px;color:#273453}
+.transcript-preview time{color:#5c59cd;font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px}
+.version footer{margin-top:10px}
+@media(max-width:800px){
+ .recognition{padding:3px 15px;font-size:12px}
+ .recognition .link{min-height:40px;font-size:12px}
+ .recognition .actions{gap:10px}
+ .recognition .row{gap:0 5px}
+ .recognition p{font-size:12px}
+ .version footer button{min-height:44px;flex:1}
+ dialog .transcript-preview{padding:10px 13px;font-size:14px}
+}
+@media(max-width:360px){
+ .recognition{padding-inline:10px}
+ .recognition .row>span svg{display:none}
+ .recognition .actions{gap:8px}
+ .version footer button{font-size:13px;padding-inline:6px}
+}

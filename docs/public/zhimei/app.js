@@ -2,7 +2,8 @@ import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,
 import * as runtime from './model-runtime.js'
 import icons from './icons.js'
 import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,storyboard,subtitles} from './engine.js'
-import {extractFile,transcribe,media} from './media.js?v=4'
+import {extractFile,transcribe,media} from './media.js?v=5'
+import {repairLegacy,replaceTranscript,swapTranscript} from './transcript.js?v=5'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 icons.CloudCheck='<path d="M5 17a5 5 0 0 1 .2-9.3A7 7 0 0 1 18.6 9a4.5 4.5 0 0 1 .4 8.8M8 16l3 3 5-6"/>'
@@ -17,6 +18,9 @@ dialog.addEventListener('close',()=>{if(dialog.contains($('#toast')))document.bo
 let db
 try{db=JSON.parse(localStorage.getItem('zm-v1'))}catch{}
 db??={projects:templates.map(make),active:'river',docs:[]}
+// Repair only detected speech loops in memory. The first ordinary save also
+// stores the untouched original. Merely opening an old project writes nothing.
+for(const item of db.projects)repairLegacy(item)
 let p=db.projects.find(t=>t.id===db.active)||db.projects[0]
 let page=0,term='',query='',tab=0,response=null,style='新闻消息',duration=30,findOpen=false,onlyMarks=false,issues=[],checked=false,api=localModel,toastTimer,latestResults=[],published=true
 let report=null,activeTask=null,modelState='missing',resumeAfterSettings=null
@@ -67,9 +71,23 @@ function times(){
  total=p.audio?.seconds||Math.ceil(t)
  at=Math.min(total,at)
 }
+function recognitionPanel(){
+ if(!p.audio)return ''
+ const info=p.audio.recognition||{}
+ const alerts=[]
+ const missed=info.missed||[],uncertain=info.uncertain||[]
+ const references=arr=>arr.slice(0,3).map(t=>`<button class="time" data-do="listen:${Number(t)}">${clock(t)}</button>`).join('、')
+ if(info.folded&&!info.edited)alerts.push('已折叠连续重复内容，原稿已保留。建议用原录音重新转写。')
+ if(missed.length)alerts.push('有 '+missed.length+' 处未可靠识别，请回听 '+references(missed))
+ if(uncertain.length)alerts.push('建议核对 '+references(uncertain)+' 附近的内容。')
+ const label=info.folded&&!info.edited?'已折叠重复':info.edited?'手动校对':info.engine||'历史转写'
+ return `<section class="recognition${alerts.length?' attention':''}"><div class="row"><span>${ic('AudioLines',16)}${esc(label)}</span>
+ <div class="actions ml">${p.previousTranscript?btn('versions','',info.folded&&!info.edited?'查看原稿':'上一版','link'):''}${btn('retranscribe','RefreshCw','重新转写','link','从原录音重新转写',15)}</div></div>
+ ${alerts.map(text=>'<p>'+text+'</p>').join('')}</section>`
+}
 function interview(){
  times()
- return `<section class="heading"><div>${projectTitle()}<div class="meta">${ic('CalendarDays',15)}${p.date.replace('-','年').replace('-','月')}日<b></b>${ic('Users',16)}${new Set(p.lines.map(l=>l[0])).size} 位发言人<b></b><span class="state">${ic('CircleCheck',15)}${p.audio?'转写完成 · 待校对':example(p)?'示例采访':'文本已导入'}</span></div></div>
+ return `<section class="heading"><div>${projectTitle()}<div class="meta">${ic('CalendarDays',15)}${p.date.replace('-','年').replace('-','月')}日<b></b>${ic('Users',16)}${p.audio&&p.lines.every(l=>l[0]==='发言人')?'待标注':new Set(p.lines.map(l=>l[0])).size+' 位发言人'}<b></b><span class="state">${ic('CircleCheck',15)}${p.audio?'转写完成 · 待校对':example(p)?'示例采访':'文本已导入'}</span></div></div>
  <div class="actions">${btn('new','Upload','导入素材','border')+btn('record','Mic','开始录音','primary')}</div></section>
  <section class="card player">
  <div class="transport">${btn('play','Play','','play',p.audio?'播放录音':'浏览器朗读',22)}<span class="timer"><strong id="now"></strong><small> / </small>${clock(total)}</span></div>
@@ -79,6 +97,7 @@ function interview(){
  <div class="panels"><article class="card transcript">
  <div class="bar"><h2>转写文稿</h2><span class="count">${p.lines.length} 段</span>
  <div class="ml actions tight">${btn('find','Search','','','搜索文稿')+btn('marks','Bookmark','',onlyMarks?'selected':'','仅看标记')+btn('edit','PenLine','','','编辑文稿')+btn('download','Download','','','导出采访')}</div></div>
+ ${recognitionPanel()}
  ${findOpen?`<div class="find"><input placeholder="搜索发言人或关键词" value="${esc(term)}" id="find">${btn('find','X','','','关闭搜索')}</div>`:''}
  <div class="scroll" id="lines">${transcript()}</div></article>
  <article class="card insight">${insight()}</article></div>`
@@ -426,7 +445,7 @@ async function importFile(file){
  content.value=text
  }
  if(!title.value||title.value===title.dataset.auto)title.value=title.dataset.auto=file.name.replace(/\.\w+$/,'').slice(0,70)
- status.innerHTML=`<div class="received">${ic(isAudio?'FileAudio':'FileText',23)}<div><strong>${isAudio?'录音已导入':'已读取文稿'}</strong><span>${esc(fileInfo(file))}</span></div>${isAudio?btn('clearFile','X','','ml','移除录音'):''}</div>`+(isAudio?'<p class="small">点「开始转写」创建采访项目。首次需加载约 65 MB 语音模型，录音留在本机。</p>':'')
+ status.innerHTML=`<div class="received">${ic(isAudio?'FileAudio':'FileText',23)}<div><strong>${isAudio?'录音已导入':'已读取文稿'}</strong><span>${esc(fileInfo(file))}</span></div>${isAudio?btn('clearFile','X','','ml','移除录音'):''}</div>`+(isAudio?'<p class="small">点「开始转写」创建采访项目。首次加载中文语音模型和运行组件约 104 MB，录音留在本机。</p>':'')
  }catch(e){
  status.innerHTML='<p class="file-error">'+esc(e.name==='NotReadableError'?'无法读取该文件，请先保存到手机本地再导入。':e.message)+'</p>'
  }finally{busy.forEach(el=>el.disabled=false)}
@@ -473,7 +492,7 @@ async function addDocs(files){
 let recorder,recorded,timer
 async function record(){
  stop()
- modal('开始录音',`<p>请先取得受访者同意。录音结束后会在此浏览器内转写普通话，最长 30 分钟，首次需加载约 65 MB 模型。</p>${titleField('现场采访 '+new Date().toLocaleDateString())}<div id="recordState"></div>`,foot('start','允许麦克风并录音'))
+ modal('开始录音',`<p>请先取得受访者同意。录音结束后会在此浏览器内转写普通话，最长 30 分钟，首次加载中文语音模型和运行组件约 104 MB。</p>${titleField('现场采访 '+new Date().toLocaleDateString())}<div id="recordState"></div>`,foot('start','允许麦克风并录音'))
 }
 async function start(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('此浏览器不支持录音，请导入音频')
@@ -499,11 +518,56 @@ async function start(){
  $('dialog footer').innerHTML=btn('stop','Square','结束录音','primary')
  }catch(e){release();throw e}
 }
-let pendingFile
-async function processAudio(file,title){
+let pendingFile,candidate
+const formatted=lines=>lines.map(([name,,s,t])=>clock(t)+'  '+name+'：'+s).join('\n\n')
+function retryDialog(){
+ stop()
+ modal('重新转写录音',`<p>使用已保存的原录音，按停顿重新识别。先预览，再决定是否采用。现有新闻稿和分镜都会保留。</p>
+ <p class="small">首次加载中文模型及运行组件约 104 MB，建议使用 Wi-Fi。识别在本机进行，录音不上传。</p>`,foot('retryRecording','开始重新转写'))
+}
+async function retryRecording(){
+ const target=p
+ const stored=await media(target.id).catch(()=>null)
+ if(!dialog.open||p!==target||!dialog.querySelector('[data-do=retryRecording]'))return
+ if(!stored){
+ modal('找不到原录音','<p>这个浏览器没有保存可用的原录音。当前文稿已保留，你可以编辑校对，或将原录音重新导入为新项目。</p>',btn('edit','PenLine','编辑文稿','border')+btn('new','Upload','重新导入','primary'))
+ return
+ }
+ await processAudio(stored.original||stored,p.title,p)
+}
+function previewTranscript(target,result){
+ candidate={target,result}
+ const info=result.audio.recognition
+ const count=(info.missed?.length||0)+(info.uncertain?.length||0)
+ modal('预览新转写',`<p class="small">${esc(info.engine)} · ${result.lines.length} 段${count?' · '+count+' 处需回听':''}。采用后可查看上一版。请核对说话人和专名。</p>
+ <div class="paper transcript-preview">${result.lines.map(([name,,s,t])=>`<p><time>${clock(t)}</time>${esc(s)}</p>`).join('')}</div>
+ <details><summary>对照当前文稿</summary><p class="pre paper">${esc(formatted(target.lines))}</p></details>`,btn('close','','保留当前稿','border')+btn('adopt','Check','采用新文稿','primary'),'wide version')
+}
+function previousVersion(){
+ const previous=p.previousTranscript
+ if(!previous)return
+ modal('查看上一版文稿',`<p class="small">这是替换前的转写记录。恢复后，当前版本也会保留，仍可切换回来。</p><div class="paper pre transcript-preview">${esc(formatted(previous.lines))}</div>`,btn('close','','返回','border')+btn('restoreTranscript','RotateCcw','恢复此版','primary'),'wide version')
+}
+function commitTranscript(restore){
+ if(restore?!p.previousTranscript:!candidate||candidate.target!==p)return
+ const updated={...p,audio:{...p.audio}}
+ if(restore)swapTranscript(updated)
+ else replaceTranscript(updated,candidate.result)
+ const next={...db,projects:db.projects.map(x=>x===p?updated:x)}
+ try{localStorage.setItem('zm-v1',JSON.stringify(next))}catch{
+ modal('未替换原文稿','<p>浏览器没有足够空间保留两个版本。可先下载待采用的文字，原文稿和录音都不会被替换。</p>',btn('close','','返回','border')+btn('exportPending','','下载文稿','primary'))
+ candidate={target:p,result:updated}
+ return
+ }
+ candidate=null;db=next;p=updated;published=true
+ response=null;checked=false;issues=[];report=null;at=0;lastIndex=-1
+ dialog.close();go(0)
+ toast(restore?'已恢复上一版文稿':p.draft?'文稿已更新，原新闻稿已保留，请重新核稿':'已采用新文稿，可查看上一版')
+}
+async function processAudio(file,title,existing=null){
  stop();pendingFile=file
  const ctrl=new AbortController()
- modal('录音转写',`<div class="running"><div class="row">${ic('LoaderCircle',20)}<strong>${esc(title.trim()||'现场采访')}</strong></div><p id="progress" role="status">正在读取音频…</p><progress aria-label="录音转写"></progress></div><p class="small">正在本机处理，请保持页面打开。识别完成后会自动创建项目。</p>`,btn('close','','取消','border'))
+ modal('录音转写',`<div class="running"><div class="row">${ic('LoaderCircle',20)}<strong>${esc(title.trim()||'现场采访')}</strong></div><p id="progress" role="status">正在读取音频…</p><progress aria-label="录音转写"></progress></div><p class="small">正在本机处理，请保持页面打开。${existing?'完成后可预览，当前文稿不会被自动替换。':'识别完成后会自动创建项目。'}</p>`,btn('close','','取消','border'))
  dialog.onclose=()=>{ctrl.abort();dialog.onclose=null}
  try{
  if(mobileFiles)await runtime.release()
@@ -516,6 +580,11 @@ async function processAudio(file,title){
  else if(bar)bar.value=fraction
  },ctrl.signal)
  if(ctrl.signal.aborted)return
+ if(existing){
+ dialog.onclose=null;pendingFile=null
+ if(p===existing)previewTranscript(existing,result)
+ return
+ }
  const pr=make({title:title.trim()||'现场采访',...result})
  const retained=await media(pr.id,result.playback?{original:file,playback:result.playback}:file)
  if(ctrl.signal.aborted){await media(pr.id,null);return}
@@ -589,7 +658,7 @@ async function activate(choice){
  }
 }
 function guide(){
- modal('使用指南',`<div class="paper"><h3>本机免费模型</h3><p>点顶部的「免费 AI」选择千问，或直接点「生成摘要」。首次使用需下载模型，后续可复用缓存。在线版通过本站、魔搭社区、npmmirror 等加载静态资源，录音和文字在本机处理。基础模式只做原文提取和规则比对。</p><h3>01　采访与分析</h3><p>示例项目、头像和图片为虚构演示。播放示例或文本时使用浏览器中文朗读，波形和时间为估算。导入录音后可听原声。点击时间或要点定位，书签标记重点。</p><h3>02　撰稿与核对</h3><p>从采访生成初稿，修改稿件中的数字、人物或地点后运行核稿，查看并引用原文。核稿同时显示模型意见和原文比对结果，发布前仍需人工复核。</p><h3>03　检索与视频</h3><p>在素材检索中输入场景描述。短视频助手可以编辑每个镜头、下载 CSV 分镜表和 SRT 字幕。</p><h3>04　资料溯源</h3><p>上传资料后，在知识库提问。点击引用查看原段落。默认由千问依据检索结果作答。没有匹配依据时不生成答案。可开启语义检索。</p></div>`,btn('close','','知道了','primary'))
+ modal('使用指南',`<div class="paper"><h3>本机免费模型</h3><p>点顶部的「免费 AI」选择千问，或直接点「生成摘要」。首次使用需下载模型，后续可复用缓存。在线版通过本站、魔搭社区、npmmirror 等加载静态资源，录音和文字在本机处理。基础模式只做原文提取和规则比对。</p><h3>01　采访与分析</h3><p>示例项目、头像和图片为虚构演示。播放示例或文本时使用浏览器中文朗读，波形和时间为估算。导入录音后可听原声。遇到重复或错字，可在转写文稿中点「重新转写」，预览后采用新文稿，也可恢复上一版。点击时间或要点定位，书签标记重点。</p><h3>02　撰稿与核对</h3><p>从采访生成初稿，修改稿件中的数字、人物或地点后运行核稿，查看并引用原文。核稿同时显示模型意见和原文比对结果，发布前仍需人工复核。</p><h3>03　检索与视频</h3><p>在素材检索中输入场景描述。短视频助手可以编辑每个镜头、下载 CSV 分镜表和 SRT 字幕。</p><h3>04　资料溯源</h3><p>上传资料后，在知识库提问。点击引用查看原段落。默认由千问依据检索结果作答。没有匹配依据时不生成答案。可开启语义检索。</p></div>`,btn('close','','知道了','primary'))
 }
 function projectDialog(){
  modal('全部项目',`<div class="paper">${db.projects.map(pr=>`<div class="row">${projectList([pr])}${btn('remove:'+pr.id,'Trash2','','ml','删除项目')}</div>`).join('')}</div>`,btn('reset','RotateCcw','恢复示例','border')+btn('new','Plus','新建项目','primary'))
@@ -622,7 +691,7 @@ async function act(key,n,el){
  if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('请输入 HTTPS 接口地址')
  if(url.password||url.username||url.hash)throw Error('请使用不含用户名、密码或片段的地址')
  await activate({kind:'custom',url:url.href,model:requireText(value('#model')),key:value('#key')});break}
- case 'close':cancelTask();resumeAfterSettings=null;dialog.close();break
+ case 'close':cancelTask();resumeAfterSettings=null;candidate=null;dialog.close();break
  case 'new':newProject();break
  case 'projects':projectDialog();break
  case 'project':switchProject(db.projects.find(t=>t.id===n));break
@@ -638,6 +707,13 @@ async function act(key,n,el){
  case 'saveName':p.title=requireText(value('#title'));save();dialog.close();render();break
  case 'pickerHelp':$('#pickerHelp').hidden=!$('#pickerHelp').hidden;break
  case 'clearFile':clearPick();break
+ case 'retranscribe':retryDialog();break
+ case 'retryRecording':await retryRecording();break
+ case 'adopt':commitTranscript(false);break
+ case 'versions':stop();previousVersion();break
+ case 'restoreTranscript':commitTranscript(true);break
+ case 'exportPending':if(candidate)download(p.title+'-转写.txt',formatted(candidate.result.lines));dialog.close();candidate=null;break
+ case 'listen':seek(i);if(!playing)play();break
  case 'transcribeFile':if(pickedAudio)await processAudio(pickedAudio,value('#title'));break
  case 'create':create(make({title:value('#title')||'未命名采访',lines:parse(requireText(value('#content')))}));break
  case 'record':record();break
@@ -656,7 +732,8 @@ async function act(key,n,el){
  const rows=parse(requireText(value('#content')),!!p.audio)
  if(p.audio&&rows.length!==p.lines.length)throw Error('录音文稿请保持原有段数，以保留时间戳')
  p.lines=rows.map((r,j)=>[r[0],p.lines[j]?.[0]===r[0]?p.lines[j][1]:r[1],r[2],...(p.audio?[p.lines[j][3]]:[])])
- p.marks=p.marks.filter(j=>j<rows.length);delete p.insight;checked=false;response=null;at=0;dialog.close();save();go(0);break}
+ if(p.audio)p.audio.recognition={...p.audio.recognition,edited:true}
+ p.marks=p.marks.filter(j=>j<rows.length);delete p.insight;checked=false;report=null;response=null;at=0;dialog.close();save();go(0);break}
  case 'download':modal('导出采访','<p>保存转写文稿及时间戳，或下载分析结果。</p>',(p.audio?btn('raw','Download','原录音','border'):'')+btn('summary','Download','分析结果','border')+btn('txt','Download','转写文稿','primary'));break
  case 'raw':{const stored=await media(p.id);if(!stored)throw Error('没有保留原录音，可导出转写文稿。');const f=stored.original||stored;download(f.name||p.title+(f.type.includes('mp4')?'.m4a':'.webm'),f);break}
  case 'txt':download(p.title+'.txt',p.lines.map(([name,,s],j)=>clock(starts[j])+' '+name+'：'+s).join('\n\n'));dialog.close();break

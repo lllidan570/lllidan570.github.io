@@ -3,7 +3,9 @@
 const scope='https://modelscope.cn/models/Xenova/'
 const runtime=['lib/ort-wasm-simd-threaded.jsep.wasm',21596019,'c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39','https://registry.npmmirror.com/onnxruntime-web/1.22.0-dev.20250409-89f8206ba4/files/dist/ort-wasm-simd-threaded.jsep.wasm']
 const whisper=scope+'whisper-tiny/resolve/master/'
+const chinese=['models/paraformer-zh/model_quant.onnx',81817195,'246cf7551f0cd8f1a320a02ea5f145c8df2c433703f55cd6a67f4006cfe87c9f','https://modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/resolve/master/model_quant.onnx']
 const groups={
+ 'paraformer-zh':[chinese],
  'whisper-tiny':[
  ['models/whisper-tiny/onnx/decoder_model_merged_quantized.onnx',30727765,'6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0',whisper+'onnx/decoder_model_merged_quantized.onnx'],
  ['models/whisper-tiny/onnx/encoder_model_quantized.onnx',10124910,'fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e',whisper+'onnx/encoder_model_quantized.onnx'],
@@ -62,20 +64,10 @@ async function acquire(spec,cache,update){
  }
  throw Error('模型文件未能完整加载，请检查网络后重试。已校验的文件可在下次复用。')
 }
-export async function prepareAssets(env,group,status=()=>{}){
- env.allowLocalModels=true
- env.allowRemoteModels=false
- env.localModelPath=here('models/')
- const wasm=env.backends.onnx.wasm
+async function loadFiles(wasm,group,status){
  wasm.wasmPaths=here('lib/')
  wasm.numThreads=1
  wasm.proxy=false
- // On insecure local previews without Web Crypto use local bundled assets
- // exclusively, just as in Transformers.js's normal local loader.
- if(!globalThis.crypto?.subtle){
- if(publicSite)throw Error('请使用 HTTPS 和支持文件校验的浏览器。')
- return ()=>{}
- }
  const files=[runtime,...groups[group]]
  const loaded=new Map(),assets=new Map()
  const size=files.reduce((sum,f)=>sum+f[1],0)
@@ -96,6 +88,30 @@ export async function prepareAssets(env,group,status=()=>{}){
  else assets.set(here(spec[0]),bytes)
  }))
  status('文件校验完成，正在启动模型…',1)
+ return {assets,cache}
+}
+export async function prepareMandarin(ort,status){
+ if(!globalThis.crypto?.subtle)throw Error('浏览器不支持校验')
+ const [{assets},config]=await Promise.all([
+ loadFiles(ort.env.wasm,'paraformer-zh',status),
+ fetch(here('models/paraformer-zh/features.json')).then(r=>r.json())
+ ])
+ if(config.cmvn?.length!==2||config.cmvn.some(v=>v.length!==560)||config.tokens?.length!==8359)throw Error('词表不完整')
+ return {model:assets.get(here(chinese[0])),config}
+}
+export async function prepareAssets(env,group,status=()=>{}){
+ env.allowLocalModels=true
+ env.allowRemoteModels=false
+ env.localModelPath=here('models/')
+ const wasm=env.backends.onnx.wasm
+ wasm.wasmPaths=here('lib/')
+ wasm.numThreads=1
+ wasm.proxy=false
+ if(!globalThis.crypto?.subtle){
+ if(publicSite)throw Error('请使用 HTTPS 和支持文件校验的浏览器。')
+ return ()=>{}
+ }
+ const {assets,cache}=await loadFiles(wasm,group,status)
  env.useCustomCache=true
  env.customCache={
  async match(key){

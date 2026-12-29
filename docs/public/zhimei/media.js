@@ -107,6 +107,17 @@ export async function transcribe(file,status,signal){
  const ctx=new Offline(1,1,16000)
  const buffer=await ctx.decodeAudioData(await file.arrayBuffer())
  data=buffer.getChannelData(0)
+ if(buffer.numberOfChannels>1){
+ // Phone and stereo interviews can put one speaker on each channel.
+ // Mix both, except for near-inverted copies where averaging erases speech.
+ const right=buffer.getChannelData(1)
+ let sum=0,energy=0
+ for(let i=0;i<data.length;i+=4){
+ sum+=(data[i]+right[i])**2
+ energy+=data[i]**2+right[i]**2
+ }
+ if(sum>energy*.08)for(let i=0;i<data.length;i++)data[i]=(data[i]+right[i])*.5
+ }
  }catch{}
  }
  if(!data?.length){
@@ -123,7 +134,7 @@ export async function transcribe(file,status,signal){
  })
  if(signal.aborted)throw new DOMException('已取消','AbortError')
  if(Math.max(...peaks)<.02)throw Error('未检测到声音，请检查录音')
- const worker=new Worker(new URL('./asr.js?v=4',import.meta.url),{type:'module'})
+ const worker=new Worker(new URL('./asr.js?v=5',import.meta.url),{type:'module'})
  try{
  const result=await new Promise((resolve,reject)=>{
  signal.onabort=()=>reject(signal.reason)
@@ -131,9 +142,8 @@ export async function transcribe(file,status,signal){
  worker.onerror=e=>reject(Error(e.message||'模型加载失败'))
  worker.postMessage(data,[data.buffer])
  })
- let lines=(result.chunks||[]).filter(c=>c.text.trim()).map(c=>['发言人','受访者',c.text.trim(),c.timestamp[0]||0])
- if(!lines.length&&result.text?.trim())lines=[['发言人','受访者',result.text.trim(),0]]
- if(!lines.length)throw Error('没有识别出有效语音，请换一段清晰录音')
- return {lines,audio:{seconds:duration,peaks},playback}
+ const lines=result.chunks.map(c=>['发言人','待标注',c.text,c.timestamp[0]])
+ const recognition={engine:result.engine,missed:result.missed,uncertain:result.uncertain}
+ return {lines,audio:{seconds:duration,peaks,recognition},playback}
  }finally{worker.terminate()}
 }

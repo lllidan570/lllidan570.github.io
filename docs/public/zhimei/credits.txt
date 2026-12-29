@@ -1,6 +1,12 @@
 智媒助手  |  模型与资源说明
 示例采访及人物均为虚构，图像由 AI 生成。演示项目不代表真实报道。
-Whisper Tiny (OpenAI), quantized by Xenova  https://huggingface.co/Xenova/whisper-tiny  MIT, see models/whisper-tiny/LICENSE.txt
+中文录音转写使用 Paraformer 中文小模型（Apache-2.0），许可见 models/paraformer-zh/LICENSE.txt。
+原始模型 https://modelscope.cn/models/iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1/summary
+量化 ONNX 文件 https://modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary
+model_quant.onnx SHA-256 246cf7551f0cd8f1a320a02ea5f145c8df2c433703f55cd6a67f4006cfe87c9f
+features.json 将原模型配套的特征归一化参数与按索引排列的词表合并为 JSON。参考资料及配套文件见
+https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/tree/63ddc3cd0f2810b68289a7b3876e62ef5d53d6df
+兼容识别使用 Whisper Tiny (OpenAI), quantized by Xenova  https://huggingface.co/Xenova/whisper-tiny  MIT, see models/whisper-tiny/LICENSE.txt
 BGE Small Chinese v1.5 (BAAI), quantized by Xenova  https://huggingface.co/Xenova/bge-small-zh-v1.5  MIT, see models/bge/LICENSE.txt
 Transformers.js 3.8.1 (Apache-2.0), ONNX Runtime Web (MIT), PDF.js 4.10.38 (Apache-2.0) — license texts in lib/.
 Lucide 0.468.0 and fflate 0.8.4 — see lucide-license.txt and fflate-license.txt.
@@ -12,5 +18,5 @@ https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/tree/50968a4468ef4233ed78cd7c3de2
 SHA-256 ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
 浏览器运行时 wllama 4.1.0 与 wllama-compat 4.1.0，MIT。见 lib/wllama-LICENSE.txt。
 https://github.com/ngxson/wllama
-语音识别与语义检索的资源可从魔搭社区的 Xenova 仓库及 npmmirror 加载。模型与运行时大文件逐个校验 SHA-256，失败后切换到本站副本。离线包使用随附文件。
+语音识别与语义检索的资源可从魔搭社区的 crazyant 和 Xenova 仓库及 npmmirror 加载。模型与运行时大文件逐个校验 SHA-256，失败后切换到本站副本。离线包使用随附文件。
 音频兼容解码 Worker 的源码、许可证及重建说明见 lib/audio/README.txt。
