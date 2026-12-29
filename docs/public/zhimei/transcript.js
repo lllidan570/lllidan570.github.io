@@ -73,10 +73,12 @@ export function readablePhrase(text){
  s=s.replace(/^(第[一二三四五六七八九十\d]{1,3})(?=请问|我们|关于|现在|您|你)/,'$1，')
  s=s.replace(/^(比如说|比如|首先|其次|最后)(?![，。！？]|$)/,'$1，')
  s=s.replace(/([\p{Script=Han}\d]{4,}?)(?=但是|不过|或者|有些|也有|同时|然后|谢谢)/gu,'$1，')
- if(!/[。！？!?…]$/u.test(s)){
- if(/(?:吗|呢|么|怎样|如何|什么|哪[里儿]|多少|几点|多大|有什么不同|怎么样|好不好|是不是|为什么)$/.test(s)||/(^|，)请问/.test(s)&&!/[，。]$/.test(s))s+='？'
- else s+='。'
- }
+ // Compatibility decoding sometimes returns Traditional Chinese with
+ // a full stop at the end of a question. Keep the words as spoken.
+ const stem=s.replace(/[。.]$/u,'')
+ const question=/(?:吗|嗎|呢|怎样|怎樣|如何|什么|什麼|哪[里裡儿兒]|多少|几[点岁]|幾[點歲]|多大|有什[么麼]不同|怎么样|怎麼樣|好不好|是不是|为什么|為什麼)$/.test(stem)||/(^|，)(?:请问|請問)/.test(stem)
+ if(question&&!/[，,！？!?…]$/u.test(stem))s=stem+'？'
+ else if(!/[。！？!?….]$/u.test(s))s+='。'
  return s
 }
 const snapshot=p=>({lines:p.lines,marks:p.marks||[],insight:p.insight,recognition:p.audio.recognition})

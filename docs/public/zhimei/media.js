@@ -98,6 +98,17 @@ function wav(pcm){
  for(let i=0;i<pcm.length;i++)data.setInt16(44+2*i,Math.max(-1,Math.min(1,pcm[i]))*32767,true)
  return new Blob([data],{type:'audio/wav'})
 }
+// Reopening a preview should not compile a second copy of ONNX Runtime.
+ // Only the model is kept warm. Cancellation and idle expiry stop the worker.
+let recognizer,expiry,cancelRecognition
+export function releaseSpeech(){
+ clearTimeout(expiry)
+ const active=recognizer
+ recognizer=null
+ active?.terminate()
+ cancelRecognition?.()
+ cancelRecognition=null
+}
 export async function transcribe(file,status,signal){
  if(file.size>100*1024*1024)throw Error('请上传小于 100 MB 的录音')
  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext
@@ -134,16 +145,29 @@ export async function transcribe(file,status,signal){
  })
  if(signal.aborted)throw new DOMException('已取消','AbortError')
  if(Math.max(...peaks)<.02)throw Error('未检测到声音，请检查录音')
- const worker=new Worker(new URL('./asr.js?v=5',import.meta.url),{type:'module'})
+ clearTimeout(expiry)
+ if(cancelRecognition)releaseSpeech()
+ const worker=recognizer??=new Worker(new URL('./asr.js?v=6',import.meta.url),{type:'module'})
+ let reusable=false
  try{
  const result=await new Promise((resolve,reject)=>{
- signal.onabort=()=>reject(signal.reason)
+ cancelRecognition=()=>reject(new DOMException('已取消','AbortError'))
+ signal.onabort=cancelRecognition
  worker.onmessage=({data:d})=>d.status?status(d.status,d.fraction):d.error?reject(Error(d.error)):resolve(d.result)
  worker.onerror=e=>reject(Error(e.message||'模型加载失败'))
  worker.postMessage(data,[data.buffer])
  })
+ reusable=result.engine==='Paraformer 中文'
  const lines=result.chunks.map(c=>['发言人','待标注',c.text,c.timestamp[0]])
  const recognition={engine:result.engine,missed:result.missed,uncertain:result.uncertain}
  return {lines,audio:{seconds:duration,peaks,recognition},playback}
- }finally{worker.terminate()}
+ }finally{
+ signal.onabort=null
+ worker.onmessage=worker.onerror=null
+ if(recognizer===worker){
+ cancelRecognition=null
+ if(reusable)expiry=setTimeout(releaseSpeech,45000)
+ else releaseSpeech()
+ }
+ }
 }

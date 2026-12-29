@@ -1,4 +1,4 @@
-import {analysis,plain,audit,rank,sentences} from './engine.js'
+import {analysis,plain,audit,rank,sentences,uniqueExcerpts} from './engine.js?v=6'
 
 export const localModel={kind:'device',model:'千问 3 · 0.6B'}
 export const freeCloud={kind:'cloud',url:'https://openrouter.ai/api/v1/chat/completions',model:'openrouter/free'}
@@ -135,7 +135,10 @@ export async function summarize(p,api,opts){
  const raw=await askModel(api,'摘录材料里最重要的2至3句话，按原意合并为简短摘要。务必保留原文时间、地点和事实状态，逐字保留每个数字及其对应事项。不要引申。挑选3至5个材料原有的关键词。只输出 JSON {"摘要":"…","关键词":["…","…"]}。',src.text,{...opts,schema,tokens:320,temperature:.05})
  const result=json(raw)
  const generated=clean(result?.摘要||result?.summary||(!raw.includes('{')?raw:'')).replace(/\s*关键词[：:].*$/s,'').trim()
- const {text:summary,notes}=checkGenerated(requireAnswer(generated),plain(p))
+ const {text:checkedSummary,notes}=checkGenerated(requireAnswer(generated),plain(p))
+ const statements=sentences(checkedSummary)
+ const unique=p.audio?uniqueExcerpts(statements,s=>s):statements
+ const summary=unique.length<statements.length?unique.join(''):checkedSummary
  const parts=analysis({...p,insight:null,id:'excerpts'})
  const keywords=result?.关键词||result?.tags
  const tags=[...new Set([...(Array.isArray(keywords)?keywords:[]),...parts.tags].filter(t=>typeof t==='string'&&t.length>=2&&t.length<=14&&!/^\d/.test(t)&&src.text.includes(t)))] .slice(0,5)
@@ -153,7 +156,8 @@ export async function summarize(p,api,opts){
  if((excerpts.get(i)?.score||0)>=score)continue
  excerpts.set(i,{score,sentence:best.item})
  }
- const points=[...excerpts].sort((a,b)=>b[1].score-a[1].score).slice(0,4).sort((a,b)=>a[0]-b[0]).map(([i,{sentence}])=>[tags.find(t=>sentence.includes(t))||'原文',sentence,i])
+ const ranked=[...excerpts].sort((a,b)=>b[1].score-a[1].score)
+ const points=(p.audio?uniqueExcerpts(ranked,entry=>entry[1].sentence):ranked).slice(0,4).sort((a,b)=>a[0]-b[0]).map(([i,{sentence}])=>[tags.find(t=>sentence.includes(t))||'原文',sentence,i])
  if(!points.length)points.push(...parts.points)
  return {summary,tags,points,notes,scope:coverage(src)}
 }

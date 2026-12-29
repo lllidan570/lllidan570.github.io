@@ -42,6 +42,18 @@ const clean=s=>s.replace(/^(好的。|好的[，,]|嗯[，,]|那么|你好[，,]
 export const sentences=s=>s.match(/[^。？！?!；\n]+[。？！?!；]?/g)?.map(s=>s.trim()).filter(Boolean)||[]
 const segmenter=globalThis.Intl?.Segmenter&&new Intl.Segmenter('zh',{granularity:'word'})
 const tokens=s=>[...(segmenter?segmenter.segment(s):[])].filter(w=>w.isWordLike&&w.segment.length>1&&!/^(我们|他们|可以|自己|已经|进行|以及|就是|一个|今年|目前|第[一二三]|这个|此次|这次|这里|还是|因为|所以|需要|现在|没有|什么|哪些|怎么|非常|大家|好的|时候|这样|您好|记者|通过|如何|相关|表示|计划|项目|预计|部分|对于|主要|工作|同时|开始|一些|其中|情况|介绍|发言人)$/.test(w.segment)&&!/^\d/.test(w.segment)).map(w=>w.segment)
+// Repeated evidence can be legitimate in a recording. When making a
+// digest, use a single citation without changing the transcript or timeline.
+export function uniqueExcerpts(items,textOf){
+ const seen=new Set()
+ return items.filter(item=>{
+ const key=textOf(item).normalize('NFKC').trim().replace(/\s+/gu,' ').replace(/[。?!;]+$/u,'')
+ if(!key)return true
+ if(seen.has(key))return false
+ seen.add(key)
+ return true
+ })
+}
 export function analysis(p){
  if(p.insight)return p.insight
  const ex=example(p)
@@ -49,6 +61,7 @@ export function analysis(p){
  const rows=p.lines.flatMap(([name,role,text],i)=>sentences(clean(text)).map(s=>({s,i,name,role,words:tokens(s)})))
  let candidates=rows.filter(r=>r.role!=='记者'&&!/[？?]$/.test(r.s))
  if(!candidates.length)candidates=rows
+ if(p.audio)candidates=uniqueExcerpts(candidates.slice().sort((a,b)=>Number(p.marks.includes(b.i))-Number(p.marks.includes(a.i))),r=>r.s)
  const freq=new Map()
  candidates.forEach(r=>r.words.forEach(k=>freq.set(k,(freq.get(k)||0)+1)))
  const tags=ex?.tags||Array.from(freq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>k)

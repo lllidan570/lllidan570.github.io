@@ -1,9 +1,9 @@
-import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,preliminary} from './editor-ai.js?v=3'
+import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,preliminary} from './editor-ai.js?v=6'
 import * as runtime from './model-runtime.js'
 import icons from './icons.js'
-import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,storyboard,subtitles} from './engine.js'
-import {extractFile,transcribe,media} from './media.js?v=5'
-import {repairLegacy,replaceTranscript,swapTranscript} from './transcript.js?v=5'
+import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,storyboard,subtitles} from './engine.js?v=6'
+import {extractFile,transcribe,media,releaseSpeech} from './media.js?v=6'
+import {repairLegacy,replaceTranscript,swapTranscript} from './transcript.js?v=6'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 icons.CloudCheck='<path d="M5 17a5 5 0 0 1 .2-9.3A7 7 0 0 1 18.6 9a4.5 4.5 0 0 1 .4 8.8M8 16l3 3 5-6"/>'
@@ -56,6 +56,7 @@ function shell(){
 }
 function go(i){
  stop()
+ if(+i)releaseSpeech()
  page=+i;term='';findOpen=onlyMarks=false;document.body.classList.remove('mobile');render();window.scrollTo(0,0)
 }
 function render(){
@@ -78,6 +79,7 @@ function recognitionPanel(){
  const missed=info.missed||[],uncertain=info.uncertain||[]
  const references=arr=>arr.slice(0,3).map(t=>`<button class="time" data-do="listen:${Number(t)}">${clock(t)}</button>`).join('、')
  if(info.folded&&!info.edited)alerts.push('已折叠连续重复内容，原稿已保留。建议用原录音重新转写。')
+ if(info.engine==='Whisper 兼容模式'&&!info.edited)alerts.push('中文模型未能启动，已用兼容模式识别。噪声下可能有较多错字，请回听校对或重新转写。')
  if(missed.length)alerts.push('有 '+missed.length+' 处未可靠识别，请回听 '+references(missed))
  if(uncertain.length)alerts.push('建议核对 '+references(uncertain)+' 附近的内容。')
  const label=info.folded&&!info.edited?'已折叠重复':info.edited?'手动校对':info.engine||'历史转写'
@@ -306,6 +308,7 @@ function cancelTask(){
 dialog.addEventListener('cancel',cancelTask)
 async function withAI(task,work,allowDownload=false){
  if(activeTask)return
+ releaseSpeech()
  if(!api)return work({signal:new AbortController().signal})
  const ctrl=activeTask=new AbortController()
  const signal=ctrl.signal
@@ -539,7 +542,7 @@ function previewTranscript(target,result){
  candidate={target,result}
  const info=result.audio.recognition
  const count=(info.missed?.length||0)+(info.uncertain?.length||0)
- modal('预览新转写',`<p class="small">${esc(info.engine)} · ${result.lines.length} 段${count?' · '+count+' 处需回听':''}。采用后可查看上一版。请核对说话人和专名。</p>
+ modal('预览新转写',`<p class="small">${esc(info.engine)} · ${result.lines.length} 段${count?' · '+count+' 处需回听':''}。采用后可查看上一版。${info.engine==='Whisper 兼容模式'?'兼容模式在噪声下容易出错，请回听核对。':'请核对说话人和专名。'}</p>
  <div class="paper transcript-preview">${result.lines.map(([name,,s,t])=>`<p><time>${clock(t)}</time>${esc(s)}</p>`).join('')}</div>
  <details><summary>对照当前文稿</summary><p class="pre paper">${esc(formatted(target.lines))}</p></details>`,btn('close','','保留当前稿','border')+btn('adopt','Check','采用新文稿','primary'),'wide version')
 }
@@ -570,7 +573,7 @@ async function processAudio(file,title,existing=null){
  modal('录音转写',`<div class="running"><div class="row">${ic('LoaderCircle',20)}<strong>${esc(title.trim()||'现场采访')}</strong></div><p id="progress" role="status">正在读取音频…</p><progress aria-label="录音转写"></progress></div><p class="small">正在本机处理，请保持页面打开。${existing?'完成后可预览，当前文稿不会被自动替换。':'识别完成后会自动创建项目。'}</p>`,btn('close','','取消','border'))
  dialog.onclose=()=>{ctrl.abort();dialog.onclose=null}
  try{
- if(mobileFiles)await runtime.release()
+ if(mobileFiles){embeddingWorker?.terminate();embeddingWorker=null;await runtime.release()}
  if(ctrl.signal.aborted)return
  const result=await transcribe(file,(s,fraction)=>{
  if(ctrl.signal.aborted||!$('#progress'))return
@@ -791,7 +794,7 @@ document.addEventListener('change',({target:t})=>{
  if(t.id==='style')style=t.value
  if(t.id==='seconds'){duration=parseInt(t.value);p.duration=duration;save();render()}
 })
-window.addEventListener('pagehide',stop)
+window.addEventListener('pagehide',()=>{stop();releaseSpeech()})
 run(loadMedia);duration=p.duration||30;render();run(readModelState)
 
 
