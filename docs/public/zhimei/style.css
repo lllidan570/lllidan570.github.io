@@ -248,3 +248,102 @@ nav button{height:41px}
 @media(min-width:901px) and (min-height:821px){.analysis h3{margin-top:16px}.analysis p,.point{line-height:1.82}.player+.panels{min-height:560px}}
 @media(max-width:800px){.filters{flex-wrap:wrap}.filters .switch{padding-inline:5px}.switch{font-size:11px;gap:3px}.tight .link{font-size:12px;gap:3px}}
 
+
+/* A real file field covers the whole touch target, including inside dialog. */
+.picker{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;margin:0;cursor:pointer;line-height:1.5;min-height:44px}
+.picker:focus-within{outline:3px solid #9897ff;outline-offset:2px}
+.picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;font-size:16px;opacity:.001;z-index:1;cursor:pointer}
+.picker input::file-selector-button{cursor:pointer}
+.picker.drop{display:flex;border-radius:13px;background:#f5f5ff}
+.picker.drop span{font-weight:400}
+.picker.drop:hover{background:#efeeff}
+.alternatives{justify-content:space-between;margin:12px 0;gap:6px}
+.alternatives .picker{min-height:40px;font-size:13px;padding:0 12px}
+.alternatives .link{font-size:13px;min-height:40px}
+.file-note{margin:10px 0;font-size:12px}
+.file-error{color:#b73439}
+.file-progress,.received{background:#edfaf6;color:#11674f;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.file-progress{margin-bottom:10px}
+.received{display:flex;align-items:center;gap:11px}
+.received div{min-width:0;flex:1}
+.received span{display:block;font-size:13px;word-break:break-all;margin-top:5px;color:#437466}
+.received strong{font-size:14px}
+#pickerHelp{border-left:3px solid #bbb9fc;padding-left:12px}
+#pasteInterview[hidden]{display:none}
+dialog[open]{overscroll-behavior:contain}
+dialog button:disabled{opacity:.55;cursor:wait}
+@media(max-width:800px){
+ .heading .actions .picker{flex:1;padding-inline:10px}
+ .heading .actions button{min-height:44px}
+ dialog{padding:18px;max-height:92vh;max-height:92dvh}
+ dialog input,dialog textarea,form input{font-size:16px}
+ dialog.import-dialog label{margin-block:8px}
+ .import-dialog footer{margin-top:10px}
+ .import-dialog footer button{flex:1;min-height:46px}
+ .import-dialog .row{margin-bottom:10px}
+ .import-dialog .drop{padding:17px 4px}
+ .import-dialog .alternatives{margin:5px 0}
+ .import-dialog .file-note{margin:5px 0}
+ .import-dialog .small{font-size:12px}
+ .import-dialog .picker{margin-block:0}
+ .alternatives .link,.alternatives .picker{font-size:12px}
+ .alternatives .picker{padding-inline:8px}
+}
+
+
+.ai-mode,.origin{padding:6px 10px;border-radius:8px;font-weight:500;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#5e51d9;background:#f1efff;white-space:nowrap}
+.ai-mode{border:1px solid #e6e2ff;min-height:34px}
+.ai-mode:hover{background:#e8e5ff}
+.origin{font-size:11px;padding:3px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insight .origin{margin-left:auto;color:#7273a6;background:#f1f0fc}
+.quick-ai{gap:5px;font-size:12px;color:#564ad6;background:#ffffffad;border:1px solid #dddafa;padding:7px 9px}
+.quick-ai:hover{background:white}
+.model-option{padding:12px 16px;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.model-option p,.models .small{font-size:13px;line-height:1.75}
+.model-option h3{margin:0}
+.model-option .row{margin:0;gap:8px;flex-wrap:wrap}
+.model-option.device{background:linear-gradient(135deg,#f6f5ff,#fdfdff);border-color:#e1ddff}
+.model-option .ic:not(button .ic){color:var(--blue)}
+.model-option summary{padding:3px 0;color:var(--ink);font-weight:600}
+.model-option a{color:var(--blue);font-size:13px}
+.model-option label a{font-weight:400;float:right}
+.models>.row{margin-bottom:5px}
+.models .preferences{margin:13px 0 0}
+.running{padding:15px;background:#f7f7fe;border-radius:12px;color:#5951d9}
+.running strong{overflow-wrap:anywhere}
+.running progress{display:block;width:100%;accent-color:var(--blue);height:8px}
+.running .LoaderCircle{animation:spin 1.3s linear infinite}
+.running #preview{font-size:13px;padding-top:10px;line-height:1.7;color:#69728d}
+.running p{font-size:13px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.answer{margin-top:10px}
+.model-report{border-radius:12px;background:linear-gradient(135deg,#f4f2ff,#f8faff);padding:16px;margin-bottom:20px}
+.model-report h3{color:var(--blue)}
+.model-report p{margin-top:10px}
+.notice{color:#875718;background:#fff7e6;border-radius:8px;display:flex;align-items:flex-start;gap:7px;padding:9px 12px;margin-top:8px;font-size:13px;line-height:1.7}
+.notice .ic{margin-top:3px}
+#draftInfo:not(:empty){padding-inline:var(--gap)}
+#draftBy{font-size:12px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){header{gap:7px}.saved,header i:last-of-type{display:none}.ai-mode{padding:4px 8px;font-size:12px;gap:4px}.model-option{padding:10px 12px}.models{width:min(94vw,480px)}.quick-ai{min-height:36px}.insight h2{font-size:16px}}
+@media(max-width:410px){header>span:not(.saved),header>.ChevronRight,header>i{display:none}.profile{margin-left:0}.bar{padding-inline:14px}.model-option .row{gap:6px}header strong{font-size:13px}}
+@media(max-width:340px){.quick-ai .ic{display:none}.ai-mode .ChevronDown{display:none}.ai-mode{padding:4px}}
+@media(prefers-reduced-motion:reduce){.running .LoaderCircle{animation:none}}
+
+
+@media(max-width:800px){
+ .import-dialog.has-recording .file-zone,.import-dialog.has-recording .file-note{display:none}
+ .import-dialog.has-recording .small{font-size:13px;line-height:1.7}
+ .import-dialog.has-recording .received{margin:12px 0}
+ .import-dialog.has-recording .received span{line-height:1.4;max-height:5.6em;overflow:auto}
+ .import-dialog.has-recording footer{position:sticky;bottom:-18px;background:white;padding:8px 0}
+ .picker input[type=file]{-webkit-tap-highlight-color:transparent}
+ .import-dialog footer{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .alternatives{flex-wrap:wrap}
+ .import-dialog .alternatives{gap:2px}
+ .import-dialog .alternatives .link{padding-inline:2px;font-size:11px}
+ .models .preferences .ml{margin-left:0}
+ .insight .bar{padding-inline:10px}
+ .insight .bar h2{font-size:15px;gap:4px}
+}
