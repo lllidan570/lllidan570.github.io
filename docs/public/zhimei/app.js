@@ -1,8 +1,8 @@
-import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,cloudComplete,preliminary} from './editor-ai.js?v=3'
+import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,preliminary} from './editor-ai.js?v=3'
 import * as runtime from './model-runtime.js'
 import icons from './icons.js'
-import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,audit,storyboard,subtitles} from './engine.js'
-import {extractFile,transcribe,media} from './media.js?v=2'
+import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,storyboard,subtitles} from './engine.js'
+import {extractFile,transcribe,media} from './media.js?v=4'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 icons.CloudCheck='<path d="M5 17a5 5 0 0 1 .2-9.3A7 7 0 0 1 18.6 9a4.5 4.5 0 0 1 .4 8.8M8 16l3 3 5-6"/>'
@@ -426,7 +426,7 @@ async function importFile(file){
  content.value=text
  }
  if(!title.value||title.value===title.dataset.auto)title.value=title.dataset.auto=file.name.replace(/\.\w+$/,'').slice(0,70)
- status.innerHTML=`<div class="received">${ic(isAudio?'FileAudio':'FileText',23)}<div><strong>${isAudio?'录音已导入':'已读取文稿'}</strong><span>${esc(fileInfo(file))}</span></div>${isAudio?btn('clearFile','X','','ml','移除录音'):''}</div>`+(isAudio?'<p class="small">点「开始转写」创建采访项目。首次需加载约 64 MB 语音模型，录音留在本机。</p>':'')
+ status.innerHTML=`<div class="received">${ic(isAudio?'FileAudio':'FileText',23)}<div><strong>${isAudio?'录音已导入':'已读取文稿'}</strong><span>${esc(fileInfo(file))}</span></div>${isAudio?btn('clearFile','X','','ml','移除录音'):''}</div>`+(isAudio?'<p class="small">点「开始转写」创建采访项目。首次需加载约 65 MB 语音模型，录音留在本机。</p>':'')
  }catch(e){
  status.innerHTML='<p class="file-error">'+esc(e.name==='NotReadableError'?'无法读取该文件，请先保存到手机本地再导入。':e.message)+'</p>'
  }finally{busy.forEach(el=>el.disabled=false)}
@@ -473,7 +473,7 @@ async function addDocs(files){
 let recorder,recorded,timer
 async function record(){
  stop()
- modal('开始录音',`<p>请先取得受访者同意。录音结束后会在此浏览器内转写普通话，最长 30 分钟，首次需加载约 64 MB 模型。</p>${titleField('现场采访 '+new Date().toLocaleDateString())}<div id="recordState"></div>`,foot('start','允许麦克风并录音'))
+ modal('开始录音',`<p>请先取得受访者同意。录音结束后会在此浏览器内转写普通话，最长 30 分钟，首次需加载约 65 MB 模型。</p>${titleField('现场采访 '+new Date().toLocaleDateString())}<div id="recordState"></div>`,foot('start','允许麦克风并录音'))
 }
 async function start(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('此浏览器不支持录音，请导入音频')
@@ -508,7 +508,13 @@ async function processAudio(file,title){
  try{
  if(mobileFiles)await runtime.release()
  if(ctrl.signal.aborted)return
- const result=await transcribe(file,s=>{if($('#progress'))$('#progress').textContent=s},ctrl.signal)
+ const result=await transcribe(file,(s,fraction)=>{
+ if(ctrl.signal.aborted||!$('#progress'))return
+ $('#progress').textContent=s
+ const bar=$('dialog progress')
+ if(fraction==null)bar?.removeAttribute('value')
+ else if(bar)bar.value=fraction
+ },ctrl.signal)
  if(ctrl.signal.aborted)return
  const pr=make({title:title.trim()||'现场采访',...result})
  const retained=await media(pr.id,result.playback?{original:file,playback:result.playback}:file)
@@ -583,7 +589,7 @@ async function activate(choice){
  }
 }
 function guide(){
- modal('使用指南',`<div class="paper"><h3>本机免费模型</h3><p>点顶部的「免费 AI」选择千问，或直接点「生成摘要」。首次使用需下载模型，后续可复用缓存。基础模式只做原文提取和规则比对。</p><h3>01　采访与分析</h3><p>示例项目、头像和图片为虚构演示。播放示例或文本时使用浏览器中文朗读，波形和时间为估算。导入录音后可听原声。点击时间或要点定位，书签标记重点。</p><h3>02　撰稿与核对</h3><p>从采访生成初稿，修改稿件中的数字、人物或地点后运行核稿，查看并引用原文。核稿同时显示模型意见和原文比对结果，发布前仍需人工复核。</p><h3>03　检索与视频</h3><p>在素材检索中输入场景描述。短视频助手可以编辑每个镜头、下载 CSV 分镜表和 SRT 字幕。</p><h3>04　资料溯源</h3><p>上传资料后，在知识库提问。点击引用查看原段落。默认由千问依据检索结果作答。没有匹配依据时不生成答案。可开启语义检索。</p></div>`,btn('close','','知道了','primary'))
+ modal('使用指南',`<div class="paper"><h3>本机免费模型</h3><p>点顶部的「免费 AI」选择千问，或直接点「生成摘要」。首次使用需下载模型，后续可复用缓存。在线版通过本站、魔搭社区、npmmirror 等加载静态资源，录音和文字在本机处理。基础模式只做原文提取和规则比对。</p><h3>01　采访与分析</h3><p>示例项目、头像和图片为虚构演示。播放示例或文本时使用浏览器中文朗读，波形和时间为估算。导入录音后可听原声。点击时间或要点定位，书签标记重点。</p><h3>02　撰稿与核对</h3><p>从采访生成初稿，修改稿件中的数字、人物或地点后运行核稿，查看并引用原文。核稿同时显示模型意见和原文比对结果，发布前仍需人工复核。</p><h3>03　检索与视频</h3><p>在素材检索中输入场景描述。短视频助手可以编辑每个镜头、下载 CSV 分镜表和 SRT 字幕。</p><h3>04　资料溯源</h3><p>上传资料后，在知识库提问。点击引用查看原段落。默认由千问依据检索结果作答。没有匹配依据时不生成答案。可开启语义检索。</p></div>`,btn('close','','知道了','primary'))
 }
 function projectDialog(){
  modal('全部项目',`<div class="paper">${db.projects.map(pr=>`<div class="row">${projectList([pr])}${btn('remove:'+pr.id,'Trash2','','ml','删除项目')}</div>`).join('')}</div>`,btn('reset','RotateCcw','恢复示例','border')+btn('new','Plus','新建项目','primary'))
@@ -671,7 +677,7 @@ async function act(key,n,el){
  p.draft=p.draft.replace(word,()=>ref);p.generation={by:'已校改'};changed();report=null;issues=preliminary(p);checked=true;render();toast('已替换并重新比对，模型审读请再次核稿');break}
  case 'ignore':issues.splice(i,1);render();break
  case 'tab':tab=i;query=value('#q');render();if(semantic&&query)await searchAssets();break
- case 'semantic':semantic=!semantic;el.outerHTML=semanticSwitch();toast(semantic?'已开启 BGE 语义检索，首次查询加载约 45 MB':'已切换到关键词检索');break
+ case 'semantic':semantic=!semantic;el.outerHTML=semanticSwitch();toast(semantic?'已开启 BGE 语义检索，首次查询加载约 46 MB':'已切换到关键词检索');break
  case 'asset':showAsset(i);break
  case 'image':await getImage(i);break
  case 'paste':modal('粘贴资料',titleField('','资料标题')+'<textarea id="content" rows="9" placeholder="输入资料正文"></textarea>',foot('addDoc','添加到知识库'));break
@@ -714,18 +720,25 @@ run(loadMedia);duration=p.duration||30;render();run(readModelState)
 
 let semantic=false,embeddingWorker=null
 function semanticSwitch(){
- return btn('semantic','BrainCircuit',semantic?'语义检索已开':'语义检索','switch '+(semantic?'selected':''),'使用 BGE 中文语义检索，首次约 45 MB',16)
+ return btn('semantic','BrainCircuit',semantic?'语义检索已开':'语义检索','switch '+(semantic?'selected':''),'使用 BGE 中文语义检索，首次约 46 MB',16)
 }
 async function searchRank(q,texts){
  const basic=rank(q,texts)
  if(!semantic||!q||!texts.length)return basic
  const pool=[...new Set([...basic.map(r=>r.i),...texts.keys()])].slice(0,80)
- modal('本地语义检索','<p>正在匹配相关内容，首次使用需加载约 45 MB。较长的资料优先匹配相关的 80 个片段。</p>',btn('close','','取消','border'))
+ modal('本地语义检索','<div class="running"><p role="status" id="semanticProgress">正在匹配相关内容，首次使用需加载约 46 MB。</p><progress aria-label="语义模型"></progress></div><p class="small">较长的资料优先匹配相关的 80 个片段。</p>',btn('close','','取消','border'))
  try{
- embeddingWorker??=new Worker(new URL('./semantic.js',import.meta.url),{type:'module'})
+ embeddingWorker??=new Worker(new URL('./semantic.js?v=4',import.meta.url),{type:'module'})
  const scores=await new Promise((resolve,reject)=>{
  dialog.onclose=()=>{embeddingWorker?.terminate();embeddingWorker=null;reject(new DOMException('已取消','AbortError'))}
- embeddingWorker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data.scores)
+ embeddingWorker.onmessage=e=>{
+ if(e.data.status){
+ if($('#semanticProgress'))$('#semanticProgress').textContent=e.data.status
+ if($('dialog progress'))$('dialog progress').value=e.data.fraction
+ return
+ }
+ e.data.error?reject(Error(e.data.error)):resolve(e.data.scores)
+ }
  embeddingWorker.onerror=e=>reject(Error(e.message))
  embeddingWorker.postMessage({q,items:pool.map(i=>texts[i])})
  })

@@ -8,8 +8,9 @@ Lucide 0.468.0 and fflate 0.8.4 — see lucide-license.txt and fflate-license.tx
 千问 3 · 0.6B 由 Qwen 团队发布，Unsloth 提供 Q4_K_M GGUF 量化版，Apache-2.0。许可正文见 lib/transformers-LICENSE.txt。
 https://huggingface.co/Qwen/Qwen3-0.6B
 https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/tree/50968a4468ef4233ed78cd7c3de230dd1d61a56b
-文件 Qwen3-0.6B-Q4_K_M.gguf 在演示包中原样保留并改名为 local-ai/ms-qwen.gguf。
+文件 Qwen3-0.6B-Q4_K_M.gguf 在完整离线演示包中原样保留并改名为 local-ai/ms-qwen.gguf。
 SHA-256 ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
 浏览器运行时 wllama 4.1.0 与 wllama-compat 4.1.0，MIT。见 lib/wllama-LICENSE.txt。
 https://github.com/ngxson/wllama
+语音识别与语义检索的资源可从魔搭社区的 Xenova 仓库及 npmmirror 加载。模型与运行时大文件逐个校验 SHA-256，失败后切换到本站副本。离线包使用随附文件。
 音频兼容解码 Worker 的源码、许可证及重建说明见 lib/audio/README.txt。

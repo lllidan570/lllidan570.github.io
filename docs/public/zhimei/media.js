@@ -123,11 +123,11 @@ export async function transcribe(file,status,signal){
  })
  if(signal.aborted)throw new DOMException('已取消','AbortError')
  if(Math.max(...peaks)<.02)throw Error('未检测到声音，请检查录音')
- const worker=new Worker(new URL('./asr.js',import.meta.url),{type:'module'})
+ const worker=new Worker(new URL('./asr.js?v=4',import.meta.url),{type:'module'})
  try{
  const result=await new Promise((resolve,reject)=>{
  signal.onabort=()=>reject(signal.reason)
- worker.onmessage=({data:d})=>d.status?status(d.status):d.error?reject(Error(d.error)):resolve(d.result)
+ worker.onmessage=({data:d})=>d.status?status(d.status,d.fraction):d.error?reject(Error(d.error)):resolve(d.result)
  worker.onerror=e=>reject(Error(e.message||'模型加载失败'))
  worker.postMessage(data,[data.buffer])
  })

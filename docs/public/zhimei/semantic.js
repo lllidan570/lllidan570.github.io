@@ -1,9 +1,5 @@
 import {pipeline,env} from './lib/transformers.min.js'
-env.allowLocalModels=true
-env.allowRemoteModels=false
-env.localModelPath=new URL('./models/',import.meta.url).href
-env.backends.onnx.wasm.wasmPaths=new URL('./lib/',import.meta.url).href
-env.backends.onnx.wasm.numThreads=1
+import {prepareAssets} from './inference-assets.js'
 let extractor
 const cache=new Map()
 async function embed(s){
@@ -17,7 +13,11 @@ async function embed(s){
 }
 onmessage=async({data:{q,items}})=>{
  try{
- extractor??=await pipeline('feature-extraction','bge',{dtype:'q8',device:'wasm'})
+ if(!extractor){
+ const release=await prepareAssets(env,'bge',(status,fraction)=>self.postMessage({status,fraction}))
+ extractor=await pipeline('feature-extraction','bge',{dtype:'q8',device:'wasm'})
+ release()
+ }
  const a=await embed(q),scores=[]
  for(const text of items){
  const b=await embed(text)
