@@ -1,4 +1,4 @@
-import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,cloudComplete,preliminary} from './editor-ai.js?v=2'
+import {localModel,freeCloud,nameFor,summarize,writeStory,review,answerQuestion,cloudComplete,preliminary} from './editor-ai.js?v=3'
 import * as runtime from './model-runtime.js'
 import icons from './icons.js'
 import {templates,photos,make,example,plain,parse,clock,analysis,compose,rank,audit,storyboard,subtitles} from './engine.js'

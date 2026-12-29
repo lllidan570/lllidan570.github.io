@@ -184,14 +184,39 @@ function formatDraft(raw,source,style){
  }
  return [title,...paragraphs].filter(Boolean).join('\n\n')
 }
+function addInterviewExcerpts(result,p){
+ // The model writes the introduction. Construct Q&A only from real adjacent
+ // turns so it cannot put invented speech in the interviewee's mouth.
+ const pairs=[]
+ let question
+ for(const [name,role,body] of p.lines){
+ const line=name+'：'+body
+ if(role==='记者'||/[？?]$/.test(body)){question=line;continue}
+ if(question){
+ pairs.push(question+'\n'+line)
+ question=null
+ }
+ }
+ if(!pairs.length){
+ result.notes.push('没有可配对的问答。已生成导语，校正采访中的说话人后可补充问答。')
+ return
+ }
+ const order=rank(result.text,pairs).map(x=>x.i)
+ const chosen=[...new Set([...order,...pairs.keys()])].slice(0,2).sort((a,b)=>a-b)
+ const lead=result.text.split(/\n+/).filter((s,i)=>!i||(!/^[^：]{1,18}：/.test(s)&&!s.includes('？'))).slice(0,2)
+ result.text=[...lead,...chosen.map(i=>pairs[i])].join('\n\n')
+ result.scope=[result.scope,'问答摘自采访原文，保留原有措辞。'].filter(Boolean).join(' · ')
+}
 export async function writeStory(p,style,api,opts){
  const src=materialFor(p,api,style==='专访')
  const schema=obj({'标题':str,'稿件':str})
- const format=style==='简讯'?'用一段话写约90字的简讯，突出时间、地点和最重要的进展。':'根据原始问答整理一篇专访，保留真实发言人及问答关系，先概括核心消息，再摘录两组问答。'
+ const format=style==='简讯'?'用一段话写约90字的简讯，突出时间、地点和最重要的进展。':'根据采访撰写一篇专访的标题和一段简短导语，突出最重要的进展。导语不超过90字。不要写对话，不要转述原话，问答部分由编辑另行摘录。'
  const instruction=style==='新闻消息'?'整理成新闻消息，使用第三人称。标题简洁客观，正文先写最重要的进展，再写相关细节。用原文的词汇和句式，删去口语与重复内容。保留时间、地点、数字、原有的进度状态和否定词。禁止引申或猜测。正文不超过220字。只输出 JSON {"标题":"…","稿件":"…"}。':format+'只写已提供的事实，保留“预计”“计划”和具体数字。标题只概括一条有依据的进展，避免宣传语。正文不超过220字。仅输出 JSON {"标题":"具体新闻标题","稿件":"正文"}。'
  const raw=await askModel(api,instruction,src.text,{...opts,schema,tokens:550,temperature:.05})
  const text=formatDraft(raw,src.text,style)
- return {...checkGenerated(text,plain(p)),scope:coverage(src)}
+ const result={...checkGenerated(text,plain(p)),scope:coverage(src)}
+ if(style==='专访')addInterviewExcerpts(result,p)
+ return result
 }
 function closest(s,passages){return rank(s,passages)[0]?.i??-1}
 export function preliminary(p){
